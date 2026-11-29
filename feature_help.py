@@ -59,7 +59,7 @@ HELP_DE = [
              '<p>Ändern sich deine Pläne, kannst du „Hotel ändern“ oder „Hotel entfernen“ wählen. Beim Entfernen des Hotels bleibt die Übernachtung als blauer Mond auf der Route bestehen. Mit „Übernachtung entfernen“ gibst du auch das Tagesende wieder frei.</p>'),
             ('Speichern und auf dem Handy einen Tag wählen',
              '<p>Speichere die Mehrtagestour wie jeden anderen Plan. Über die <a href="/hilfe/route-planen/#koppeln">Verbindung von Browser und Handy</a> kommt sie in deine App. Öffne dort die Tour und wähle eine Tagesetappe.</p>'
-             '<p>Beim ersten Öffnen fragt OnPath, ob du die Karten für die ganze Tour, zunächst nur einen Tag oder später laden möchtest. Die geschätzte Datenmenge steht dabei. Im Mobilfunk wartet der Download der ganzen Tour auf WLAN. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
+             '<p>Beim ersten Öffnen fragt OnPath, ob du die Karten für die ganze Tour, zunächst nur einen Tag oder später laden möchtest. Die geschätzte Datenmenge steht dabei. Ist „Karten auch über Mobilfunk laden“ ausgeschaltet, wartet der Download im Mobilfunk auf WLAN, bis du „Jetzt über Mobilfunk laden“ tippst. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
              '<p>Morgens wählst du zum Beispiel Tag 2 und tippst auf <strong>„Tag 2 fahren“</strong>. Prüfe den Tagesplan und starte anschließend mit „Los geht’s“. Der Knopf heißt auch bei einer Wanderung „Tag 2 fahren“.</p>'
              '<p>Für mehrere aufeinanderfolgende Tage wählst du den ersten und hältst den letzten gewünschten Tag gedrückt. Änderungen am Tagesplan werden auch in die gesamte Mehrtagestour übernommen.</p>'),
@@ -126,7 +126,7 @@ HELP_EN = [
              '<p>If your plans change, choose “Change hotel” or “Remove hotel”. Removing the hotel keeps an overnight stop on the route as a blue moon. “Remove overnight stop” also frees that day end.</p>'),
             ('Save and choose a day on your phone',
              '<p>Save the multi-day tour like any other plan. <a href="/help/planning/#pair">Connect your browser and phone</a> to bring it into the app, then open the tour and select a day.</p>'
-             '<p>On first opening, OnPath asks whether to download maps for the whole tour, one day or later. It shows the estimated download size. On mobile data, the whole-tour download waits for Wi-Fi. Before setting off offline, wait for the required data to finish downloading.</p>'
+             '<p>On first opening, OnPath asks whether to download maps for the whole tour, one day or later. It shows the estimated download size. If “Download maps on mobile data too” is off, the download waits for Wi-Fi until you tap “Load now over mobile data”. Before setting off offline, wait for the required data to finish downloading.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
              '<p>In the morning, select day 2 and choose <strong>“Ride day 2”</strong>. Check the day’s plan, then start with “Let’s go”. The button also says “Ride day 2” for a hike.</p>'
              '<p>To follow consecutive days together, select the first and press and hold the last day you want. Changes to a day’s plan are also written back into the whole multi-day tour.</p>'),
