@@ -30,7 +30,7 @@ ARTICLES = {
  ('Useful feedback does not need technical knowledge', 'Tell the developer what you were trying to do, what happened and what you expected. Your phone model and app version help. An unclear instruction is useful feedback too.'),
  ('For technically experienced users', 'Early APK releases and discussions are available in the app’s GitHub repository. The GitHub and future Play builds may use different signatures: back up your tours before changing between them. OnPath itself does not need an account.')]),
  '/project/': ('Open code. Clear information.', 'OnPath is an independent project by Christian Neuhaus.', [
- ('Current status', 'As of 27 November 2026, checked against app version 0.18.11 and the planner at plan.onpath.earth. The website is still a test version and hidden from search engines; the legal notice and privacy notes are reviewed before the public launch. Phase 1 currently requires a personal invitation and approval from Christian. The closed test group is the next step; see the Try page for access.'),
+ ('Current status', 'As of 1 December 2026, checked against app version 0.18.16 and the planner at plan.onpath.earth. The website is still a test version and hidden from search engines; the legal notice and privacy notes are reviewed before the public launch. Phase 1 currently requires a personal invitation and approval from Christian. The closed test group is the next step; see the Try page for access.'),
  ('Image credits', 'Home page photograph: Christian Neuhaus, near Vellau (South Tyrol). Portrait: Christian Neuhaus, private. The screen images are real captures of the app (with a simulated ride) and of the planner. The logo follows the original app artwork.'),
  ('Code and maps', 'App source: happychriss/OnPath, Apache 2.0. Map data © OpenStreetMap contributors. Routing uses BRouter. Manrope font © The Manrope Project Authors, SIL Open Font License 1.1.'),
  ('Independent', 'OnPath is not affiliated with Komoot or Google. No endorsement or partnership is claimed.')]),
@@ -45,7 +45,7 @@ HELP_EN = [('getting-started',
   'start install location android',
   [('Prepare at home',
     'OnPath needs Android 8 or newer. Phase 1 requires a personal invitation and approval from Christian; see <a '
-    'href="/try/">test access</a>. Allow location access for navigation and recording. Plan while connected, '
+    'href="/try/">test access</a>. On first start, OnPath shows straight away what your phone still needs, beginning with location access. Allow it for navigation and recording; the map of your area then downloads by itself. Plan while connected, '
     'preferably at home on Wi-Fi. OnPath downloads the required maps and its place and address database automatically. '
     'Wait for the download to finish and check Settings → Offline maps. A new area can take a few minutes. <a '
     'href="/help/offline/#prepare">Offline preparation in detail →</a>'),
@@ -71,7 +71,12 @@ HELP_EN = [('getting-started',
     'Plan while connected, preferably on Wi-Fi. Wait for automatic downloads to finish and include larger detours and '
     'the return route. Check Settings → Offline maps. Try search and a small route change with mobile data and Wi-Fi '
     'switched off, leaving location enabled. Downloaded areas stay on your phone. A detour beyond them needs a '
-    'connection to fetch more data; the initial download must also finish before you leave reception.'),
+    'connection to fetch more data; the initial download must also finish before you leave reception. If a map takes '
+    'a while, you can send the download to the background: the window closes and the download carries on. A sign '
+    'at the top right shows its state – orange while loading, briefly green when done; tap the orange sign to see the '
+    'progress. From about 300 MB, OnPath asks once before downloading. Before you set off, OnPath checks that the maps '
+    'for the route and its surroundings are there (10 km on foot, 20 km by bike) and tells you if some are missing. '
+    'You can still start.'),
    ('What still needs internet',
     'New areas, additional online search and Google Maps information need a connection. Preparing a new area can take '
     'a few minutes. Missing data cannot be downloaded in a dead zone.')]),
@@ -89,11 +94,12 @@ HELP_EN = [('getting-started',
     'does not set a new destination. Hold an existing point to open its actions. To move it on the map, delete and add '
     'it again. In the expanded point list, drag stops into order or remove them. Undo changes, reverse the route or '
     'make it a round trip. “New plan” starts from scratch. When you add points later, OnPath keeps the stretches it has already '
-    'calculated; to have the whole route calculated afresh, choose ☰ → “Recalculate from scratch” (shown only when there is something to recalculate). When a new plan replaces the one you had, OnPath asks “Restore your old plan?” – '
-    '“Restore” brings it back, “Keep” keeps the new one.'),
+    'calculated. When a new plan replaces the one you had, OnPath does not ask: a saved plan stays in “My tours”, and a '
+    'changed or never-saved one is kept there among the most recent plans. Undo starts afresh whenever you open a tour, '
+    'a day or a link.'),
    ('Check the route',
-    'Pull the plan panel up to inspect the elevation profile, surfaces and path types. “Offline ✓” at the top shows '
-    'that everything for the route is on your phone. If the route cannot reach a point, OnPath says what would, such as '
+    'Pull the plan panel up to inspect the elevation profile, surfaces and path types. A sign at the top right shows '
+    'when everything for the route is on your phone. If the route cannot reach a point, OnPath says what would, such as '
     '“② reachable from T2”; tap it to see the place. Depending on activity, route '
     'hints include steep sections, pushing, steps, demanding hiking sections, ferries, construction, fords and certain '
     'barriers for bikes. Tap a hint to see the affected places on the map. Check ferry timetables yourself; '
@@ -113,7 +119,10 @@ HELP_EN = [('getting-started',
     'hiking routes are also shown with their names. Long-distance routes, including national and international '
     'networks such as EuroVelo, have a pink-and-green marking. Zoomed out, you mainly see long-distance routes. '
     'Regional and local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
-    'Cycling maps also indicate surfaces. Colours help with planning; check the route, difficulty and signs too.'),
+    'Cycling maps also indicate surfaces. Colours help with planning; check the route, difficulty and signs too. How '
+    'closely a route follows signed hiking or cycling routes is set in the app’s planning settings (less, standard or '
+    'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
+    'between browser and phone.'),
    ('Plan on a computer and transfer to your phone',
     '<ol><li>Open <a href="https://plan.onpath.earth/">plan.onpath.earth</a> on your computer – no account, nothing '
     'to install.</li><li>Set start, destination and stops with the mouse, or open a GPX file. You see time, elevation '
@@ -124,8 +133,8 @@ HELP_EN = [('getting-started',
    ('Connect browser and phone',
     '<p>Connect once – then your saved plans are in the browser and on your phone, both ways.</p>'
     '<h3>Connect</h3><ol><li>In the browser: click “Connect phone” at the top right, then “Connect phone” again in the window. A QR '
-    'code appears.</li><li>On your phone: open OnPath, tap ☰ → “Connect to browser” → “Open camera” and scan the '
-    'code.</li><li>OnPath shows six check digits. If they match the browser, tap “Connect”.</li></ol><p>Scan the code with OnPath, not with the phone’s camera '
+    'code appears.</li><li>On your phone: open OnPath, tap ☰ → “My tours” and the browser card at the top of the list '
+    '(also in Settings), then open the camera and scan the code.</li><li>OnPath shows six check digits. If they match the browser, tap “Connect”. You are then back in “My tours”.</li></ol><p>Scan the code with OnPath, not with the phone’s camera '
     'app – that opens it in the browser. If the browser still opens: Android settings → Apps → OnPath → “Open by '
     'default” → turn on “Open supported links”.</p>[[shots:web-handy,web-koppeln,app-koppeln]]'
     '<h3>Your plans on both</h3><p>At the top right you now see your phone’s name with a green dot, and “Save” '

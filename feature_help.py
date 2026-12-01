@@ -47,7 +47,7 @@ HELP_DE = [
             ('Der Clou mit den schwebenden grauen Tagesenden',
              '<p>Für sechs Tage schlägt OnPath fünf Übernachtungsstellen vor. Die <strong>hellgrauen Mondsymbole</strong> zeigen, wo deine Tage vorläufig enden könnten. Diese Nächte sind noch offen.</p>'
              '<p>Änderst du den Weg, die Tageszahl oder eine Übernachtung, verteilt OnPath die noch offenen Tagesenden neu. Dabei berücksichtigt es deine Grenzen für Zeit und Aufstieg, soweit die Strecke das zulässt. Ohne Grenzen orientiert sich die Verteilung an ähnlich langen Tagesetappen nach Zeit.</p>'
-             '<p>Die grauen Symbole zeigen mögliche Tagesenden auf dem bereits berechneten Weg. Du kannst deine Reise damit Schritt für Schritt festlegen, während OnPath die offenen Etappen neu verteilt.</p>'
+             '<p>Die grauen Symbole zeigen mögliche Tagesenden auf dem bereits berechneten Weg. Du kannst deine Reise damit Schritt für Schritt festlegen, während OnPath die offenen Etappen neu verteilt. Die offenen Tagesenden gehören zum Plan und kommen mit aufs Handy, ebenso die Einstellung „Wanderrouten folgen“ beziehungsweise „Radrouten folgen“.</p>'
              '[[shots:mehrtage-uebersicht]]'),
             ('Aus einem Vorschlag wird deine Übernachtung',
              '<p>Ein Ort gefällt dir als Tagesziel? Klicke dort auf die Route und wähle <strong>„Als Übernachtung“</strong>. Das Symbol wird ein <strong>blauer Mond</strong>. Diese Stelle ist jetzt von dir festgelegt. Die übrigen grauen Vorschläge verteilen sich darum herum neu.</p>'
@@ -58,11 +58,11 @@ HELP_DE = [
              '<p>Hast du zuerst das Hotel über die Ortssuche gefunden, wähle <strong>„Hotel für diese Tour“</strong> und ordne es einer Nacht zu. Die nächstgelegene Nacht ist vorausgewählt.</p>'
              '<p>Ändern sich deine Pläne, kannst du „Hotel ändern“ oder „Hotel entfernen“ wählen. Beim Entfernen des Hotels bleibt die Übernachtung als blauer Mond auf der Route bestehen. Mit „Übernachtung entfernen“ gibst du auch das Tagesende wieder frei.</p>'),
             ('Speichern und auf dem Handy einen Tag wählen',
-             '<p>Speichere die Mehrtagestour wie jeden anderen Plan. Über die <a href="/hilfe/route-planen/#koppeln">Verbindung von Browser und Handy</a> kommt sie in deine App. Öffne dort die Tour und wähle eine Tagesetappe.</p>'
-             '<p>Beim ersten Öffnen fragt OnPath, ob du die Karten für die ganze Tour, zunächst nur einen Tag oder später laden möchtest. Die geschätzte Datenmenge steht dabei. Ist „Karten auch über Mobilfunk laden“ ausgeschaltet, wartet der Download im Mobilfunk auf WLAN, bis du „Jetzt über Mobilfunk laden“ tippst. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
+             '<p>Speichere die Mehrtagestour wie jeden anderen Plan. Über die <a href="/hilfe/route-planen/#koppeln">Verbindung von Browser und Handy</a> kommt sie in deine App. Dort liegt sie unter „Meine Touren“ als eine Tour mit der Zahl ihrer Tage, etwa „6 Tage“. Ein Tipp darauf zeigt die Tage.</p>'
+             '<p>Öffnest du einen Tag, lädt OnPath die Karten aller Tage der Reise von selbst, den nächsten Tag zuerst. Warten musst du nur auf den geöffneten Tag, den Rest lädt OnPath im Hintergrund. Ist „Karten auch über Mobilfunk laden“ ausgeschaltet, wartet der Download im Mobilfunk auf WLAN, bis du „Jetzt über Mobilfunk laden“ tippst. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
-             '<p>Morgens wählst du zum Beispiel Tag 2 und tippst auf <strong>„Tag 2 fahren“</strong>. Prüfe den Tagesplan und starte anschließend mit „Los geht’s“. Der Knopf heißt auch bei einer Wanderung „Tag 2 fahren“.</p>'
-             '<p>Für mehrere aufeinanderfolgende Tage wählst du den ersten und hältst den letzten gewünschten Tag gedrückt. Änderungen am Tagesplan werden auch in die gesamte Mehrtagestour übernommen.</p>'),
+             '<p>Morgens tippst du zum Beispiel auf Tag 2. Der Tag kommt in deinen Plan, oben steht „Tag 2 von 6“. Prüfe den Tagesplan und starte mit „Los geht’s“. Den nächsten Tag öffnest du wieder über „Meine Touren“. Gefahrene Tage bekommen dort einen Haken.</p>'
+             '<p>Änderst du Punkte eines Tages und bleiben Start und Ziel gleich, übernimmt OnPath den Tag beim Speichern in die Reise. Änderst du Start, Ziel oder die Aktivität, speichert OnPath den Tag als eigene Tour; die Reise bleibt, wie sie war.</p>'),
         ],
     ),
 ]
@@ -114,7 +114,7 @@ HELP_EN = [
             ('How the floating grey day ends work',
              '<p>For six days, OnPath suggests five overnight stops. The <strong>light grey moon symbols</strong> show where each day could end. Those nights are still open.</p>'
              '<p>Change the route, the number of days or an overnight stop, and OnPath redistributes the day ends that are still open. It considers your time and climbing limits where the route allows. Without limits, it aims for days of similar duration.</p>'
-             '<p>The grey symbols suggest day ends along the route already calculated. You can settle your plans a little at a time while OnPath redistributes the open stages.</p>'
+             '<p>The grey symbols suggest day ends along the route already calculated. You can settle your plans a little at a time while OnPath redistributes the open stages. Open day ends belong to the plan and come to your phone with it, as does the setting for following signed routes.</p>'
              '[[shots:mehrtage-uebersicht]]'),
             ('Choose an overnight stop',
              '<p>Found a place where you want to end the day? Click the route there and choose <strong>“Set as overnight stop”</strong>. The symbol becomes a <strong>blue moon</strong>. You have chosen that location, and the remaining grey suggestions redistribute around it.</p>'
@@ -125,11 +125,11 @@ HELP_EN = [
              '<p>If you find the hotel through place search first, choose <strong>“Hotel for this tour”</strong> and assign it to a night. The nearest night is preselected.</p>'
              '<p>If your plans change, choose “Change hotel” or “Remove hotel”. Removing the hotel keeps an overnight stop on the route as a blue moon. “Remove overnight stop” also frees that day end.</p>'),
             ('Save and choose a day on your phone',
-             '<p>Save the multi-day tour like any other plan. <a href="/help/planning/#pair">Connect your browser and phone</a> to bring it into the app, then open the tour and select a day.</p>'
-             '<p>On first opening, OnPath asks whether to download maps for the whole tour, one day or later. It shows the estimated download size. If “Download maps on mobile data too” is off, the download waits for Wi-Fi until you tap “Load now over mobile data”. Before setting off offline, wait for the required data to finish downloading.</p>'
+             '<p>Save the multi-day tour like any other plan. <a href="/help/planning/#pair">Connect your browser and phone</a> to bring it into the app, where it appears in “My tours” as one tour with its number of days. Tap it to see the days.</p>'
+             '<p>When you open a day, OnPath downloads the maps for every day of the journey by itself, the next day first. You only wait for the day you opened; the rest downloads in the background. If “Download maps on mobile data too” is off, the download waits for Wi-Fi until you tap “Load now over mobile data”. Before setting off offline, wait for the required data to finish downloading.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
-             '<p>In the morning, select day 2 and choose <strong>“Ride day 2”</strong>. Check the day’s plan, then start with “Let’s go”. The button also says “Ride day 2” for a hike.</p>'
-             '<p>To follow consecutive days together, select the first and press and hold the last day you want. Changes to a day’s plan are also written back into the whole multi-day tour.</p>'),
+             '<p>In the morning, tap day 2, for example. The day goes into your plan, and the top of the plan shows which day of how many it is. Check the day’s plan, then start with “Let’s go”. Open the next day from “My tours” again; days you have done get a tick there.</p>'
+             '<p>If you change points of a day and its start and goal stay the same, saving writes the day back into the journey. If you change its start, goal or activity, OnPath saves the day as a separate tour and the journey stays as it was.</p>'),
         ],
     ),
 ]
