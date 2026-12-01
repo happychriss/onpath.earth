@@ -123,10 +123,10 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                  'C02-web-koppel-code-en.png',
                  'Der Code zum Verbinden, hier unkenntlich gemacht: mit OnPath scannen.',
                  'The connection code, blurred here: scan it with OnPath.'),
- 'app-koppeln': ('C03-handy-menue-koppeln-de.png',
-                 'C03-handy-menue-koppeln-en.png',
-                 'Im App-Menü „Mit Browser verbinden“ öffnen.',
-                 'Open Connect to browser in the app menu.'),
+ 'app-koppeln': ('C03-handy-meine-touren-browser-verbinden-de.png',
+                 'C03-handy-meine-touren-browser-verbinden-en.png',
+                 'In „Meine Touren“ ganz oben auf „Browser verbinden“ tippen.',
+                 'In My tours, tap the browser card at the top of the list.'),
  'app-verbunden': ('C05-handy-verbunden-de.png',
                    None,
                    'Browser und Handy sind verbunden.',
@@ -201,10 +201,10 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                 'Saved plans under My tours in the browser.')}
 
 IMAGES['mehrtage-handy'] = (
-    'M01-handy-mehrtagestour-tagesuebersicht-de.png',
-    'M01-handy-mehrtagestour-tagesuebersicht-en.png',
-    'Eine dreitägige Wanderung am Meraner Höhenweg. Tag 2 ist ausgewählt, die Übersicht zeigt Etappen und Übernachtungen.',
-    'A three-day hike on the Meraner Höhenweg. Day 2 is selected, with stages and overnight stops in the overview.',
+    'M05-handy-reise-tage-de.png',
+    'M05-handy-reise-tage-en.png',
+    'Die Tage einer Reise auf dem Handy. Ein Tipp auf einen Tag bringt ihn in den Plan; gefahrene Tage haben einen Haken.',
+    'The days of a journey on the phone. Tap a day to put it into your plan; days you have done have a tick.',
 )
 
 IMAGES.update({
@@ -214,7 +214,7 @@ IMAGES.update({
     'mehrtage-start': ('B11-web-mehrtagestour-planen-de.png', 'B11-web-mehrtagestour-planen-en.png', 'Der Mehrtagesplaner im Browser. Eine Route ist gewählt; weitere GPX-Tracks oder gespeicherte Routen lassen sich anhängen.', 'The multi-day guide in the browser. A route is selected, with options to append GPX tracks or saved routes.'),
     'mehrtage-tage': ('B13-web-tage-festlegen-de.png', 'B13-web-tage-festlegen-en.png', 'Tage und tägliche Grenzen festlegen. Dieses Beispiel zeigt fünf Tage mit höchstens acht Stunden pro Tag.', 'Set the days and daily limits. This example shows five days with a limit of eight hours per day.'),
     'mehrtage-uebersicht': ('B14-web-mehrtagestour-uebersicht-de.png', 'B14-web-mehrtagestour-uebersicht-en.png', 'Beispiel mit fünf Tagen am Meraner Höhenweg. Blau sind festgelegte Übernachtungen, grün das Hotel und grau das noch offene Tagesende. Das Höhenprofil zeigt die Tagesgrenzen.', 'A five-day example on the Meraner Höhenweg. Blue marks chosen overnight stops, green the hotel and grey the day end still open. The elevation profile shows the day boundaries.'),
-    'mehrtage-karte': ('M03-handy-mehrtagestour-naechte-karte-de.png', 'M03-handy-mehrtagestour-naechte-karte-en.png', 'Die Reise auf dem Handy. Übernachtungen und Hotel sind auch auf der Karte zu erkennen; Tag 2 ist zum Laden ausgewählt.', 'The journey on your phone. Overnight stops and the hotel also appear on the map; day 2 is selected to load.'),
+    'mehrtage-karte': ('M04-handy-reise-in-meine-touren-de.png', 'M04-handy-reise-in-meine-touren-en.png', 'Die Reise liegt in „Meine Touren“ als eine Tour mit der Zahl ihrer Tage.', 'The journey is in My tours as one tour with its number of days.'),
 })
 
 IMAGES.update({
