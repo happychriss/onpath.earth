@@ -62,7 +62,7 @@ HELP_DE = [
              '<p>Öffnest du einen Tag, lädt OnPath die Karten aller Tage der Reise von selbst, den nächsten Tag zuerst. Warten musst du nur auf den geöffneten Tag, den Rest lädt OnPath im Hintergrund. Ist „Karten auch über Mobilfunk laden“ ausgeschaltet, wartet der Download im Mobilfunk auf WLAN, bis du „Jetzt über Mobilfunk laden“ tippst. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
              '<p>Morgens tippst du zum Beispiel auf Tag 2. Der Tag kommt in deinen Plan, oben steht „Tag 2 von 6“. Prüfe den Tagesplan und starte mit „Los geht’s“. Den nächsten Tag öffnest du wieder über „Meine Touren“. Gefahrene Tage bekommen dort einen Haken.</p>'
-             '<p>Änderst du Punkte eines Tages und bleiben Start und Ziel gleich, übernimmt OnPath den Tag beim Speichern in die Reise. Änderst du Start, Ziel oder die Aktivität, speichert OnPath den Tag als eigene Tour; die Reise bleibt, wie sie war.</p>'),
+             '<p>Änderst du Punkte eines Tages und bleiben Start und Ziel gleich, übernimmt OnPath den Tag beim Speichern in die Reise. Änderst du Start, Ziel, Aktivität oder Schwierigkeit, wird daraus eine eigene Tour; die Reise bleibt unverändert.</p>'),
         ],
     ),
 ]
@@ -129,7 +129,7 @@ HELP_EN = [
              '<p>When you open a day, OnPath downloads the maps for every day of the journey by itself, the next day first. You only wait for the day you opened; the rest downloads in the background. If “Download maps on mobile data too” is off, the download waits for Wi-Fi until you tap “Load now over mobile data”. Before setting off offline, wait for the required data to finish downloading.</p>'
              '[[shots:mehrtage-handy,mehrtage-karte]]'
              '<p>In the morning, tap day 2, for example. The day goes into your plan, and the top of the plan shows which day of how many it is. Check the day’s plan, then start with “Let’s go”. Open the next day from “My tours” again; days you have done get a tick there.</p>'
-             '<p>If you change points of a day and its start and goal stay the same, saving writes the day back into the journey. If you change its start, goal or activity, OnPath saves the day as a separate tour and the journey stays as it was.</p>'),
+             '<p>If you change points of a day and its start and goal stay the same, saving writes the day back into the journey. If you change its start, goal, activity or difficulty, it becomes a separate tour and the journey stays unchanged.</p>'),
         ],
     ),
 ]
