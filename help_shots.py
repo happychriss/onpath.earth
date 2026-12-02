@@ -250,7 +250,7 @@ SHOTS = {'de': {('erste-schritte', 2): ['leer', 'halten', 'ziel', 'fertig'],
         ('gpx', 2): ['gpx-plan'],
         ('navigation', 1): ['ruhe'],
         ('akku-sicherung', 0): ['handy-einrichten'],
-        ('akku-sicherung', 2): ['sicherung']},
+        ('akku-sicherung', 3): ['sicherung']},
  'en': {('getting-started', 1): ['leer', 'halten', 'ziel', 'fertig'],
         ('getting-started', 2): ['navi'],
         ('offline', 0): ['ohne-netz'],
@@ -273,7 +273,7 @@ SHOTS = {'de': {('erste-schritte', 2): ['leer', 'halten', 'ziel', 'fertig'],
         ('navigation', 1): ['ruhe'],
         ('troubleshooting', 3): ['neustart-hinweis', 'neustart'],
         ('battery-backup', 0): ['handy-einrichten'],
-        ('battery-backup', 2): ['sicherung']}}
+        ('battery-backup', 3): ['sicherung']}}
 
 WIDTH, HEIGHT = 540, 1200  # phone screens are stored 540 wide (1080 × 2400 halved); other shapes keep their ratio
 WIDE = {'web-plan','web-teilen','web-handy','web-koppeln','web-3d','web-profil','web-touren'}

@@ -715,7 +715,14 @@ HELP = [('erste-schritte',
     '<p>Lade das Handy vorher und nimm bei Bedarf eine Powerbank mit. Der Akkuverbrauch ist noch nicht auf vielen '
     'Geräten gemessen. Display, Gerät und Empfang beeinflussen die Laufzeit.</p><p>Liegt das Handy still, etwa bei einer '
     'langen Pause, entscheidet der Bewegungssensor: Nach einer Stunde ohne Bewegung schaltet OnPath das GPS ab und erst wieder '
-    'ein, wenn du weitergehst. Die Aufzeichnung läuft dabei weiter.</p>'),
+    'ein, wenn du weitergehst. Die Aufzeichnung läuft dabei weiter.</p><p>Wird der Akku unterwegs knapp, hilft <a href="#akku-sparen">Akku sparen</a>.</p>'),
+   ('Akku sparen',
+    '<p>Auf einer langen Tour kann der Akku knapp werden. Mit „Akku sparen“ braucht OnPath weniger Strom, und du wirst trotzdem weiter geführt.</p>'
+    '<h3>Was der Schalter tut</h3><p>Das GPS misst seltener: zu Fuß alle 30 Sekunden, mit dem Rad alle 10 Sekunden statt jede Sekunde. Kurz vor der nächsten Abzweigung und wenn du vom Weg abkommst, misst es wieder jede Sekunde, damit du die Abzweigung nicht verpasst. Teilst du deinen Standort, schickt OnPath ihn seltener; das Teilen bleibt an. Bildschirm, Ansagen und Aufzeichnung laufen weiter wie sonst.</p>'
+    '<h3>Was es kostet</h3><p>Kommst du auf einer geraden Strecke vom Weg ab, merkt OnPath das bis zu 30 Sekunden später, mit dem Rad bis zu 10 Sekunden. Deine aufgezeichnete Spur wird gröber und schneidet Kurven ab, Strecke und Höhenmeter können dadurch etwas abweichen. Wer deinen Link hat, sieht deinen Standort seltener neu.</p>'
+    '<h3>Wann OnPath fragt</h3><p>Wenn du zu einem Ziel navigierst, schätzt OnPath nach etwa einer halben Stunde, wie schnell dein Akku leer wird. Kämst du mit weniger als 10 % am Ziel an, fragt die App einmal: „Akku reicht wohl nicht bis zum Ziel“. Tippst du „Sparen“, öffnen sich die Einstellungen beim Schalter „Akku sparen“. „Nein danke“ lässt alles, wie es ist. Während das Handy lädt, schätzt OnPath nicht.</p>'
+    '<h3>Selbst einschalten</h3><p>Du kannst „Akku sparen“ jederzeit selbst einschalten, auch unterwegs: ⚙ → Akku → Akku sparen. Der Schalter gilt nur für die aktuelle Tour; ist sie zu Ende, ist er wieder aus. Schaltest du ihn vor dem Start ein, gilt er für die nächste Tour. Solange gespart wird, steht in der Navigation „Akku sparen an“.</p>'
+    '<p>Wie viel Akku das spart, hängt von Handy, Display und Empfang ab. Eine Powerbank ersetzt es nicht.</p>'),
    ('Eine zweite Kopie deiner Touren',
     '<p>OnPath legt zusätzliche GPX-Dateien standardmäßig unter Documents/OnPath ab. Unter Einstellungen → Sicherung '
     'kannst du einen anderen Ordner auswählen. Kopiere wichtige Dateien regelmäßig auf den Computer oder einen anderen '

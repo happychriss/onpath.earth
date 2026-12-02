@@ -264,7 +264,14 @@ HELP_EN = [('getting-started',
    ('Before a long day',
     'Charge your phone and consider a power bank. Battery use has not been measured across many devices. Screen use '
     'and reception affect runtime. When the phone lies still, for example during a long break, the motion sensor decides: '
-    'after an hour without moving, OnPath switches GPS off until you move again. The recording carries on.'),
+    'after an hour without moving, OnPath switches GPS off until you move again. The recording carries on. If the battery runs low on the way, <a href="#save-battery">battery saving</a> helps.'),
+   ('Save battery',
+    '<p>On a long tour the battery can run low. With battery saving on, OnPath uses less power and still guides you.</p>'
+    '<h3>What it does</h3><p>GPS measures less often: every 30 seconds on foot, every 10 seconds by bike, instead of every second. Shortly before the next turn and when you leave the route, it measures every second again, so you do not miss the turn. If you share your location, OnPath sends it less often; sharing stays on. Screen, voice directions and recording carry on as usual.</p>'
+    '<h3>What it costs</h3><p>If you leave the route on a straight stretch, OnPath notices up to 30 seconds later, by bike up to 10 seconds. Your recorded track becomes coarser and cuts corners, so distance and climbing may differ a little. Whoever has your link sees your position update less often.</p>'
+    '<h3>When OnPath asks</h3><p>When you navigate to a goal, OnPath estimates after about half an hour how fast your battery is draining. If you would reach the goal with less than 10 %, the app asks you once whether to save battery. Saying yes opens the settings at the switch; saying no leaves everything as it is. While the phone is charging, OnPath does not estimate.</p>'
+    '<h3>Switch it on yourself</h3><p>You can switch battery saving on yourself at any time, also on the way, in the battery group of the settings (⚙). It only applies to the current tour; when the tour ends, it is off again. If you switch it on before you start, it applies to the next tour. While saving, the navigation shows a note that it is on.</p>'
+    '<p>How much battery it saves depends on your phone, display and signal. It does not replace a power bank.</p>'),
    ('A second copy',
     'OnPath writes additional GPX files to Documents/OnPath by default; choose another folder in Settings → Backup. '
     'Copy important files to a computer or other storage. A copy on the same phone does not protect against losing it. '
