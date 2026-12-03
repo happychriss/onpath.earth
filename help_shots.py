@@ -123,8 +123,8 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                  'C02-web-koppel-code-en.png',
                  'Der Code zum Verbinden, hier unkenntlich gemacht: mit OnPath scannen.',
                  'The connection code, blurred here: scan it with OnPath.'),
- 'app-koppeln': ('C03-handy-meine-touren-browser-verbinden-de.png',
-                 'C03-handy-meine-touren-browser-verbinden-en.png',
+ 'app-koppeln': ('C09-handy-meine-touren-browser-verbinden-de.png',
+                 'C09-handy-meine-touren-browser-verbinden-en.png',
                  'In „Meine Touren“ ganz oben auf „Browser verbinden“ tippen.',
                  'In My tours, tap the browser card at the top of the list.'),
  'app-verbunden': ('C05-handy-verbunden-de.png',
@@ -184,7 +184,7 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                 'Am Ziel: weiter aufzeichnen oder die Tour beenden.',
                 'At the destination: keep recording or finish the outing.'),
  'gpx-plan': ('I04-handy-gpx-als-plan-de.png',
-              'I04-handy-gpx-als-plan-en.png',
+              None,
               'Einen importierten GPX-Track als eigenen Plan übernehmen.',
               'Turn an imported GPX track into your own plan.'),
  'web-3d': ('B04-web-3d-gelaende-de.png',
@@ -199,6 +199,14 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                 'B07-web-meine-touren-en.png',
                 'Gespeicherte Pläne unter „Meine Touren“ im Browser.',
                 'Saved plans under My tours in the browser.')}
+
+IMAGES.update({
+    'erster-start': ('A05-handy-erster-start-erster-schritt-de.png', None, 'Der erste Start: gleich der erste fehlende Schritt, hier der Standort.', 'The first start: straight to the first missing step, here location access.'),
+    'karte-laden': ('D14-handy-kartenfenster-im-hintergrund-laden-de.png', None, 'Die Karte deiner Gegend lädt. Mit „Im Hintergrund laden“ planst du weiter.', 'The map of your area is loading. Send it to the background and keep planning.'),
+    'zeichen-orange': ('D15-handy-zeichen-oben-rechts-orange-de.png', 'D15-handy-zeichen-oben-rechts-orange-en.png', 'Oben rechts: Orange, solange die Karten für die Route laden.', 'Top right: orange while the maps for the route are loading.'),
+    'zeichen-gruen': (None, 'D16-handy-zeichen-oben-rechts-gruen-en.png', 'Oben rechts: Grün, wenn alles für die Route auf dem Handy ist.', 'Top right: green when everything for the route is on your phone.'),
+    'web-routen-folgen': ('B16-web-aktivitaet-wanderrouten-folgen-de.png', 'B16-web-aktivitaet-wanderrouten-folgen-en.png', 'Im Planer bei der Aktivität: „Wanderrouten folgen“ mit Weniger, Standard oder Mehr.', 'In the planner, next to the activity: how closely to follow signed hiking routes.'),
+})
 
 IMAGES['mehrtage-handy'] = (
     'M05-handy-reise-tage-de.png',
@@ -243,7 +251,7 @@ SHOTS = {'de': {('erste-schritte', 2): ['leer', 'halten', 'ziel', 'fertig'],
         ('probleme', 2): ['neustart-hinweis', 'neustart'],
         ('navigation', 0): ['ankunft', 'hinweise-stimme'],
         ('navigation', 3): ['angekommen', 'beenden', 'fahrt'],
-        ('erste-schritte', 1): ['handy-einrichten'],
+        ('erste-schritte', 1): ['erster-start', 'handy-einrichten'],
         ('route-planen', 3): ['t-band'],
         ('unterwegs-aendern', 3): ['abseits', 'neue-route-frage'],
         ('gpx', 1): ['meine-routen'],
@@ -267,7 +275,7 @@ SHOTS = {'de': {('erste-schritte', 2): ['leer', 'halten', 'ziel', 'fertig'],
         ('gpx', 2): ['gespeichert', 'meine-routen'],
         ('navigation', 0): ['ankunft', 'hinweise-stimme'],
         ('navigation', 2): ['angekommen', 'beenden', 'fahrt'],
-        ('getting-started', 0): ['handy-einrichten'],
+        ('getting-started', 0): ['erster-start', 'handy-einrichten'],
         ('planning', 3): ['t-band'],
         ('gpx', 1): ['gpx-plan'],
         ('navigation', 1): ['ruhe'],
@@ -278,6 +286,7 @@ SHOTS = {'de': {('erste-schritte', 2): ['leer', 'halten', 'ziel', 'fertig'],
 WIDTH, HEIGHT = 540, 1200  # phone screens are stored 540 wide (1080 × 2400 halved); other shapes keep their ratio
 WIDE = {'web-plan','web-teilen','web-handy','web-koppeln','web-3d','web-profil','web-touren'}
 WIDE.update({'rundtour-wunsch', 'mehrtage-start', 'mehrtage-tage', 'mehrtage-uebersicht'})
+WIDE.add('web-routen-folgen')
 WIDE_MAX = 1200
 TOP = {}  # Current screenshots are shown in full.
 SIZES_FILE = Path(__file__).resolve().parent / 'assets' / 'help' / 'sizes.json'
@@ -292,9 +301,10 @@ def sizes():
 
 
 def files(name):
-    """Website files of a picture: (German file, English file)."""
+    """Website files of a picture: (German file, English file). A picture with only one language shows it on both."""
     de_src, en_src, *_ = IMAGES[name]
-    return f'{name}-de.webp', (f'{name}-en.webp' if en_src else f'{name}-de.webp')
+    de = f'{name}-de.webp' if de_src else f'{name}-en.webp'
+    return de, (f'{name}-en.webp' if en_src else de)
 
 
 def shots_html(lang, slug, index):
@@ -313,7 +323,7 @@ def figures(lang, names):
     for name in names:
         de_src, en_src, de_text, en_text = IMAGES[name]
         if lang == 'de':
-            file, text = files(name)[0], de_text
+            file, text = files(name)[0], de_text + ('' if de_src else ' (englischer Bildschirm)')
         else:
             file, text = files(name)[1], en_text + ('' if en_src else ' (German screen)')
         t = escape(text)
@@ -330,3 +340,9 @@ ARTICLE_SHOTS = {
 }
 def article_pictures(lang, path, index):
     return figures(lang, ARTICLE_SHOTS.get(lang, {}).get((path,index), []))
+
+# 0.18.17 (2026-12-03): map loading in the background, the sign top right, the planner's marked-routes setting
+for _lang, _off, _plan in (('de', 'offline', 'route-planen'), ('en', 'offline', 'planning')):
+    assert (_off, 1) not in SHOTS[_lang] and (_plan, 4) not in SHOTS[_lang]
+    SHOTS[_lang][(_off, 1)] = ['karte-laden', 'zeichen-orange', 'zeichen-gruen']
+    SHOTS[_lang][(_plan, 4)] = ['web-routen-folgen']

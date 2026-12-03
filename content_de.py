@@ -443,7 +443,8 @@ HELP = [('erste-schritte',
     'sichere deine Touren, bevor du zwischen beiden wechselst.</p>'),
    ('Zu Hause vorbereiten',
     '<ol><li>Öffne OnPath mit Internetverbindung, möglichst im WLAN.</li><li>Beim ersten Start zeigt OnPath gleich, '
-    'was am Handy noch fehlt, zuerst den Standort. Erlaube ihn für Navigation und Aufzeichnung. Die Karte deiner Gegend '
+    'was am Handy noch fehlt, zuerst den Standort. Dort steht: „Standort und Touren bleiben auf deinem Handy, außer du teilst sie '
+    'oder planst am Computer.“ Erlaube den Standort für Navigation und Aufzeichnung. Die Karte deiner Gegend '
     'lädt danach von selbst.</li><li>Plane deine Strecke. OnPath lädt die nötigen Karten und die Orts- und '
     'Adressdatenbank automatisch herunter.</li><li>Lass den Download vollständig abschließen. Prüfe unter '
     'Einstellungen → Offline-Karten, ob die Gebiete bereit sind.</li></ol><p>Beim ersten Laden kann ein neues Gebiet '
@@ -542,7 +543,8 @@ HELP = [('erste-schritte',
     '<p>Wie stark die Route ausgeschilderten Wegen folgt, stellst du in der App unter Einstellungen → Planen ein: '
     '„Wanderrouten folgen“ beziehungsweise „Radrouten folgen“, jeweils mit Weniger, Standard oder Mehr. Im '
     'Browserplaner findest du die Einstellung bei der Aktivität. Sie gehört zum Plan und kommt mit, wenn der Plan '
-    'zwischen Browser und Handy wechselt.</p>'),
+    'zwischen Browser und Handy wechselt. Eine andere Wegewahl, Schwierigkeit oder Aktivität ergibt eine andere Route: '
+    'Ein gespeicherter Plan gilt danach als nicht gespeichert.</p>'),
    ('Am Computer planen und aufs Handy übertragen',
     '<ol><li>Öffne <a href="https://plan.onpath.earth/">plan.onpath.earth</a> am Computer – ohne Konto und ohne '
     'Installation.</li><li>Setze Start, Ziel und Stopps mit der Maus oder öffne eine GPX-Datei. Zeit, '
@@ -558,7 +560,7 @@ HELP = [('erste-schritte',
     'auf „Browser verbinden“ (auch unter Einstellungen), dann auf „Kamera öffnen“ und scanne den Code.</li><li>OnPath zeigt sechs Prüfziffern. Stimmen sie mit denen im Browser '
     'überein, tippe auf „Verbinden“. Danach bist du wieder in „Meine Touren“.</li></ol><p>Scanne den Code mit OnPath, nicht mit der Kamera-App des '
     'Handys – die öffnet ihn im Browser. Öffnet sich trotzdem der Browser: Android-Einstellungen → Apps → OnPath → '
-    '„Standardmäßig öffnen“ → „Unterstützte Links öffnen“ einschalten.</p>[[shots:web-handy,web-koppeln,app-koppeln]]'
+    '„Standardmäßig öffnen“ → „Unterstützte Links öffnen“ einschalten.</p>[[shots:web-handy,app-koppeln]]'
     '<h3>Deine Pläne auf beiden Geräten</h3><p>Oben rechts siehst du jetzt den Namen deines Handys mit einem grünen '
     'Punkt, und aus „Speichern“ wird „Aufs Handy sichern“. Ein Klick darauf speichert den Plan und schickt ihn aufs '
     'Handy – dort erscheint er unter „Meine Touren“, markiert mit „Neu“ oder „Geändert“. Steht auf dem Knopf „✓ Auf '
@@ -850,7 +852,7 @@ def tester_page(lang='de'):
     return hero+'<section class="section"><div class="wrap tester">'+before+steps+'<p class="tester-after">'+T['after']+'</p>'+faq+'</div></section>'+phases+'<section class="section soft"><div class="wrap"><h2>'+T['more_h']+'</h2>'+more+'</div></section>'
 page('/ausprobieren/','OnPath für Android testen','Phase 1: OnPath mit persönlicher Einladung und Freischaltung durch Christian testen.',tester_page('de'))
 article('/projekt/','Projektinformationen','Offen entwickelt. Klar beschrieben.','OnPath ist ein unabhängiges Projekt von Christian Neuhaus.',[
-('Stand dieser Seite','<p>Stand: 1. Dezember 2026, abgeglichen mit der App-Version 0.18.16 und dem Planer auf plan.onpath.earth. Die Webseite ist noch eine Testfassung und für Suchmaschinen ausgeblendet; Impressum und Datenschutz werden vor dem öffentlichen Start rechtlich geprüft.</p><p>Aktuell läuft Phase 1 mit persönlichen Einladungen und Freischaltung durch Christian. Die geschlossene Testgruppe ist der nächste Schritt: <a href="/ausprobieren/">OnPath ausprobieren</a>.</p>'),
+('Stand dieser Seite','<p>Stand: 3. Dezember 2026, abgeglichen mit der App-Version 0.18.17 und dem Planer auf plan.onpath.earth. Die Webseite ist noch eine Testfassung und für Suchmaschinen ausgeblendet; Impressum und Datenschutz werden vor dem öffentlichen Start rechtlich geprüft.</p><p>Aktuell läuft Phase 1 mit persönlichen Einladungen und Freischaltung durch Christian. Die geschlossene Testgruppe ist der nächste Schritt: <a href="/ausprobieren/">OnPath ausprobieren</a>.</p>'),
 ('Bildnachweis','<p>Foto auf der Startseite: Christian Neuhaus, bei Vellau (Südtirol). Porträt: Christian Neuhaus, privat. Keine KI-generierten Fotos.</p><p>Die Bildschirmbilder sind echte Aufnahmen der App (mit simulierter Fahrt) und des Planers.</p>'),
 ('Quellcode und Karten','<p><a href="'+GITHUB+'">OnPath auf GitHub</a> · Apache 2.0. Kartendaten: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>. Routenberechnung: <a href="https://github.com/abrensch/brouter">BRouter</a>.</p>'),
 ('Unabhängigkeit','<p>OnPath ist nicht mit Komoot oder Google verbunden. Genannte Namen gehören den jeweiligen Rechteinhabern.</p>')])

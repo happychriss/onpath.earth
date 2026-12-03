@@ -25,11 +25,11 @@
 ],
 "app-koppeln-de.webp": [
 450,
-265
+1000
 ],
 "app-koppeln-en.webp": [
 450,
-265
+1000
 ],
 "app-routen-de.webp": [
 426,
@@ -74,6 +74,10 @@
 "erreichbar-en.webp": [
 540,
 1200
+],
+"erster-start-de.webp": [
+461,
+1000
 ],
 "fahrt-de.webp": [
 540,
@@ -155,6 +159,10 @@
 540,
 1200
 ],
+"karte-laden-de.webp": [
+426,
+1000
+],
 "leer-de.webp": [
 540,
 1200
@@ -165,11 +173,11 @@
 ],
 "mehrtage-handy-de.webp": [
 360,
-950
+1000
 ],
 "mehrtage-handy-en.webp": [
 360,
-950
+1000
 ],
 "mehrtage-karte-de.webp": [
 360,
@@ -443,6 +451,14 @@
 1200,
 750
 ],
+"web-routen-folgen-de.webp": [
+1200,
+750
+],
+"web-routen-folgen-en.webp": [
+1200,
+750
+],
 "web-teilen-de.webp": [
 1200,
 750
@@ -458,6 +474,18 @@
 "web-touren-en.webp": [
 1200,
 750
+],
+"zeichen-gruen-en.webp": [
+540,
+1200
+],
+"zeichen-orange-de.webp": [
+540,
+1200
+],
+"zeichen-orange-en.webp": [
+540,
+1200
 ],
 "ziel-de.webp": [
 540,
