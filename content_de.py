@@ -700,7 +700,8 @@ HELP = [('erste-schritte',
     '<p>Halte „Anhalten“ gedrückt und tippe auf „Tour beenden“. Am Ziel fragt OnPath von selbst: „Weiter aufzeichnen“ oder '
     '„Tour beenden“. OnPath fragt dann „Tour beenden?“: „Tour speichern“ legt die Tour unter „Meine Touren“ → „Gemacht“ ab. „Löschen“ '
     'musst du eine Sekunde gedrückt halten, dann kommt die Tour für 30 Tage in den Papierkorb. „Abbrechen“ lässt die Tour weiterlaufen. Du kannst die Tour behalten, ohne Fotos hochzuladen, sie zu teilen oder '
-    'zu bewerten. Ein bloßes Sperren des Bildschirms beendet die Aufzeichnung nicht.</p><p>Wurde eine Fahrt erkannt, etwa mit Bus oder Seilbahn, kannst du beim Abschluss '
+    'zu bewerten. Ein bloßes Sperren des Bildschirms beendet die Aufzeichnung nicht.</p>'
+    '<h3>Plan und Weg bleiben zusammen</h3><p>Gehst oder fährst du eine geplante Tour, speichert OnPath sie unter „Gemacht“ mit beidem: dem Plan, so wie du ihn unterwegs vielleicht geändert hast, und deinem tatsächlichen Weg. Über ⋮ → „Planen“ holst du den Plan zurück, zum Teilen oder um die Tour noch einmal zu gehen. Den Weg kannst du als GPX exportieren.</p><p>Wurde eine Fahrt erkannt, etwa mit Bus oder Seilbahn, kannst du beim Abschluss '
     'entscheiden, wie sie in den Tourwerten berücksichtigt wird. <a href="#fahrten">Erkannte Fahrten prüfen →</a></p>'),
    ('Bus- und Seilbahnfahrten berücksichtigen',
     '<p>OnPath erkennt Abschnitte, die du voraussichtlich mit einem Fahrzeug oder Lift zurückgelegt hast. Beim Beenden '

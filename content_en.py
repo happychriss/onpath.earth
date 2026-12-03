@@ -250,7 +250,8 @@ HELP_EN = [('getting-started',
     'Hold “Stop” and tap “End tour”. At the destination OnPath asks by itself: “Keep recording” or “End tour”. OnPath then asks '
     '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the outing going. Keep your outing without questions about uploading photos, '
     'sharing or ratings. Locking the phone does not end recording. If OnPath detected a bus or cable-car section, '
-    'review how it should count. <a href="#rides">Review detected rides →</a>'),
+    'review how it should count. <a href="#rides">Review detected rides →</a>'
+    '<h3>Plan and track stay together</h3><p>If you walk or ride a planned tour, OnPath saves it under “Done” with both: the plan, as you may have changed it on the way, and the way you actually went. Open the plan again from the tour’s ⋮ menu, to share it or to do the tour again. You can export the way you went as GPX.</p>'),
    ('Review bus and cable-car sections',
     'OnPath recognises sections likely travelled by vehicle or lift. When finishing, review them and decide whether '
     'they count towards distance and time. Detection is a suggestion for you to check. You can change them again '
