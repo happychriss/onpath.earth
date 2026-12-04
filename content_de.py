@@ -655,7 +655,7 @@ HELP = [('erste-schritte',
     '<h3>Plan, Tour, Route und Track</h3><ul><li><b>Plan:</b> was du vorhast und speicherst. Gespeicherte Pläne stehen in „Meine Touren“ unter „Geplant“.</li>'
     '<li><b>Tour:</b> was du machst oder gemacht hast. Abgeschlossene Touren stehen unter „Gemacht“.</li>'
     '<li><b>Route:</b> der berechnete Weg auf der Karte.</li>'
-    '<li><b>Track:</b> die aufgezeichnete Linie einer Tour oder einer GPX-Datei.</li></ul>'),
+    '<li><b>Track:</b> die aufgezeichnete Linie einer Tour oder einer GPX-Datei.</li></ul>')]),
  ('probleme',
   'Wenn etwas nicht klappt',
   'Fehlende Karten, Standortprobleme und Rückmeldungen.',
