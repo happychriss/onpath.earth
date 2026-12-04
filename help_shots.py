@@ -103,10 +103,10 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                  'H04-handy-gemacht-gerade-gespeichert-en.png',
                  'Die abgeschlossene Tour unter „Meine Touren“ → „Gemacht“.',
                  'The completed outing under My tours → Done.'),
- 'meine-routen': ('I01-handy-meine-touren-geplant-de.png',
-                  'I01-handy-meine-touren-geplant-en.png',
-                  'Meine Touren: gespeicherte Pläne und GPX-Import.',
-                  'My tours: saved plans and GPX import.'),
+ 'meine-routen': ('P18-meine-touren-entwurf-de.png',
+                  'P18-meine-touren-entwurf-en.png',
+                  'Meine Touren → Geplant: oben der Entwurf, darunter die gespeicherten geplanten Touren, am Ende „Kartenbilder © OpenStreetMap“.',
+                  'My tours → Planned: the draft on top, the saved planned tours below, the OpenStreetMap credit for the map pictures at the end.'),
  'web-plan': ('B02-web-route-fertig-de.png',
               'B02-web-route-fertig-en.png',
               'Der Browser-Planer: Route, Zeit, Höhenprofil und Punkte.',
@@ -346,3 +346,21 @@ for _lang, _off, _plan in (('de', 'offline', 'route-planen'), ('en', 'offline', 
     assert (_off, 1) not in SHOTS[_lang] and (_plan, 4) not in SHOTS[_lang]
     SHOTS[_lang][(_off, 1)] = ['karte-laden', 'zeichen-orange', 'zeichen-gruen']
     SHOTS[_lang][(_plan, 4)] = ['web-routen-folgen']
+
+# 0.18.18 (2026-12-04): the box before „Los geht’s“ with its bar, the offline sign in the navigation, privacy by activity
+# (pictures from the app's screenshot tests on main: StartBoxProgress*, NavOfflineSign*, PrivacyByAction*, routesMapRows)
+IMAGES.update({
+    'startbox-laden': ('P18-startbox-laden-de.png', 'P18-startbox-laden-en.png',
+                       'Die Box vor „Los geht’s“, während die Karten laden: Balken, Kartenbereiche und Restzeit.',
+                       'The box before “Let’s go” while the maps load: a bar, the map areas and the time left.'),
+    'navi-offline': ('P18-navi-offline-laedt-de.png', 'P18-navi-offline-laedt-en.png',
+                     'In der Navigation: das Offline-Zeichen unten links über dem Maßstab, hier orange, solange Karten laden.',
+                     'In the navigation: the offline sign at the bottom left above the scale, orange while maps load.'),
+    'datenschutz-app': ('P18-datenschutz-taetigkeit-de.png', 'P18-datenschutz-taetigkeit-en.png',
+                        'Einstellungen → Datenschutz: was wohin geht, nach Tätigkeit.',
+                        'Settings → Privacy: what goes where, by activity.'),
+})
+for _lang, _off in (('de', 'offline'), ('en', 'offline')):
+    SHOTS[_lang][(_off, 1)] = SHOTS[_lang][(_off, 1)] + ['startbox-laden', 'navi-offline']
+SHOTS['de'][('offline', 3)] = SHOTS['de'].get(('offline', 3), []) + ['datenschutz-app']
+SHOTS['en'][('offline', 2)] = SHOTS['en'].get(('offline', 2), []) + ['datenschutz-app']

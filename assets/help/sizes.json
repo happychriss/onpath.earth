@@ -59,6 +59,14 @@
 540,
 1200
 ],
+"datenschutz-app-de.webp": [
+426,
+1000
+],
+"datenschutz-app-en.webp": [
+426,
+1000
+],
 "ebike-de.webp": [
 540,
 1200
@@ -212,12 +220,12 @@
 750
 ],
 "meine-routen-de.webp": [
-540,
-1200
+426,
+1000
 ],
 "meine-routen-en.webp": [
-540,
-1200
+426,
+1000
 ],
 "navi-de.webp": [
 540,
@@ -226,6 +234,14 @@
 "navi-en.webp": [
 540,
 1200
+],
+"navi-offline-de.webp": [
+450,
+1000
+],
+"navi-offline-en.webp": [
+450,
+1000
 ],
 "neue-route-de.webp": [
 540,
@@ -338,6 +354,14 @@
 "sicherung-en.webp": [
 540,
 1200
+],
+"startbox-laden-de.webp": [
+460,
+213
+],
+"startbox-laden-en.webp": [
+460,
+186
 ],
 "suche-de.webp": [
 540,
