@@ -211,7 +211,11 @@ HELP_EN = [('getting-started',
     'format. External edits are not automatically imported back into OnPath. In “My tours” → “Export all (ZIP)”, export all completed '
     'outings together, then choose a save or sharing destination in Android’s Share dialog. A running '
     'recording is not included. Keep another copy off your phone to protect against device loss. OnPath shows a notice '
-    'if an automatic backup fails.')]),
+    'if an automatic backup fails.'
+    '<h3>Plan, tour, route and track</h3><ul><li><b>Plan:</b> what you intend to do and save. Saved plans are in “My tours” under “Planned”.</li>'
+    '<li><b>Tour:</b> what you are doing or have done. Completed tours are under “Done”.</li>'
+    '<li><b>Route:</b> the calculated way on the map.</li>'
+    '<li><b>Track:</b> the recorded line of a tour or of a GPX file.</li></ul>')]),
  ('troubleshooting',
   'If something goes wrong',
   'Missing maps, location problems and feedback.',
@@ -251,7 +255,7 @@ HELP_EN = [('getting-started',
     '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the outing going. Keep your outing without questions about uploading photos, '
     'sharing or ratings. Locking the phone does not end recording. If OnPath detected a bus or cable-car section, '
     'review how it should count. <a href="#rides">Review detected rides →</a>'
-    '<h3>Plan and track stay together</h3><p>If you walk or ride a planned tour, OnPath saves it under “Done” with both: the plan, as you may have changed it on the way, and the way you actually went. Open the plan again from the tour’s ⋮ menu, to share it or to do the tour again. You can export the way you went as GPX.</p>'),
+    '<h3>Plan and track stay together</h3><p>If you walk or ride a planned tour, OnPath saves it under “Done” with both: the plan, as you may have changed it on the way, and your recorded track. Open the plan again from the tour’s ⋮ menu, to share it or to do the tour again. You can export the track as GPX.</p>'),
    ('Review bus and cable-car sections',
     'OnPath recognises sections likely travelled by vehicle or lift. When finishing, review them and decide whether '
     'they count towards distance and time. Detection is a suggestion for you to check. You can change them again '

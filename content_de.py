@@ -651,7 +651,11 @@ HELP = [('erste-schritte',
     'zusammen als ZIP-Datei exportieren. Der Android-Teilen-Dialog bietet dir die verfügbaren Ziele zum Speichern oder '
     'Weitergeben an. Eine laufende Aufzeichnung ist darin nicht enthalten.</p><p>Eine zusätzliche Datei auf demselben '
     'Handy schützt nicht vor Geräteverlust. Kopiere wichtige Touren auch auf einen anderen Speicher. Wird die '
-    'automatische Sicherung nicht geschrieben, zeigt OnPath einen Hinweis an.</p>')]),
+    'automatische Sicherung nicht geschrieben, zeigt OnPath einen Hinweis an.</p>'
+    '<h3>Plan, Tour, Route und Track</h3><ul><li><b>Plan:</b> was du vorhast und speicherst. Gespeicherte Pläne stehen in „Meine Touren“ unter „Geplant“.</li>'
+    '<li><b>Tour:</b> was du machst oder gemacht hast. Abgeschlossene Touren stehen unter „Gemacht“.</li>'
+    '<li><b>Route:</b> der berechnete Weg auf der Karte.</li>'
+    '<li><b>Track:</b> die aufgezeichnete Linie einer Tour oder einer GPX-Datei.</li></ul>'),
  ('probleme',
   'Wenn etwas nicht klappt',
   'Fehlende Karten, Standortprobleme und Rückmeldungen.',
@@ -701,7 +705,7 @@ HELP = [('erste-schritte',
     '„Tour beenden“. OnPath fragt dann „Tour beenden?“: „Tour speichern“ legt die Tour unter „Meine Touren“ → „Gemacht“ ab. „Löschen“ '
     'musst du eine Sekunde gedrückt halten, dann kommt die Tour für 30 Tage in den Papierkorb. „Abbrechen“ lässt die Tour weiterlaufen. Du kannst die Tour behalten, ohne Fotos hochzuladen, sie zu teilen oder '
     'zu bewerten. Ein bloßes Sperren des Bildschirms beendet die Aufzeichnung nicht.</p>'
-    '<h3>Plan und Weg bleiben zusammen</h3><p>Gehst oder fährst du eine geplante Tour, speichert OnPath sie unter „Gemacht“ mit beidem: dem Plan, so wie du ihn unterwegs vielleicht geändert hast, und deinem tatsächlichen Weg. Über ⋮ → „Planen“ holst du den Plan zurück, zum Teilen oder um die Tour noch einmal zu gehen. Den Weg kannst du als GPX exportieren.</p><p>Wurde eine Fahrt erkannt, etwa mit Bus oder Seilbahn, kannst du beim Abschluss '
+    '<h3>Plan und Track bleiben zusammen</h3><p>Gehst oder fährst du eine geplante Tour, speichert OnPath sie unter „Gemacht“ mit beidem: dem Plan, so wie du ihn unterwegs vielleicht geändert hast, und deinem aufgezeichneten Track. Über ⋮ → „Planen“ holst du den Plan zurück, zum Teilen oder um die Tour noch einmal zu gehen. Den Track kannst du als GPX exportieren.</p><p>Wurde eine Fahrt erkannt, etwa mit Bus oder Seilbahn, kannst du beim Abschluss '
     'entscheiden, wie sie in den Tourwerten berücksichtigt wird. <a href="#fahrten">Erkannte Fahrten prüfen →</a></p>'),
    ('Bus- und Seilbahnfahrten berücksichtigen',
     '<p>OnPath erkennt Abschnitte, die du voraussichtlich mit einem Fahrzeug oder Lift zurückgelegt hast. Beim Beenden '
