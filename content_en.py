@@ -136,7 +136,7 @@ HELP_EN = [('getting-started',
     'profile and notes as in the app. “3D” shows the route in the terrain, “▶ Fly along” flies it.</li><li>Click “Share” and scan the QR code with your phone camera. The route '
     'opens in OnPath.</li><li>Let the phone download the maps for the route before you head out without '
     'reception.</li></ol><p>Often plan on the computer? Connect browser and phone once – your planned tours are then on '
-    'both. <a href="#pair">How to connect →</a></p>'),
+    'both. <a href="#pair">How to connect →</a></p><p>Planning several days? <a href="/help/multi-day-tours/">Plan a multi-day trip step by step</a>.</p>'),
    ('Connect browser and phone',
     '<p>Connect once – then your planned tours are in the browser and on your phone, both ways.</p>'
     '<h3>Connect</h3><ol><li>In the browser: click “Connect phone” at the top right, then “Connect phone” again in the window. A QR '
@@ -221,6 +221,7 @@ HELP_EN = [('getting-started',
     'outings together, then choose a save or sharing destination in Android’s Share dialog. A running '
     'recording is not included. Keep another copy off your phone to protect against device loss. OnPath shows a notice '
     'if an automatic backup fails.'
+    '<h3>Share a route plan with a link</h3><p>Open your route plan and choose “Share”. Send the link to your friends. They can open the plan in OnPath, adjust it and start navigation.</p>'
     '<h3>Planned, Done and Draft</h3><p>“Planned” changes only when you save. “Done” holds what you walked or rode: '
     'plan and track. “Draft” holds only what you dropped – the one plan that last left the map unsaved; there you can '
     'plan it again, save it or delete it. “Let’s go” does not overwrite a saved tour either: what you change on the '

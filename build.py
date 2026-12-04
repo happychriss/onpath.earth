@@ -63,7 +63,12 @@ def write(path,title,desc,body,lang='en',original=None):
     else:
         h=f'<a class="skip" href="#inhalt">Skip to content</a><header><div class="wrap header-row">{brand(lang)}<button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main navigation"><a href="/#discover">The app</a><a href="/about/">The idea</a><a href="/whats-next/">What’s next</a><a href="/help/">Help</a><a href="https://plan.onpath.earth/">Plan in your browser</a><a class="button small" href="/try/">Android beta {icon("arrow")}</a>{languages(lang,path)}</nav></div></header>'
         f=footer_en()
-    document='<!doctype html><html lang="'+lang+'"><head>'+head+'</head><body>'+h+'<main id="inhalt"'+(' class="home-v2"' if path=='/' else '')+'>'+body+'</main>'+f+'</body></html>'
+    if path=='/':
+        base='/de' if lang=='de' else ''
+        labels=('Die App','Vergleich','Routenplaner','Hilfe','Menü') if lang=='de' else ('The app','Compare apps','Route planner','Help','Menu')
+        help_path='/hilfe/' if lang=='de' else '/help/'
+        h=f'<a class="skip" href="#inhalt">{"Zum Inhalt" if lang=="de" else "Skip to content"}</a><header><div class="wrap header-row">{brand(lang)}<button class="menu" aria-expanded="false" aria-controls="navigation">{labels[4]} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{"Hauptnavigation" if lang=="de" else "Main navigation"}"><a href="{base}/#so-gehts">{labels[0]}</a><a href="{base}/#vergleich">{labels[1]}</a><a href="{base}/#browser">{labels[2]}</a><a href="{base}{help_path}">{labels[3]}</a>{languages(lang,path)}</nav></div></header>'
+    document='<!doctype html><html lang="'+lang+'"><head>'+head+'</head><body'+(' class="homepage"' if path=='/' else '')+'>'+h+'<main id="inhalt"'+(' class="home-v2"' if path=='/' else '')+'>'+body+'</main>'+f+'</body></html>'
     dest=OUT/local.strip('/')/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(document)
 def intro(title,desc,eye='OnPath'):
     return f'<section class="page-hero"><div class="wrap"><p class="eyebrow">{eye}</p><h1>{title}</h1><p class="lead">{desc}</p></div></section>'
