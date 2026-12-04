@@ -30,7 +30,7 @@ ARTICLES = {
  ('Useful feedback does not need technical knowledge', 'Tell the developer what you were trying to do, what happened and what you expected. Your phone model and app version help. An unclear instruction is useful feedback too.'),
  ('For technically experienced users', 'Early APK releases and discussions are available in the app’s GitHub repository. The GitHub and future Play builds may use different signatures: back up your tours before changing between them. OnPath itself does not need an account.')]),
  '/project/': ('Open code. Clear information.', 'OnPath is an independent project by Christian Neuhaus.', [
- ('Current status', 'As of 4 December 2026, checked against app version 0.18.18 and the planner at plan.onpath.earth. The website is still a test version and hidden from search engines; the legal notice and privacy notes are reviewed before the public launch. Phase 1 currently requires a personal invitation and approval from Christian. The closed test group is the next step; see the Try page for access.'),
+ ('Current status', 'As of 4 December 2026, checked against app version 0.18.19 and the planner at plan.onpath.earth. The website is still a test version and hidden from search engines; the legal notice and privacy notes are reviewed before the public launch. Phase 1 currently requires a personal invitation and approval from Christian. The closed test group is the next step; see the Try page for access.'),
  ('Image credits', 'Home page photograph: Christian Neuhaus, near Vellau (South Tyrol). Portrait: Christian Neuhaus, private. The screen images are real captures of the app (with a simulated ride) and of the planner. The logo follows the original app artwork.'),
  ('Code and maps', 'App source: happychriss/OnPath, Apache 2.0. Map data © OpenStreetMap contributors. Routing uses BRouter. Manrope font © The Manrope Project Authors, SIL Open Font License 1.1.'),
  ('Independent', 'OnPath is not affiliated with Komoot or Google. No endorsement or partnership is claimed.')]),
@@ -189,7 +189,7 @@ HELP_EN = [('getting-started',
     'start, stop or destination. This transfers the place, not a complete Google route. Short links may need a '
     'connection to resolve.'),
    ('Online search and privacy',
-    'When you are online, search sends the query and a position rounded to about 1 km to komoot’s Photon service. For a '
+    'When you are online, search sends the query and a position rounded to about 3 km to komoot’s Photon service. For a '
     'shared place OnPath may resolve a short Google Maps link at Google and, if its own search finds nothing certain, '
     'ask your phone’s address service (usually Google). When you open Google Maps, Google’s own terms and privacy '
     'policy apply. Opening hours are not guaranteed to be current. <a href="/privacy/">More on privacy</a>.'),
