@@ -94,6 +94,10 @@
 .app-comparison .comparison-notes p { margin: 0; font-size: var(--type-label); line-height: 1.55; color: var(--comparison-muted); }
 .comparison-legend .comparison-value { margin-inline-end: 3px; }
 .comparison-legend .comparison-value:not(:first-child) { margin-inline-start: .65em; }
+.comparison-perspective { max-width: 78ch; margin: 24px 0 16px; }
+.app-comparison .comparison-perspective h3 { margin: 0 0 8px; font-size: var(--type-body); line-height: 1.4; color: var(--comparison-ink); font-weight: 700; }
+.app-comparison .comparison-notes .comparison-perspective p { margin: 0 0 8px; font-size: var(--type-body); line-height: 1.55; }
+.app-comparison .comparison-notes .comparison-perspective p:last-child { margin-bottom: 0; }
 .comparison-notes details { padding: 0; border: 0; }
 .comparison-notes summary { width: fit-content; padding: 6px 23px 6px 0; font-size: var(--type-label); color: var(--comparison-green); }
 .app-comparison .comparison-notes details p { max-width: 78ch; margin-top: 8px; }
