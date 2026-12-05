@@ -68,6 +68,10 @@
 .home-v2 .outdoors-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .home-v2 .outdoors-copy .lead{margin-top:24px}
 .home-v2 .offline-preparation{margin-top:20px}
+.home-v2 .map-preparation-details{margin-top:20px;padding-block:0;border-top:1px solid var(--line)}
+.home-v2 .map-preparation-details summary{display:flex;align-items:center;min-height:48px;padding-block:10px;font-size:var(--type-action);font-weight:600;line-height:1.5;color:var(--green)}
+.home-v2 .map-preparation-details summary:after{top:50%;transform:translateY(-50%)}
+.home-v2 .map-preparation-details p{margin:0;padding-bottom:18px;font-size:var(--type-body);line-height:1.75}
 .home-v2 .outdoors-visual{display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px;background:#dce3d4;border-radius:var(--radius-panel);min-width:0}
 .home-v2 .section-counter,.home-v2 .offline-note{font-size:var(--type-label);color:var(--green);line-height:1.6}
 .home-v2 .outdoors-phone{width:210px;border:4px solid #344b3b;border-radius:var(--radius-phone);box-shadow:var(--shadow-float)}
