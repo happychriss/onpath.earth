@@ -575,7 +575,7 @@ HELP = [('erste-schritte',
     'Gespeichert“, ist alles drüben.</p><p>Was du auf dem Handy speicherst, kommt von selbst in den Browser unter „Meine '
     'Touren“. Das Handy gleicht ab, wenn die App startet, nach einer Änderung und solange „Meine Touren“ oder „Browser-Abgleich“ '
     'offen ist. Während einer Tour warten die geplanten Touren bis nach der Tour. Aufgezeichnete Touren bleiben auf dem Handy.</p>'
-    '<p>Wurde dieselbe Tour auf beiden Geräten geändert, gilt die neuere Fassung; die ältere bleibt als „(Kopie)“ erhalten. '
+    '<p>Wurde dieselbe Tour auf beiden Geräten geändert, bleiben beide Fassungen erhalten, eine davon mit dem Zusatz „(Kopie)“. '
     'Löschst du eine geplante Tour im Browser, kommt sie auf dem Handy in den Papierkorb. Löschst du sie auf dem Handy, '
     'verschwindet sie auch im Browser.</p>[[shots:app-verbunden,app-routen]]'
     '<h3>Trennen</h3><p>Im Browser: Klicke oben rechts auf dein Handy und im Fenster unten auf „Trennen“. Oder in der '

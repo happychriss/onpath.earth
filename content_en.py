@@ -150,7 +150,7 @@ HELP_EN = [('getting-started',
     'save on your phone comes to the browser’s “My tours” by itself. The phone syncs when the app starts, after a change '
     'and while “My tours” or “Browser sync” is open. During a tour, planned tours wait until the tour is over. '
     'Recorded outings stay on your phone.</p>'
-    '<p>If the same tour was changed on both devices, the newer version counts; the older one is kept as “(copy)”. '
+    '<p>If the same tour was changed on both devices, both versions are kept, one of them marked “(copy)”. '
     'If you delete a planned tour in the browser, it goes to the recycle bin on your phone. If you delete it on your phone, '
     'it disappears from the browser too.</p>[[shots:app-verbunden,app-routen]]'
     '<h3>Disconnect</h3><p>In the browser: click your phone at the top right, then “Disconnect” at the bottom of the window. '
