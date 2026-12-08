@@ -554,6 +554,7 @@ HELP = [('erste-schritte',
     'zwischen Browser und Handy wechselt. Eine andere Wegewahl, Schwierigkeit oder Aktivität ergibt eine andere Route: '
     'Ein gespeicherter Plan gilt danach als nicht gespeichert.</p>'),
    ('Am Computer planen und aufs Handy übertragen',
+    '<p><a class="text-link" href="https://plan.onpath.earth/">Routenplaner öffnen →</a></p>'
     '<ol><li>Öffne <a href="https://plan.onpath.earth/">plan.onpath.earth</a> am Computer – ohne Konto und ohne '
     'Installation.</li><li>Setze Start, Ziel und Stopps mit der Maus oder öffne eine GPX-Datei. Zeit, '
     'Höhenprofil und Hinweise siehst du wie in der App. Mit „3D“ siehst du die Strecke im Gelände, mit „▶ Abfliegen“ '

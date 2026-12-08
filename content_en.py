@@ -131,6 +131,7 @@ HELP_EN = [('getting-started',
     'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
     'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.'),
    ('Plan on a computer and transfer to your phone',
+    '<p><a class="text-link" href="https://plan.onpath.earth/">Open the route planner →</a></p>'
     '<ol><li>Open <a href="https://plan.onpath.earth/">plan.onpath.earth</a> on your computer – no account, nothing '
     'to install.</li><li>Set start, destination and stops with the mouse, or open a GPX file. You see time, elevation '
     'profile and notes as in the app. “3D” shows the route in the terrain, “▶ Fly along” flies it.</li><li>Click “Share” and scan the QR code with your phone camera. The route '
