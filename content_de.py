@@ -684,7 +684,7 @@ HELP = [('erste-schritte',
     'Weitergeben an. Eine laufende Aufzeichnung ist darin nicht enthalten.</p><p>Eine zusätzliche Datei auf demselben '
     'Handy schützt nicht vor Geräteverlust. Kopiere wichtige Touren auch auf einen anderen Speicher. Wird die '
     'automatische Sicherung nicht geschrieben, zeigt OnPath einen Hinweis an.</p>'
-    '<h3>Einen Tourenplan per Link teilen</h3><p>Öffne deinen Tourenplan und wähle „Teilen“. Gib den Link an deine Freunde weiter. Sie können den Plan in OnPath öffnen, anpassen und die Navigation starten.</p>'
+    '<h3>Einen Plan per Link teilen</h3><p>Öffne deinen Plan und wähle „Teilen“. Gib den Link an deine Freunde weiter. Sie können den Plan in OnPath öffnen, anpassen und die Navigation starten.</p>'
     '<h3>Geplant, Gemacht und Entwurf</h3><p>„Geplant“ ändert sich nur, wenn du speicherst. „Gemacht“ hat, was du '
     'gegangen oder gefahren bist: Plan und Track. „Entwurf“ hat nur, was du verworfen hast – den einen Plan, der zuletzt '
     'ungespeichert die Karte verlassen hat; dort kannst du ihn wieder planen, speichern oder löschen. Auch „Los geht’s“ '

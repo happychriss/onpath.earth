@@ -41,10 +41,10 @@ HELP_EN = [
              '<p>You are out alone in the mountains and someone at home wants to know where you are. With “Share location” you send a link, for example by Signal or WhatsApp. Whoever opens it sees in their browser your way so far, your last position and when it arrived. Nobody needs an app or an account for it.</p>'
              '<p>Sharing works one way only: you do not see the others, and there are no groups.</p>'),
             ('Share your location',
-             '<p>Start your outing. In navigation, the share symbol sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Tour of Anna”. You can also leave the field empty.</p>'
+             '<p>Start your tour. In navigation, the share symbol sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Tour of Anna”. You can also leave the field empty.</p>'
              '<p>Android’s share menu opens next. Choose your messaging app and send the link to the people who should follow you.</p>'
              '[[shots:teilen-knopf,teilen-link]]'),
-            ('During the outing',
+            ('During the tour',
              '<p>While you share, the symbol is green. Your phone sends the new points about every two minutes, less often while you stand still. Your recording does not depend on it and carries on as usual.</p>'
              '<p>Without a connection, “Location · waiting for network” appears below the navigation. No points are lost: as soon as the phone has reception again, it sends them.</p>'
              '[[shots:teilen-aktiv,teilen-wartet]]'),
@@ -54,10 +54,10 @@ HELP_EN = [
              '[[shots:teilen-seite]]'),
             ('Stop sharing',
              '<p>Tap the green symbol again and choose “Stop sharing”. The data on the server is deleted at once and the link no longer works. “Share link again” sends the same link to more people. You also find both in the tour settings (⚙).</p>'
-             '<p>When you finish the outing, sharing ends too. The others still see your whole way for 12 hours, then the server deletes everything. Your next outing gets a new link.</p>'
+             '<p>When you end the tour, sharing ends too. The others still see your whole way for 12 hours, then the server deletes everything. Your next tour gets a new link.</p>'
              '[[shots:teilen-beendet]]'),
             ('Who can read what',
-             '<p>Your phone encrypts everything before it is sent. The key is only in the link you send. Our server sees locked data only and cannot read your position or your name. Whoever has the link sees your outing, also if the link was forwarded, so send it only to people you trust. <a href="/privacy/#section-6">More in the privacy notes</a>.</p>'),
+             '<p>Your phone encrypts everything before it is sent. The key is only in the link you send. Our server sees locked data only and cannot read your position or your name. Whoever has the link sees your tour, even if the link was forwarded, so send it only to people you trust. <a href="/privacy/#section-6">More in the privacy notes</a>.</p>'),
         ],
     ),
 ]

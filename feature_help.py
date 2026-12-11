@@ -86,7 +86,7 @@ HELP_EN = [
              '[[shots:rundtour-vorschlaege]]'),
             ('Use the loop as your plan',
              '<p>Choose <strong>“Use this”</strong> to turn the suggestion into your plan. Check the course, elevation profile and route notices. You can add stops or change the route.</p>'
-             '<p>Before an offline outing, wait until the required maps and data have finished downloading. Then you can set off. <a href="/help/offline/#prepare">Prepare an offline outing</a>.</p>'),
+             '<p>Before a tour without reception, wait until the required maps and data have finished downloading. Then you can set off. <a href="/help/offline/#prepare">Prepare for a tour without reception</a>.</p>'),
             ('If no suitable loop appears',
              '<p>Try a different start or a wider time range and check your activity. Suggestions depend on the usable paths and area data available. Missing data needs an internet connection to download first.</p>'),
         ],

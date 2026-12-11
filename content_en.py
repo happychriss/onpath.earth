@@ -40,7 +40,7 @@ from contribution_content import CONTRIBUTE_EN
 ARTICLES['/contribute/'] = CONTRIBUTE_EN
 
 HELP_EN = [('getting-started',
-  'Your first outing',
+  'Your first tour',
   'Install, prepare an area and plan a short route.',
   'start install location android',
   [('Prepare at home',
@@ -55,7 +55,7 @@ HELP_EN = [('getting-started',
     'point and choose “Set as start”, then add your destination and stops. Check distance, climbing, time and route '
     'hints. Wait for the required maps to finish downloading and begin with a short, familiar route.'),
    ('Let’s go',
-    'Tap “Let’s go”. OnPath guides you and records your outing. A plan you have not saved yet is saved in “My tours” → '
+    'Tap “Let’s go”. OnPath guides you and records your tour. A plan you have not saved yet is saved in “My tours” → '
     '“Planned”; a saved tour stays as you saved it. On the '
     'way the bar at the bottom is locked against pocket taps: hold “Stop” or “Plan” for about a second until the '
     'button fills; the bar then stays open for 20 seconds. Set how long to hold in Settings → Navigation.')]),
@@ -66,8 +66,8 @@ HELP_EN = [('getting-started',
   [('What works offline',
     'OnPath automatically downloads maps for your route and its surroundings while you plan, including its place and '
     'address database. In fully downloaded areas, you can search addresses and places, plan, navigate and recalculate '
-    'routes directly on your phone. Additional online search supplements local results; it is not required for local '
-    'search. Google Maps is a separate service with its own downloaded areas and offline capabilities.'),
+    'routes directly on your phone. When you are connected, online results are added; the search on your phone does not '
+    'need them. Google Maps is a separate service with its own downloaded areas and offline capabilities.'),
    ('Before leaving',
     'Plan while connected, preferably on Wi-Fi. Wait for automatic downloads to finish and include larger detours and '
     'the return route. Check Settings → Offline maps. Try search and a small route change with mobile data and Wi-Fi '
@@ -157,7 +157,7 @@ HELP_EN = [('getting-started',
     'app – that opens it in the browser. If the browser still opens: Android settings → Apps → OnPath → “Open by '
     'default” → turn on “Open supported links”.</p>[[shots:web-handy,app-koppeln]]'
     '<h3>Your planned tours on both</h3><p>At the top right you now see your phone’s name with a green dot. '
-    'A click on “Save” saves the plan and sends it to your phone as well – it appears there under “My '
+    'Clicking “Save” saves the plan and sends it to your phone as well – it appears there under “My '
     'tours”, marked “New” or “Changed”. When the button says “✓ Saved”, everything is there.</p><p>What you '
     'save on your phone comes to the browser’s “My tours” by itself. The phone syncs when the app starts, after a change '
     'and while “My tours” or “Browser sync” is open. During a tour, planned tours wait until the tour is over. '
@@ -176,7 +176,7 @@ HELP_EN = [('getting-started',
   'edit change detour route navigation',
   [('Switch to editing',
     'Hold “Plan” at the bottom until the button fills. You are back in the plan, with a light blue band at the top; '
-    'your recording keeps running. “Stop” rests recording and guidance; then there is only “Continue” and “End tour”.'),
+    'your recording keeps running. “Stop” pauses recording and guidance; then there is only “Continue” and “End tour”.'),
    ('Adjust the next part',
     'Find a café, say, and tap “Set as stop”, remove a stop or add a new destination, and check the new route. Recalculation works offline when all the required '
     'areas are ready.'),
@@ -189,7 +189,7 @@ HELP_EN = [('getting-started',
     'automatically when off route” in Settings → Navigation. It is off until you turn it on and works only with the '
     '“Off-route warning”. OnPath then takes the way back without asking and tells you what changed, for example '
     '“New route · 300 m longer”. '
-    'No questions while the outing is stopped.')]),
+    'No questions while the tour is stopped.')]),
  ('places',
   'Places and Google Maps',
   'Find a café, check details and plan the way there.',
@@ -228,27 +228,27 @@ HELP_EN = [('getting-started',
   'Take an existing route with you and keep your own.',
   'gpx import export backup file adfc',
   [('What a GPX file contains',
-    'It holds the course of a route. Tourist organisations, cycling clubs and other people can provide tours in this '
-    'format.'),
+    'A GPX file holds the line of a route. Many tourist regions, hiking websites and cycling clubs offer tours in this '
+    'format, so you can use one tour in different apps.'),
    ('Open a route',
     'Download the file to your phone and open it in OnPath via “My tours” → “Import GPX” or Android’s file manager. '
     'In the browser planner, click “GPX” at the top or drag the file onto the map. '
     'Check the activity and route, then download the maps. Follow the track as it is, or tap “Make a plan from it” to '
     'edit it like your own plan; the way is then recalculated for your activity.'),
    ('Keep your own files',
-    'Your tours are stored in the app. OnPath also writes saved plans and completed outings as GPX files in an '
+    'Your tours are stored in the app. OnPath also writes saved plans and completed tours as GPX files in an '
     'accessible folder, Documents/OnPath by default. Choose another folder in Settings → Backup. Android 8–9 needs '
     'storage permission for the default folder; after reinstalling, grant access to a chosen folder again. Use '
     'Android’s file manager to copy the files to a computer, share them or edit them in suitable apps. GPX is an open '
     'format. External edits are not automatically imported back into OnPath. In “My tours” → “Export all (ZIP)”, export all completed '
-    'outings together, then choose a save or sharing destination in Android’s Share dialog. A running '
+    'tours together, then choose a save or sharing destination in Android’s Share dialog. A running '
     'recording is not included. Keep another copy off your phone to protect against device loss. OnPath shows a notice '
     'if an automatic backup fails.'
-    '<h3>Share a route plan with a link</h3><p>Open your route plan and choose “Share”. Send the link to your friends. They can open the plan in OnPath, adjust it and start navigation.</p>'
+    '<h3>Share a plan with a link</h3><p>Open your plan and choose “Share”. Send the link to your friends. They can open the plan in OnPath, adjust it and start navigation.</p>'
     '<h3>Planned, Done and Draft</h3><p>“Planned” changes only when you save. “Done” holds what you walked or rode: '
     'plan and track. “Draft” holds only what you dropped – the one plan that last left the map unsaved; there you can '
     'plan it again, save it or delete it. “Let’s go” does not overwrite a saved tour either: what you change on the '
-    'way is then with the tour under “Done”. When a row in “My tours” shows a map picture, the list ends with a '
+    'way is kept with the tour under “Done”. When a row in “My tours” shows a map picture, the list ends with a '
     'line crediting OpenStreetMap for the map pictures.</p>'
     '<h3>Plan, tour, route and track</h3><ul><li><b>Plan:</b> what you intend to do and save. Saved plans are in “My tours” under “Planned”.</li>'
     '<li><b>Tour:</b> what you are doing or have done. Completed tours are under “Done”.</li>'
@@ -268,7 +268,7 @@ HELP_EN = [('getting-started',
     'Note your phone model, app version, what you tried and what happened. You can create a file with more details in '
     'Settings → Diagnostics → “Send problem report”. Nothing is sent automatically. Check it for private tour '
     'information before sharing.'),
-   ('Continue an interrupted outing',
+   ('Continue an interrupted tour',
     'OnPath saves recorded points continuously and keeps the navigation state on the phone. If the app is stopped, the '
     'phone restarts or recording is interrupted, reopen OnPath. In the unfinished-tour dialog, choose “Continue” to '
     'carry on, “Save” to keep the recorded part, or “Delete” to discard it deliberately. Time while the phone was off '
@@ -276,7 +276,7 @@ HELP_EN = [('getting-started',
     'href="/help/battery-backup/#background">Check background settings →</a>')]),
  ('navigation',
   'Follow the way',
-  'Junctions, arrival time and ending your outing.',
+  'Junctions, arrival time and ending your tour.',
   'left right vibration recording time lock screen',
   [('Before a turn',
     'OnPath shows the next turn and gives cues where you could take the wrong way. Spoken directions give the '
@@ -292,20 +292,20 @@ HELP_EN = [('getting-started',
     'On the handlebar, the quiet view shows direction, distance and arrival; the map returns before the turn.'),
    ('Finish deliberately',
     'Hold “Stop” and tap “End tour”. At the destination OnPath asks by itself: “Keep recording” or “End tour”. OnPath then asks '
-    '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the outing going. Keep your outing without questions about uploading photos, '
+    '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the tour going. Keep your tour without questions about uploading photos, '
     'sharing or ratings. Locking the phone does not end recording. If OnPath detected a bus or cable-car section, '
     'review how it should count. <a href="#rides">Review detected rides →</a>'
     '<h3>Plan and track stay together</h3><p>If you walk or ride a planned tour, OnPath saves it under “Done” with both: the plan, as you may have changed it on the way, and your recorded track. Open the plan again from the tour’s ⋮ menu, to share it or to do the tour again. You can export the track as GPX.</p>'),
    ('Review bus and cable-car sections',
     'OnPath recognises sections likely travelled by vehicle or lift. When finishing, review them and decide whether '
     'they count towards distance and time. Detection is a suggestion for you to check. You can change them again '
-    'later via ⋮ → “Edit rides” on the saved outing.')]),
+    'later via ⋮ → “Edit rides” on the saved tour.')]),
  ('battery-backup',
   'Battery and backup',
   'Keep recording and keep a second copy of your tours.',
   'battery backup zip recycle bin android background samsung xiaomi huawei honor oneplus oppo',
   [('Background restrictions',
-    '<p>If recording stops, check location permissions, notifications and the battery setting under Settings → Apps → OnPath.</p><h3 id="samsung">Samsung: recording with the screen locked</h3><p>Menu names can vary slightly by Galaxy model and Android version.</p><ol><li><b>Allow unrestricted use.</b> Open Settings → Apps → OnPath → Battery and select “Unrestricted”.</li><li><b>Check sleeping apps.</b> Open Settings → Battery → Background usage limits. On older phones, go through Battery and device care → Battery. Remove OnPath from “Sleeping apps” and “Deep sleeping apps” if listed. Add OnPath to “Never sleeping apps” if it is available to select there.</li></ol><p>Then start a short test outing and lock the screen. Afterwards, check that your outing was still recorded.</p><p>More help: <a href="https://www.samsung.com/us/support/troubleshoot/TSG10001337/">Samsung Support</a> and <a href="https://dontkillmyapp.com/samsung">the Samsung guide at dontkillmyapp</a>.</p><h3 id="other-phones">Other phones</h3><p>For other brands, see the manufacturer guides by the Urbandroid Team at <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a>: <a id="xiaomi" href="https://dontkillmyapp.com/xiaomi">Xiaomi, Redmi and POCO</a> · <a id="huawei" href="https://dontkillmyapp.com/huawei">Huawei and Honor</a> · <a id="oneplus" href="https://dontkillmyapp.com/oneplus">OnePlus</a>. You can also choose further manufacturers there.</p>'),
+    '<p>If recording stops, check location permissions, notifications and the battery setting under Settings → Apps → OnPath.</p><h3 id="samsung">Samsung: recording with the screen locked</h3><p>Menu names can vary slightly by Galaxy model and Android version.</p><ol><li><b>Allow unrestricted use.</b> Open Settings → Apps → OnPath → Battery and select “Unrestricted”.</li><li><b>Check sleeping apps.</b> Open Settings → Battery → Background usage limits. On older phones, go through Battery and device care → Battery. Remove OnPath from “Sleeping apps” and “Deep sleeping apps” if listed. Add OnPath to “Never sleeping apps” if it is available to select there.</li></ol><p>Then start a short test tour and lock the screen. Afterwards, check that your tour was still recorded.</p><p>More help: <a href="https://www.samsung.com/us/support/troubleshoot/TSG10001337/">Samsung Support</a> and <a href="https://dontkillmyapp.com/samsung">the Samsung guide at dontkillmyapp</a>.</p><h3 id="other-phones">Other phones</h3><p>For other brands, see the manufacturer guides by the Urbandroid Team at <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a>: <a id="xiaomi" href="https://dontkillmyapp.com/xiaomi">Xiaomi, Redmi and POCO</a> · <a id="huawei" href="https://dontkillmyapp.com/huawei">Huawei and Honor</a> · <a id="oneplus" href="https://dontkillmyapp.com/oneplus">OnePlus</a>. You can also choose further manufacturers there.</p>'),
    ('Before a long day',
     'Charge your phone and consider a power bank. Battery use has not been measured across many devices. Screen use '
     'and reception affect runtime. When the phone lies still, for example during a long break, the motion sensor decides: '
@@ -320,7 +320,7 @@ HELP_EN = [('getting-started',
    ('A second copy',
     'OnPath writes additional GPX files to Documents/OnPath by default; choose another folder in Settings → Backup. '
     'Copy important files to a computer or other storage. A copy on the same phone does not protect against losing it. '
-    'In “My tours” → “Export all (ZIP)” export all completed outings together to save or share. Deleted tours stay in the recycle '
+    'In “My tours” → “Export all (ZIP)” export all completed tours together to save or share. Deleted tours stay in the recycle '
     'bin for 30 days. After reinstalling, select the existing backup folder to restore and grant access again. <a '
     'href="/help/gpx/#your-files">Find and export your files →</a>')])]
 
