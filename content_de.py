@@ -99,7 +99,7 @@ MORE={'de': {'eye': 'Auf dem Rad und zu Fuß',
                    'Cable car or bus? Your tour still adds up.',
                    'Rides are recognised and can simply be left out at the end.')],
         'links': [('/cycling/', 'More about cycling'), ('/hiking/', 'More about hiking')]}}
-SHOTS={'de':dict(top='So sieht OnPath aus',tag='App-Bildschirme',ctl='Bildschirm wählen',items=[('plan-wandern','Wandern','Planung einer Wanderung von Vellau zur Leiteralm mit Karte, Zeit und Höhenprofil','Wandern T2: Zeit, Höhenprofil und steile Abschnitte.'),('plan-ebike','E-Bike','Dieselbe Strecke mit dem E-Bike geplant, mit Hinweis auf Schiebestrecke','E-Bike: Untergrund und Schiebestrecken vor dem Start erkennen.'),('ort-google-maps','Ort finden','Menü zum Gasthof Hochmuth mit „Als neues Ziel anhängen“ und „In Google Maps öffnen“','Gasthof Hochmuth gefunden: als Ziel oder Stopp übernehmen oder bei Google Maps nach den Öffnungszeiten schauen.')]),'en':dict(top='What OnPath looks like',tag='App screens',ctl='Choose a screen',items=[('plan-wandern','Hiking','A hike planned from Vellau to the Leiteralm with map, time and elevation profile','Hike T2: time, elevation profile and steep sections.'),('plan-ebike','E-bike','The same route planned by e-bike, with a note about pushing','E-bike: check surfaces and pushing sections before setting off.'),('ort-google-maps','Find a place','Menu for the Gasthof Hochmuth with “Add as new destination” and “Open in Google Maps”','Found the Gasthof Hochmuth: add it as a destination or stop, or check the opening hours in Google Maps.')])}
+SHOTS={'de':dict(top='So sieht OnPath aus',tag='App-Bildschirme',ctl='Bildschirm wählen',items=[('plan-wandern','Wandern','Planung einer Wanderung von Vellau zur Leiteralm mit Karte, Zeit und Höhenprofil','Wandern T2: Zeit, Höhenprofil und steile Abschnitte.'),('plan-ebike','E-Bike','Dieselbe Strecke mit dem E-Bike geplant, mit Hinweis auf Schiebestrecke','E-Bike: Untergrund und Schiebestrecken vor dem Start erkennen.'),('ort-google-maps','Ort finden','Menü zum Gasthof Hochmuth mit „Als Ziel“, „Als Stopp“, „Merken“ und „Google Maps“','Gasthof Hochmuth gefunden: als Ziel oder Stopp übernehmen oder bei Google Maps nach den Öffnungszeiten schauen.')]),'en':dict(top='What OnPath looks like',tag='App screens',ctl='Choose a screen',items=[('plan-wandern','Hiking','A hike planned from Vellau to the Leiteralm with map, time and elevation profile','Hike T2: time, elevation profile and steep sections.'),('plan-ebike','E-bike','The same route planned by e-bike, with a note about pushing','E-bike: check surfaces and pushing sections before setting off.'),('ort-google-maps','Find a place','Menu for the Gasthof Hochmuth with “Set as destination”, “Set as stop”, “Add to favorites” and “Google Maps”','Found the Gasthof Hochmuth: add it as a destination or stop, or check the opening hours in Google Maps.')])}
 def app_shots(lang='de'):
     S=SHOTS[lang]; first=S['items'][0]
     src=lambda k:'/assets/app/'+k+'-'+lang+'.webp'
@@ -569,7 +569,7 @@ HELP = [('erste-schritte',
     '<p>Aus einer GPX-Datei macht der Planer einen Plan entlang des Tracks. Oben rechts blendest du „GPX-Track“ und '
     '„Geplanter Weg“ ein und aus; wo der Track vom geplanten Weg abweicht, ist er rot. Im Plan steht, wie genau beide '
     'zusammenpassen, etwa „Der geplante Weg folgt dem Track auf 94 %.“, darunter die Abweichungen. Ein Klick auf eine '
-    'Abweichung zeigt die Stelle auf der Karte.</p>'
+    'Abweichung zeigt die Stelle auf der Karte.</p>[[shots:web-gpx]]'
     '<p>Der Planer arbeitet in einem Tab. Öffnest du ihn in einem zweiten, machst du dort mit „Hier weiterarbeiten“ weiter.</p>'
     '<p>Du planst öfter am Computer? Dann verbinde Browser und Handy einmal – deine '
     'geplanten Touren sind danach auf beiden Geräten. <a href="#koppeln">So verbindest du →</a></p><p>Mehrere Tage unterwegs? <a href="/hilfe/mehrtagestouren/">Mehrtagestouren Schritt für Schritt</a>.</p>'),
@@ -580,7 +580,7 @@ HELP = [('erste-schritte',
     'auf „Browser verbinden“ (auch unter Einstellungen), dann auf „Kamera öffnen“ und scanne den Code.</li><li>OnPath zeigt sechs Prüfziffern. Stimmen sie mit denen im Browser '
     'überein, tippe auf „Verbinden“. Danach bist du wieder in „Meine Touren“.</li></ol><p>Scanne den Code mit OnPath, nicht mit der Kamera-App des '
     'Handys – die öffnet ihn im Browser. Öffnet sich trotzdem der Browser: Android-Einstellungen → Apps → OnPath → '
-    '„Standardmäßig öffnen“ → „Unterstützte Links öffnen“ einschalten.</p>[[shots:web-handy,app-koppeln]]'
+    '„Standardmäßig öffnen“ → „Unterstützte Links öffnen“ einschalten.</p>[[shots:web-koppeln,app-koppeln]]'
     '<h3>Deine geplanten Touren auf beiden Geräten</h3><p>Oben rechts siehst du jetzt den Namen deines Handys mit einem grünen '
     'Punkt. Ein Klick auf „Speichern“ speichert den Plan und schickt ihn auch aufs '
     'Handy – dort erscheint er unter „Meine Touren“, markiert mit „Neu“ oder „Geändert“. Steht auf dem Knopf „✓ '
@@ -591,7 +591,7 @@ HELP = [('erste-schritte',
     'Aufgezeichnete Touren zählen nicht mit. Sind es beim Verbinden mehr, sagt OnPath, wie viele du vorher löschen musst.</p>'
     '<p>Wurde dieselbe Tour auf beiden Geräten geändert, bleiben beide Fassungen erhalten, eine davon mit dem Zusatz „(Kopie)“. '
     'Löschst du eine geplante Tour im Browser, kommt sie auf dem Handy in den Papierkorb. Löschst du sie auf dem Handy, '
-    'verschwindet sie auch im Browser.</p>[[shots:app-verbunden,app-routen]]'
+    'verschwindet sie auch im Browser.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
     '<h3>Trennen</h3><p>Im Browser: Klicke oben rechts auf dein Handy und im Fenster unten auf „Trennen“. Oder in der '
     'App: Einstellungen → Browser-Abgleich → „Trennen“. Deine geplanten Touren bleiben auf beiden Geräten.</p>[[shots:app-trennen]]'
     '<p>Ende-zu-Ende verschlüsselt, ohne Konto. Gib den QR-Code nicht weiter – wer ihn scannt, sieht deine '

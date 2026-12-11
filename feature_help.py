@@ -82,7 +82,7 @@ HELP_EN = [
              '[[shots:rundtour-wunsch]]'),
             ('Browse the suggestions',
              '<p>The results appear as cards side by side. Swipe through the row and select a trip. The map shows the course of the selected suggestion.</p>'
-             '<p>Distance, time, climbing and a short description help you choose. Check the road and path notes too. Use “Change wish” to adjust your search.</p>'
+             '<p>Distance, time, climbing and a short description help you choose. Check the road and path notes too. Use “Change preferences” to adjust your search.</p>'
              '[[shots:rundtour-vorschlaege]]'),
             ('Use the loop as your plan',
              '<p>Choose <strong>“Use this”</strong> to turn the suggestion into your plan. Check the course, elevation profile and route notices. You can add stops or change the route.</p>'
@@ -94,15 +94,15 @@ HELP_EN = [
     (
         'multi-day-tours', 'Plan a multi-day tour',
         'Combine plans and GPX tracks, choose overnight stops and add hotels.',
-        'multi day tour stages GPX append join hotel overnight grey points moon',
+        'multi day tour stages GPX append join hotel overnight gray points moon',
         [
             ('Build a journey around your route',
              '<p>You want to cycle from Munich to Venice. You know the direction, and the daily stages can take shape as you plan. Turn a route into a multi-day tour in the browser planner. Later, choose each day on your connected phone.</p>'
              '<p>The example works just as well for a multi-day hike. Open <a href="https://plan.onpath.earth/">the browser planner</a> and click <strong>“Multi-day tour”</strong> at the top.</p>'),
             ('Start with your own plan or a GPX file',
-             '<p>In the first step, choose <strong>“Load GPX track”</strong> or <strong>“Open saved route”</strong>. An existing route can become the basis of your journey.</p>'
-             '<p>Already planned your route on the map? Click <strong>“Multi-day tour”</strong> at the top: the open plan becomes the base of your trip. Or save your plan and open it later with <strong>“Open saved route”</strong>.</p>'
-             '<p>For a GPX track, move the start and end on the line or in the elevation profile. Excluded sections turn grey. Turn the section you want into an editable plan and check the calculated route. Your original file is kept.</p>'
+             '<p>In the first step, choose <strong>“Load GPX track”</strong> or <strong>“Open saved plan”</strong>. An existing route can become the basis of your journey.</p>'
+             '<p>Already planned your route on the map? Click <strong>“Multi-day tour”</strong> at the top: the open plan becomes the base of your trip. Or save your plan and open it later with <strong>“Open saved plan”</strong>.</p>'
+             '<p>For a GPX track, move the start and end on the line or in the elevation profile. Excluded sections turn gray. Turn the section you want into an editable plan and check the calculated route. Your original file is kept.</p>'
              '[[shots:mehrtage-start]]'),
             ('Append another route',
              '<p>Does your first GPX track end at the Brenner Pass? Under <strong>“Append more”</strong>, load the next file, perhaps from the Brenner Pass to Venice. Trim it if needed and choose <strong>“Append to the route”</strong>. You can also add a saved route here.</p>'
@@ -111,14 +111,14 @@ HELP_EN = [
              '<p>Choose <strong>“Next: set the days”</strong> and name your journey. Set daily limits for time and climbing. OnPath suggests a number of days from those limits. Adjust it with plus and minus.</p>'
              '<p>Suppose you choose six days. After “Done”, the overview shows distance, climbing and estimated time for each stage. If a day exceeds a limit, OnPath highlights that value in orange.</p>'
              '[[shots:mehrtage-tage]]'),
-            ('How the floating grey day ends work',
-             '<p>For six days, OnPath suggests five overnight stops. The <strong>light grey moon symbols</strong> show where each day could end. Those nights are still open.</p>'
+            ('How the floating gray day ends work',
+             '<p>For six days, OnPath suggests five overnight stops. The <strong>light gray moon symbols</strong> show where each day could end. Those nights are still open.</p>'
              '<p>Change the route, the number of days or an overnight stop, and OnPath redistributes the day ends that are still open. It considers your time and climbing limits where the route allows. Without limits, it aims for days of similar duration.</p>'
-             '<p>The grey symbols suggest day ends along the route already calculated. You can settle your plans a little at a time while OnPath redistributes the open stages. Open day ends belong to the plan and come to your phone with it, as does the setting for following signed routes.</p>'
+             '<p>The gray symbols suggest day ends along the route already calculated. You can settle your plans a little at a time while OnPath redistributes the open stages. Open day ends belong to the plan and come to your phone with it, as does the setting for following signed routes.</p>'
              '[[shots:mehrtage-uebersicht]]'),
             ('Choose an overnight stop',
-             '<p>Found a place where you want to end the day? Click the route there and choose <strong>“Set as overnight stop”</strong>. The symbol becomes a <strong>blue moon</strong>. You have chosen that location, and the remaining grey suggestions redistribute around it.</p>'
-             '<p>You can also drag a grey moon to the place you want. On release it becomes a blue overnight stop. Your blue overnight stops and hotels stay where you chose them when OnPath redistributes the grey suggestions.</p>'),
+             '<p>Found a place where you want to end the day? Click the route there and choose <strong>“Set as overnight stop”</strong>. The symbol becomes a <strong>blue moon</strong>. You have chosen that location, and the remaining gray suggestions redistribute around it.</p>'
+             '<p>You can also drag a gray moon to the place you want. On release it becomes a blue overnight stop. Your blue overnight stops and hotels stay where you chose them when OnPath redistributes the gray suggestions.</p>'),
             ('Bring your hotel into the route',
              '<p>You have booked a hotel for the second night. Open the overnight symbol and choose <strong>“Add hotel”</strong>. Search by name or paste its address, a Google Maps link or a Booking link. Choose the matching result and check its location. If a link gives no suitable result, search by hotel name or address.</p>'
              '<p>The symbol becomes a <strong>green bed</strong>. OnPath routes you to the hotel and includes the extra distance in the daily stage.</p>'

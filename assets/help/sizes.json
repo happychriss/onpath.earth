@@ -443,11 +443,43 @@
 1200,
 750
 ],
-"web-handy-de.webp": [
+"web-3d-flug-de.webp": [
 1200,
 750
 ],
-"web-handy-en.webp": [
+"web-3d-flug-en.webp": [
+1200,
+750
+],
+"web-3d-meran-de.webp": [
+1200,
+750
+],
+"web-3d-meran-en.webp": [
+1200,
+750
+],
+"web-3d-profil-de.webp": [
+1200,
+750
+],
+"web-3d-profil-en.webp": [
+1200,
+750
+],
+"web-abfliegen-de.webp": [
+1200,
+750
+],
+"web-abfliegen-en.webp": [
+1200,
+750
+],
+"web-gpx-de.webp": [
+1200,
+750
+],
+"web-gpx-en.webp": [
 1200,
 750
 ],
@@ -456,6 +488,14 @@
 750
 ],
 "web-koppeln-en.webp": [
+1200,
+750
+],
+"web-leer-de.webp": [
+1200,
+750
+],
+"web-leer-en.webp": [
 1200,
 750
 ],
@@ -496,6 +536,14 @@
 750
 ],
 "web-touren-en.webp": [
+1200,
+750
+],
+"web-verbunden-de.webp": [
+1200,
+750
+],
+"web-verbunden-en.webp": [
 1200,
 750
 ],
