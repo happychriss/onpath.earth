@@ -145,7 +145,7 @@ HELP_EN = [('getting-started',
     '<p>From a GPX file the planner makes a plan that follows the track. At the top right you can show or hide the '
     '“GPX track” and the “Planned route”; where the track leaves the planned route, it turns red. The plan says how '
     'closely the two match, for example “The planned route follows the track for 94 %.”, with the deviations listed '
-    'below. Click one to see it on the map.</p>'
+    'below. Click one to see it on the map.</p>[[shots:web-gpx]]'
     '<p>The planner works in one tab at a time. Open it in a second tab and you carry on there with “Continue here”.</p>'
     '<p>Often plan on the computer? Connect browser and phone once – your planned tours are then on '
     'both. <a href="#pair">How to connect →</a></p><p>Planning several days? <a href="/help/multi-day-tours/">Plan a multi-day trip step by step</a>.</p>'),
@@ -155,7 +155,7 @@ HELP_EN = [('getting-started',
     'code appears.</li><li>On your phone: open OnPath, tap ☰ → “My tours” and the browser card at the top of the list '
     '(also in Settings), then open the camera and scan the code.</li><li>OnPath shows six check digits. If they match the browser, tap “Connect”. You are then back in “My tours”.</li></ol><p>Scan the code with OnPath, not with the phone’s camera '
     'app – that opens it in the browser. If the browser still opens: Android settings → Apps → OnPath → “Open by '
-    'default” → turn on “Open supported links”.</p>[[shots:web-handy,app-koppeln]]'
+    'default” → turn on “Open supported links”.</p>[[shots:web-koppeln,app-koppeln]]'
     '<h3>Your planned tours on both</h3><p>At the top right you now see your phone’s name with a green dot. '
     'Clicking “Save” saves the plan and sends it to your phone as well – it appears there under “My '
     'tours”, marked “New” or “Changed”. When the button says “✓ Saved”, everything is there.</p><p>What you '
@@ -166,7 +166,7 @@ HELP_EN = [('getting-started',
     'Recorded tours do not count. If there are more when you connect, OnPath tells you how many to delete first.</p>'
     '<p>If the same tour was changed on both devices, both versions are kept, one of them marked “(copy)”. '
     'If you delete a planned tour in the browser, it goes to the recycle bin on your phone. If you delete it on your phone, '
-    'it disappears from the browser too.</p>[[shots:app-verbunden,app-routen]]'
+    'it disappears from the browser too.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
     '<h3>Disconnect</h3><p>In the browser: click your phone at the top right, then “Disconnect” at the bottom of the window. '
     'Or in the app: Settings → Browser sync → “Disconnect”. Your planned tours stay on both devices.</p>[[shots:app-trennen]]'
     '<p>End-to-end encrypted, no account. Keep the QR code to yourself – whoever scans it sees your planned tours.</p>')]),
