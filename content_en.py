@@ -4,7 +4,7 @@ ARTICLES = {
  ('Choose a destination, find a route', 'Search for a village, a hut or another destination. Add stops you want to visit. OnPath connects the points along paths and shows distance, climbing and estimated time.'),
  ('Choose the difficulty', 'For hiking, choose a level from T1 to T5. The planner avoids paths marked above that level and excludes via ferratas. This relies on the available map data: weather, closures, conditions and your own experience still matter.'),
  ('Change your mind along the way', 'A hut is closed or you want a shorter way home? Edit the remaining plan and continue. Your recording keeps going. With the required maps downloaded, this also works without a connection.'),
- ('An arrival time that adapts', 'After about 15 minutes and one kilometre, the estimate starts using your pace on this outing, separately for uphill, level and downhill sections. It remains an estimate.')]),
+ ('An arrival time that adapts', 'After about 15 minutes and one kilometer, the estimate starts using your pace on this outing, separately for uphill, level and downhill sections. It remains an estimate.')]),
  '/cycling/': ('A ride that suits you.', 'A short evening ride, a day out or a route from your local cycling group.', [
  ('Choose your bike', 'Select Bike, Gravelbike, E-bike, MTB or E-MTB. The activity influences the route. Check surfaces, climbing and any notices about steps, steep sections, pushing or ferries before setting off.'),
  ('Routes from your club or a tour portal', 'If your cycling club or a tour portal provides a GPX file, open it in OnPath and follow the route. A GPX file contains the course of a tour. You do not need an OnPath account.'),
@@ -23,7 +23,7 @@ ARTICLES = {
  ('New: connect browser and phone', '<span class="tag">Available</span> Scan the code on the computer screen once with the OnPath app: your planned tours are then on both devices – encrypted and without an OnPath account. You can disconnect at any time. <a href="/help/planning/#pair">How to connect →</a>'),
  ('New: share your location', '<span class="tag">In the app</span> On your way you send a link, and whoever opens it sees in the browser where you are – your family at home, for example. Encrypted, one way only and only while you share. <a href="/help/share-location/">How to share your location →</a>'),
  ('The core stays free', 'Planning, navigation, recording, offline route changes with downloaded maps and connecting browser and phone remain free and need no OnPath account. Your tours can be kept as normal files and used in other apps.'),
- ('Costs, development and a donation', 'Future paid extras – for example an account that backs up your tours – should help cover operating costs, compensate some development work and contribute a share to a charitable organisation. Connecting browser and phone stays free and needs no account. A transparent breakdown of income, costs, the developer’s share and donations is planned. Prices, amounts, the organisation and payment method are undecided. There is nothing to buy on this site.')]),
+ ('Costs, development and a donation', 'Future paid extras – for example an account that backs up your tours – should help cover operating costs, compensate some development work and contribute a share to a charitable organization. Connecting browser and phone stays free and needs no account. A transparent breakdown of income, costs, the developer’s share and donations is planned. Prices, amounts, the organization and payment method are undecided. There is nothing to buy on this site.')]),
  '/try/': ('Try OnPath on familiar paths.', 'Walkers and leisure cyclists can help make OnPath more useful in everyday use.', [
  ('An early version', 'You need Android 8 or newer. OnPath has mainly been used by its developer so far. There is no iPhone version yet. Begin with a short route you know. For long or remote outings, use OnPath alongside an established navigation tool for now.'),
  ('Phase 1: personal invitations', 'Participation currently requires an individual invitation link and approval from Christian. The closed Google Play test group is the next step. Taking part in the test is free.'),
@@ -57,7 +57,7 @@ HELP_EN = [('getting-started',
    ('Let’s go',
     'Tap “Let’s go”. OnPath guides you and records your tour. A plan you have not saved yet is saved in “My tours” → '
     '“Planned”; a saved tour stays as you saved it. On the '
-    'way the bar at the bottom is locked against pocket taps: hold “Stop” or “Plan” for about a second until the '
+    'way the bar at the bottom is locked against pocket taps: press and hold “Pause” or “Plan” for about a second until the '
     'button fills; the bar then stays open for 20 seconds. Set how long to hold in Settings → Navigation.')]),
  ('offline',
   'Without a connection',
@@ -108,14 +108,14 @@ HELP_EN = [('getting-started',
    ('Check the route',
     'Pull the plan panel up to inspect the elevation profile, surfaces and path types. A sign at the top right shows '
     'when everything for the route is on your phone. If the route cannot reach a point, OnPath says what would, such as '
-    '“② only reachable from T2”; tap it to see the place. Depending on activity, route '
+    '“② only reachable at T2 or above”; tap it to see the place. Depending on activity, route '
     'hints include steep sections, pushing, steps, demanding hiking sections, ferries, construction, fords and certain '
     'barriers for bikes. Tap a hint to see the affected places on the map. Check ferry times yourself; '
     'construction may mean a closure. If a ferry is much the shorter way, the route takes it and the map draws that '
     'stretch as a ferry. To do without ferries, turn on “Avoid ferries”: in the app under Settings → Plan, in the browser '
     'planner with the activity. The setting belongs to the plan; the browser planner then shows “Ferries avoided”. Hints depend on available map entries and are not a complete list of current '
     'hazards. If a point can only be reached by a detour, OnPath gives its length, for example “17.4 km detour needed, ② only '
-    'reachable from Hiking T2” or “② adds a 2.8 km detour – shorter with Hiking T2”. If OnPath finds no way at all to a point, it draws that stretch as a red dashed line and a red line of text names the '
+    'reachable with Hiking T2 or above” or “② adds a 2.8 km detour – shorter with Hiking T2”. If OnPath finds no way at all to a point, it draws that stretch as a red dashed line and a red line of text names the '
     'point, for example “Destination not reachable”. A dashed line is not a path you can walk or ride. Check that point and choose another '
     'approach if needed. Signs and conditions on the ground take priority.'),
    ('Choose the difficulty: SAC T1 to T5',
@@ -125,12 +125,12 @@ HELP_EN = [('getting-started',
     'ferratas. If a route still contains a section marked as harder, OnPath shows a hint. OpenStreetMap grades can be '
     'missing or outdated. Check weather, conditions and your own experience; signs and closures on the ground take '
     'priority.'),
-   ('Map colours and signed routes',
-    'The display adapts to your activity. Green highlights help you recognise suitable paths. Signed cycling and '
+   ('Map colors and signed routes',
+    'The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
     'hiking routes are also shown with their names. Long-distance routes, including national and international '
     'networks such as EuroVelo, have a pink-and-green marking. Zoomed out, you mainly see long-distance routes. '
     'Regional and local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
-    'Cycling maps also indicate surfaces. Colours help with planning; check the route, difficulty and signs too. How '
+    'Cycling maps also indicate surfaces. Colors help with planning; check the route, difficulty and signs too. How '
     'closely a route follows signed hiking or cycling routes is set in the app’s planning settings (less, standard or '
     'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
     'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.'),
@@ -144,7 +144,7 @@ HELP_EN = [('getting-started',
     'reception.</li></ol>'
     '<p>From a GPX file the planner makes a plan that follows the track. At the top right you can show or hide the '
     '“GPX track” and the “Planned route”; where the track leaves the planned route, it turns red. The plan says how '
-    'closely the two match, for example “The planned route follows the track for 94 %.”, with the deviations listed '
+    'closely the two match, for example “The planned route follows the track for 94%.”, with the deviations listed '
     'below. Click one to see it on the map.</p>[[shots:web-gpx]]'
     '<p>The planner works in one tab at a time. Open it in a second tab and you carry on there with “Continue here”.</p>'
     '<p>Often plan on the computer? Connect browser and phone once – your planned tours are then on '
@@ -175,13 +175,13 @@ HELP_EN = [('getting-started',
   'Add a stop and keep your recording.',
   'edit change detour route navigation',
   [('Switch to editing',
-    'Hold “Plan” at the bottom until the button fills. You are back in the plan, with a light blue band at the top; '
-    'your recording keeps running. “Stop” pauses recording and guidance; then there is only “Continue” and “End tour”.'),
+    'Press and hold “Plan” at the bottom until the button fills. You are back in the plan, with a light blue band at the top; '
+    'your recording keeps running. “Pause” pauses recording and guidance; then there is only “Continue” and “End tour”.'),
    ('Adjust the next part',
     'Find a café, say, and tap “Set as stop”, remove a stop or add a new destination, and check the new route. Recalculation works offline when all the required '
     'areas are ready.'),
    ('Continue from here',
-    'Tap “Let’s go on” at the bottom to return to navigation. OnPath says once how far it is now; points already '
+    'Tap “Continue” at the bottom to return to navigation. OnPath says once how far it is now; points already '
     'visited are skipped. If you forget and walk on in the plan with the screen off, OnPath reminds you once after '
     'about 150 m, with a vibration and a notification, to go back to the navigation; it never switches by itself. '
     'If you leave the route, OnPath first shows “Off route” while it looks for a way back, then '
@@ -287,17 +287,17 @@ HELP_EN = [('getting-started',
     'or Voice; “Test voice” lets you hear it first. One vibration means left, two mean right. How clearly you feel them '
     'depends on your phone and where you carry it. Test on a familiar route.'),
    ('Lock screen and time',
-    'The notification shows the next junction and estimated arrival. After about 15 minutes and one kilometre, the '
+    'The notification shows the next junction and estimated arrival. After about 15 minutes and one kilometer, the '
     'estimate starts adapting to your pace, separately uphill, on level ground and downhill. It remains an estimate. '
     'On the handlebar, the quiet view shows direction, distance and arrival; the map returns before the turn.'),
    ('Finish deliberately',
-    'Hold “Stop” and tap “End tour”. At the destination OnPath asks by itself: “Keep recording” or “End tour”. OnPath then asks '
-    '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the tour going. Keep your tour without questions about uploading photos, '
+    'Press and hold “Pause” and tap “End tour”. At the destination OnPath asks by itself: “Keep going” or “End tour”. OnPath then asks '
+    '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Press and hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the tour going. Keep your tour without questions about uploading photos, '
     'sharing or ratings. Locking the phone does not end recording. If OnPath detected a bus or cable-car section, '
     'review how it should count. <a href="#rides">Review detected rides →</a>'
     '<h3>Plan and track stay together</h3><p>If you walk or ride a planned tour, OnPath saves it under “Done” with both: the plan, as you may have changed it on the way, and your recorded track. Open the plan again from the tour’s ⋮ menu, to share it or to do the tour again. You can export the track as GPX.</p>'),
    ('Review bus and cable-car sections',
-    'OnPath recognises sections likely travelled by vehicle or lift. When finishing, review them and decide whether '
+    'OnPath recognizes sections likely traveled by vehicle or lift. When finishing, review them and decide whether '
     'they count towards distance and time. Detection is a suggestion for you to check. You can change them again '
     'later via ⋮ → “Edit rides” on the saved tour.')]),
  ('battery-backup',

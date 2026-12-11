@@ -41,7 +41,7 @@ HELP_EN = [
              '<p>You are out alone in the mountains and someone at home wants to know where you are. With “Share location” you send a link, for example by Signal or WhatsApp. Whoever opens it sees in their browser your way so far, your last position and when it arrived. Nobody needs an app or an account for it.</p>'
              '<p>Sharing works one way only: you do not see the others, and there are no groups.</p>'),
             ('Share your location',
-             '<p>Start your tour. In navigation, the share symbol sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Tour of Anna”. You can also leave the field empty.</p>'
+             '<p>Start your tour. In navigation, the share symbol sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Anna” at the top of the page. You can also leave the field empty.</p>'
              '<p>Android’s share menu opens next. Choose your messaging app and send the link to the people who should follow you.</p>'
              '[[shots:teilen-knopf,teilen-link]]'),
             ('During the tour',
