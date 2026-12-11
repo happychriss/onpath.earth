@@ -9,7 +9,7 @@ HELP_DE = [
             ('Eine Runde für den freien Nachmittag',
              '<p>Du hast ein paar Stunden Zeit und möchtest wieder an deinem Startpunkt ankommen. OnPath berechnet Rundtouren passend zu deiner Aktivität, deiner gewünschten Dauer und den Höhenmetern. Das funktioniert auf dem Handy und im Browserplaner.</p>'),
             ('Start und Wünsche wählen',
-             '<p>Beginne mit einem leeren Plan. Halte deinen Startpunkt auf der Karte gedrückt und wähle <strong>„Rundtour ab hier“</strong>. Prüfe die Aktivität und beim Wandern die Schwierigkeit.</p>'
+             '<p>Beginne mit einem leeren Plan. Halte deinen Startpunkt auf der Karte gedrückt und wähle <strong>„Rundtouren vorschlagen“</strong>. Prüfe die Aktivität und beim Wandern die Schwierigkeit.</p>'
              '[[shots:rundtour-start]]'
              '<p>Stelle einen Bereich für die Dauer ein, zum Beispiel zwei bis drei Stunden, und wie viel Aufstieg du dir vornehmen möchtest. Als Ziel kannst du etwa Wasser, Aussicht oder eine Einkehr wählen.</p>'
              '[[shots:rundtour-wunsch]]'),
@@ -31,10 +31,10 @@ HELP_DE = [
         [
             ('Eine Reise wächst aus deiner Route',
              '<p>Du möchtest mit dem Rad von München nach Venedig. Die Richtung steht, die Tagesetappen dürfen sich beim Planen ergeben. Im Browserplaner machst du aus einer Route eine Mehrtagestour. Auf dem verbundenen Handy wählst du später den jeweiligen Tag.</p>'
-             '<p>Das Beispiel funktioniert genauso für eine mehrtägige Wanderung. Öffne <a href="https://plan.onpath.earth/">den Browserplaner</a> und wähle <strong>„Mehrtagestour planen“</strong>.</p>'),
+             '<p>Das Beispiel funktioniert genauso für eine mehrtägige Wanderung. Öffne <a href="https://plan.onpath.earth/">den Browserplaner</a> und klicke oben auf <strong>„Mehrtagestour“</strong>.</p>'),
             ('Mit einem eigenen Plan oder einer GPX-Datei beginnen',
              '<p>Im ersten Schritt wählst du <strong>„GPX-Track laden“</strong> oder <strong>„Gespeicherte Route öffnen“</strong>. So wird eine vorhandene Strecke zur Grundlage deiner Reise.</p>'
-             '<p>Du hast deine Route bereits selbst auf der Karte geplant? Öffne das Plan-Menü und wähle <strong>„Als Mehrtagestour planen“</strong>. Alternativ speicherst du deinen Plan und öffnest ihn im Mehrtagesplaner.</p>'
+             '<p>Du hast deine Route bereits selbst auf der Karte geplant? Klicke oben auf <strong>„Mehrtagestour“</strong>: Der offene Plan wird zur Grundlage deiner Reise. Alternativ speicherst du deinen Plan und öffnest ihn später über <strong>„Gespeicherte Route öffnen“</strong>.</p>'
              '<p>Bei einem GPX-Track kannst du Anfang und Ende auf der Linie oder im Höhenprofil verschieben. Ausgesparte Teile werden grau. Übernimm den gewünschten Abschnitt als bearbeitbaren Plan und prüfe den berechneten Verlauf. Die ursprüngliche Datei bleibt erhalten.</p>'
              '[[shots:mehrtage-start]]'),
             ('Eine weitere Strecke anhängen',
@@ -55,7 +55,7 @@ HELP_DE = [
             ('Dein Hotel in die Route aufnehmen',
              '<p>Für die zweite Nacht hast du ein Hotel gebucht. Öffne das Übernachtungssymbol und wähle <strong>„Hotel hinterlegen“</strong>. Suche den Namen oder füge die Adresse beziehungsweise einen Google-Maps- oder Booking-Link ein. Wähle den passenden Treffer und prüfe seinen Standort. Falls der Link keinen passenden Treffer ergibt, suche mit Hotelname oder Adresse.</p>'
              '<p>Das Symbol wird zum <strong>grünen Bett</strong>. OnPath führt die Route bis zum Hotel und berücksichtigt den zusätzlichen Weg in der Tagesetappe.</p>'
-             '<p>Hast du zuerst das Hotel über die Ortssuche gefunden, wähle <strong>„Hotel für diese Tour“</strong> und ordne es einer Nacht zu. Die nächstgelegene Nacht ist vorausgewählt.</p>'
+             '<p>Hast du das Hotel zuerst über die Ortssuche gefunden, wähle dort <strong>„Als Übernachtung“</strong>. OnPath nimmt es an der passenden Stelle in die Route auf und macht daraus eine Nacht mit diesem Hotel.</p>'
              '<p>Ändern sich deine Pläne, kannst du „Hotel ändern“ oder „Hotel entfernen“ wählen. Beim Entfernen des Hotels bleibt die Übernachtung als blauer Mond auf der Route bestehen. Mit „Übernachtung entfernen“ gibst du auch das Tagesende wieder frei.</p>'),
             ('Speichern und auf dem Handy einen Tag wählen',
              '<p>Speichere die Mehrtagestour wie jeden anderen Plan. Über die <a href="/hilfe/route-planen/#koppeln">Verbindung von Browser und Handy</a> kommt sie in deine App. Dort liegt sie unter „Meine Touren“ als eine Tour mit der Zahl ihrer Tage, etwa „6 Tage“. Ein Tipp darauf zeigt die Tage und fragt: „Welchen Tag möchtest du öffnen?“ Die Zeiten der Tage sind dieselben wie im Planer, sobald die Tour dort neu gespeichert ist.</p>'
@@ -76,7 +76,7 @@ HELP_EN = [
             ('A loop for a free afternoon',
              '<p>You have a few hours and want to finish where you started. OnPath calculates round trips for your activity, preferred duration and climbing. You can do this on your phone and in the browser planner.</p>'),
             ('Choose your start and preferences',
-             '<p>Begin with an empty plan. Press and hold your starting point on the map and choose <strong>“Round trip from here”</strong>. Check the activity and, for hiking, the difficulty.</p>'
+             '<p>Begin with an empty plan. Press and hold your starting point on the map and choose <strong>“Suggest round trips”</strong>. Check the activity and, for hiking, the difficulty.</p>'
              '[[shots:rundtour-start]]'
              '<p>Set a duration range, such as two to three hours, and how much climbing you want. You can also choose destinations such as water, a view or a place for a break.</p>'
              '[[shots:rundtour-wunsch]]'),
@@ -86,7 +86,7 @@ HELP_EN = [
              '[[shots:rundtour-vorschlaege]]'),
             ('Use the loop as your plan',
              '<p>Choose <strong>“Use this”</strong> to turn the suggestion into your plan. Check the course, elevation profile and route notices. You can add stops or change the route.</p>'
-             '<p>Before an offline outing, wait until the required maps and data have finished downloading. Then you can set off. <a href="/help/offline/#prepare">Prepare an offline outing</a>.</p>'),
+             '<p>Before a tour without reception, wait until the required maps and data have finished downloading. Then you can set off. <a href="/help/offline/#prepare">Prepare for a tour without reception</a>.</p>'),
             ('If no suitable loop appears',
              '<p>Try a different start or a wider time range and check your activity. Suggestions depend on the usable paths and area data available. Missing data needs an internet connection to download first.</p>'),
         ],
@@ -98,10 +98,10 @@ HELP_EN = [
         [
             ('Build a journey around your route',
              '<p>You want to cycle from Munich to Venice. You know the direction, and the daily stages can take shape as you plan. Turn a route into a multi-day tour in the browser planner. Later, choose each day on your connected phone.</p>'
-             '<p>The example works just as well for a multi-day hike. Open <a href="https://plan.onpath.earth/">the browser planner</a> and choose <strong>“Plan a multi-day tour”</strong>.</p>'),
+             '<p>The example works just as well for a multi-day hike. Open <a href="https://plan.onpath.earth/">the browser planner</a> and click <strong>“Multi-day tour”</strong> at the top.</p>'),
             ('Start with your own plan or a GPX file',
              '<p>In the first step, choose <strong>“Load GPX track”</strong> or <strong>“Open saved route”</strong>. An existing route can become the basis of your journey.</p>'
-             '<p>Already planned your route on the map? Open the plan menu and choose <strong>“Plan as multi-day tour”</strong>. You can also save your plan and open it in the multi-day guide.</p>'
+             '<p>Already planned your route on the map? Click <strong>“Multi-day tour”</strong> at the top: the open plan becomes the base of your trip. Or save your plan and open it later with <strong>“Open saved route”</strong>.</p>'
              '<p>For a GPX track, move the start and end on the line or in the elevation profile. Excluded sections turn grey. Turn the section you want into an editable plan and check the calculated route. Your original file is kept.</p>'
              '[[shots:mehrtage-start]]'),
             ('Append another route',
@@ -122,7 +122,7 @@ HELP_EN = [
             ('Bring your hotel into the route',
              '<p>You have booked a hotel for the second night. Open the overnight symbol and choose <strong>“Add hotel”</strong>. Search by name or paste its address, a Google Maps link or a Booking link. Choose the matching result and check its location. If a link gives no suitable result, search by hotel name or address.</p>'
              '<p>The symbol becomes a <strong>green bed</strong>. OnPath routes you to the hotel and includes the extra distance in the daily stage.</p>'
-             '<p>If you find the hotel through place search first, choose <strong>“Hotel for this tour”</strong> and assign it to a night. The nearest night is preselected.</p>'
+             '<p>Found the hotel through the place search first? Choose <strong>“Set as overnight stop”</strong> there. OnPath adds it to the route where it fits and makes it a night with that hotel.</p>'
              '<p>If your plans change, choose “Change hotel” or “Remove hotel”. Removing the hotel keeps an overnight stop on the route as a blue moon. “Remove overnight stop” also frees that day end.</p>'),
             ('Save and choose a day on your phone',
              '<p>Save the multi-day tour like any other plan. <a href="/help/planning/#pair">Connect your browser and phone</a> to bring it into the app, where it appears in “My tours” as one tour with its number of days. Tap it to see the days and choose the one to open. The day times match the planner once the tour has been saved there again.</p>'

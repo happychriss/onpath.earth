@@ -511,26 +511,31 @@ HELP = [('erste-schritte',
    ('Punkte setzen und ändern',
     '<p>Drücke etwas länger auf eine freie Stelle der Karte und wähle die gewünschte Aktion, zum Beispiel „Als Ziel“ '
     'für eine Route von deinem Standort. Das Menü sagt, was der Punkt wird: „Als Start“, „Als Stopp“ oder „Als Ziel“. Der '
-    'wahrscheinlichste Eintrag steht oben und ist hervorgehoben, „Rundtour ab hier“ steht immer zuletzt. Ein kurzer Tipp setzt kein neues '
+    'wahrscheinlichste Eintrag steht oben und ist hervorgehoben, „Rundtouren vorschlagen“ steht immer zuletzt. Ein kurzer Tipp setzt kein neues '
     'Ziel – so ändert sich der Plan nicht versehentlich.</p><p>Halte einen bestehenden Punkt gedrückt, um seine Möglichkeiten zu öffnen. Zum Versetzen auf '
     'der Karte löschst du ihn und setzt ihn neu. In der aufgeklappten Punkteliste kannst du Stopps am Griff '
     'umsortieren und entfernen. Änderungen lassen sich rückgängig machen; außerdem kannst du die Route umkehren oder '
     'zur Rundtour ergänzen. Mit „Neu planen“ beginnst du von vorn.</p><p>Fügst du später Punkte ein, behält OnPath die schon berechneten '
-    'Wegstücke.</p><p>Ersetzt ein neuer Plan den bisherigen, fragt OnPath nichts: Eine gespeicherte Tour bleibt in „Meine '
-    'Touren“ unter „Geplant“, einen geänderten oder nie gespeicherten Plan findest du dort oben unter „Entwurf“. „Rückgängig“ beginnt neu, sobald du '
+    'Wegstücke.</p><p>Ersetzt auf dem Handy ein neuer Plan den bisherigen, fragt OnPath nichts: Eine gespeicherte Tour bleibt in „Meine '
+    'Touren“ unter „Geplant“, einen geänderten oder nie gespeicherten Plan findest du dort oben unter „Entwurf“. '
+    'Im Browserplaner fragt OnPath vorher „Plan speichern?“, wenn der offene Plan Änderungen hat; mit „Verwerfen“ kommt er in den Papierkorb. „Rückgängig“ beginnt neu, sobald du '
     'eine Tour, einen Tag oder einen Link öffnest.</p>'),
    ('Die Strecke ansehen',
     '<p>Ziehe das Plan-Fenster nach oben, um Höhenprofil, Wegarten und Untergrund anzusehen. Oben rechts zeigt „Offline '
     'verfügbar“, wenn alles für die Strecke auf dem Handy ist. Die Hinweiszeile macht '
     'dich je nach Aktivität auf steile Abschnitte, Schiebestrecken, Treppen, anspruchsvollere Wanderabschnitte, '
     'Fähren, Baustellen, Wasserquerungen und bestimmte Hindernisse für Räder aufmerksam. Tippe auf einen Hinweis, um '
-    'die betroffenen Stellen auf der Karte anzusehen.</p><p>Bei Fähren prüfst du die Betriebszeiten selbst; bei '
+    'die betroffenen Stellen auf der Karte anzusehen.</p><p>Bei Fähren prüfst du die Fahrzeiten selbst; bei '
     'Baustellen kann der Weg gesperrt sein. Die Hinweise hängen von den vorhandenen Karteneinträgen ab und sind keine '
     'vollständige Liste aktueller Gefahren.</p><p>Erreicht die Route einen gesetzten Punkt nicht, sagt OnPath, was ihn '
-    'erreicht – etwa „② erst ab T2 erreichbar“ oder „nur mit Gravelbike“. Ein Tipp darauf zeigt die Stelle auf der '
+    'erreicht – etwa „② erst ab T2 erreichbar“ oder „② nur mit Gravelbike erreichbar“. Ein Tipp darauf zeigt die Stelle auf der '
     'Karte. Ist ein Punkt nur über einen Umweg erreichbar, nennt OnPath die Länge, etwa „Umweg 17,4 km notwendig, ② erst ab Wandern T2 erreichbar“ '
-    'oder „② macht 2,8 km Umweg – mit Wandern T2 kürzer“. Eine gestrichelte Verbindung bestätigt keinen begeh- oder befahrbaren Weg. Prüfe den Punkt und wähle bei '
-    'Bedarf einen anderen Zugang.</p>'),
+    'oder „② macht 2,8 km Umweg – mit Wandern T2 kürzer“. Findet OnPath zu einem Punkt gar keinen Weg, zeichnet es das Stück rot gestrichelt, und eine rote Zeile nennt den '
+    'Punkt, etwa „Ziel nicht erreichbar“. Eine gestrichelte Verbindung ist kein begeh- oder befahrbarer Weg. Prüfe den Punkt und wähle bei '
+    'Bedarf einen anderen Zugang.</p>'
+    '<p>Ist eine Fähre der deutlich kürzere Weg, nimmt die Route sie, und die Karte zeichnet das Stück als Fähre. Möchtest '
+    'du ohne Fähre auskommen, schalte „Fähren meiden“ ein: in der App unter Einstellungen → Planen, im Browserplaner bei der '
+    'Aktivität. Die Einstellung gehört zum Plan; im Browserplaner steht dann „Fähren gemieden“ im Plan.</p>'),
    ('Die Schwierigkeit wählen: SAC T1 bis T5',
     '<p>OnPath verwendet die SAC-Wanderskala des Schweizer Alpen-Clubs. Du kannst T1 bis T5 wählen: T1 steht für '
     'Wandern, T2 für Bergwandern, T3 für anspruchsvolles Bergwandern, T4 für Alpinwandern und T5 für anspruchsvolles '
@@ -556,11 +561,17 @@ HELP = [('erste-schritte',
    ('Am Computer planen und aufs Handy übertragen',
     '<p><a class="text-link" href="https://plan.onpath.earth/">Routenplaner öffnen →</a></p>'
     '<ol><li>Öffne <a href="https://plan.onpath.earth/">plan.onpath.earth</a> am Computer – ohne Konto und ohne '
-    'Installation.</li><li>Setze Start, Ziel und Stopps mit der Maus oder öffne eine GPX-Datei. Zeit, '
-    'Höhenprofil und Hinweise siehst du wie in der App. Mit „3D“ siehst du die Strecke im Gelände, mit „▶ Abfliegen“ '
+    'Installation.</li><li>Setze Start, Ziel und Stopps mit der Maus. Eine GPX-Datei öffnest du oben mit „GPX“ oder ziehst sie '
+    'auf die Karte. Zeit, Höhenprofil und Hinweise siehst du wie in der App. Mit „3D“ siehst du die Strecke im Gelände, mit „▶ Abfliegen“ '
     'fliegst du sie ab.</li><li>Klicke auf „Teilen“ und scanne den QR-Code mit der '
     'Handykamera. Die Route öffnet sich in OnPath.</li><li>Lass die Karten für die Strecke auf dem Handy laden, bevor '
-    'du ohne Empfang startest.</li></ol><p>Du planst öfter am Computer? Dann verbinde Browser und Handy einmal – deine '
+    'du ohne Empfang startest.</li></ol>'
+    '<p>Aus einer GPX-Datei macht der Planer einen Plan entlang des Tracks. Oben rechts blendest du „GPX-Track“ und '
+    '„Geplanter Weg“ ein und aus; wo der Track vom geplanten Weg abweicht, ist er rot. Im Plan steht, wie genau beide '
+    'zusammenpassen, etwa „Der geplante Weg folgt dem Track auf 94 %.“, darunter die Abweichungen. Ein Klick auf eine '
+    'Abweichung zeigt die Stelle auf der Karte.</p>'
+    '<p>Der Planer arbeitet in einem Tab. Öffnest du ihn in einem zweiten, machst du dort mit „Hier weiterarbeiten“ weiter.</p>'
+    '<p>Du planst öfter am Computer? Dann verbinde Browser und Handy einmal – deine '
     'geplanten Touren sind danach auf beiden Geräten. <a href="#koppeln">So verbindest du →</a></p><p>Mehrere Tage unterwegs? <a href="/hilfe/mehrtagestouren/">Mehrtagestouren Schritt für Schritt</a>.</p>'),
    ('Browser und Handy verbinden',
     '<p>Einmal verbinden – dann sind deine geplanten Touren im Browser und auf dem Handy, in beide Richtungen.</p>'
@@ -576,6 +587,8 @@ HELP = [('erste-schritte',
     'Gespeichert“, ist alles drüben.</p><p>Was du auf dem Handy speicherst, kommt von selbst in den Browser unter „Meine '
     'Touren“. Das Handy gleicht ab, wenn die App startet, nach einer Änderung und solange „Meine Touren“ oder „Browser-Abgleich“ '
     'offen ist. Während einer Tour warten die geplanten Touren bis nach der Tour. Aufgezeichnete Touren bleiben auf dem Handy.</p>'
+    '<p>OnPath verwaltet für Browser und Handy zusammen bis zu 500 geplante Touren, importierte GPX-Tracks eingeschlossen. '
+    'Aufgezeichnete Touren zählen nicht mit. Sind es beim Verbinden mehr, sagt OnPath, wie viele du vorher löschen musst.</p>'
     '<p>Wurde dieselbe Tour auf beiden Geräten geändert, bleiben beide Fassungen erhalten, eine davon mit dem Zusatz „(Kopie)“. '
     'Löschst du eine geplante Tour im Browser, kommt sie auf dem Handy in den Papierkorb. Löschst du sie auf dem Handy, '
     'verschwindet sie auch im Browser.</p>[[shots:app-verbunden,app-routen]]'
@@ -603,8 +616,11 @@ HELP = [('erste-schritte',
     'Ein Tipp auf „Weiter geht’s“ bringt dich zurück in die Navigation. Von selbst wechselt OnPath nicht.</p>'),
    ('Du bist von der Route abgewichen',
     '<p>OnPath zeigt zuerst die Karte „Abseits der Route“ und sucht einen Rückweg. Dann fragt es, auch per Ansage: '
-    '„Neue Route“ oder „Original behalten“. Es ändert den Weg nicht stillschweigend. Würde die neue Route einen Stopp '
-    'auslassen, fragt OnPath: über den Stopp oder ihn auslassen.</p><p>Solange die Tour angehalten ist, stellt OnPath keine Fragen.</p>')]),
+    '„Neue Route“ oder „Original behalten“. Würde die neue Route einen Stopp '
+    'auslassen, fragt OnPath: über den Stopp oder ihn auslassen.</p>'
+    '<p>Möchtest du nicht gefragt werden, schalte unter Einstellungen → Navigation „Abseits der Route automatisch neu '
+    'planen“ ein. Der Schalter ist aus, bis du ihn einschaltest, und wirkt nur zusammen mit „Warnung abseits der Route“. '
+    'Dann nimmt OnPath den gefundenen Rückweg ohne Frage und sagt, was sich ändert, etwa „Neue Route · 300 m länger“.</p><p>Solange die Tour angehalten ist, stellt OnPath keine Fragen.</p>')]),
  ('orte',
   'Orte suchen & Google Maps nutzen',
   'Ein Café finden, einen Ort teilen oder Öffnungszeiten nachsehen.',
@@ -614,7 +630,7 @@ HELP = [('erste-schritte',
     'Handy. Sie wird automatisch mit den Karten geladen und enthält unter anderem Straßen mit Hausnummern, Dörfer, '
     'Hütten, Gipfel und Bahnhöfe.</p><p>Diese Suche funktioniert in vollständig geladenen Gebieten ohne Netz. Mit '
     'Internet kommen zusätzliche Online-Ergebnisse hinzu. Außerhalb der geladenen Gebiete brauchst du Internet zum '
-    'Nachladen; nicht jeder Ort oder jede Hausnummer ist erfasst.</p><p>Unter der Suche helfen Filter, etwa „Essen“ oder „Übernachten“ für Hütten, Biwaks und Campingplätze. Hotels findest du über die Online-Suche.</p>'),
+    'Nachladen; nicht jeder Ort oder jede Hausnummer ist erfasst.</p><p>Unter der Suche helfen Filter, etwa „Essen“ oder „Schlafen“ für Hütten, Biwaks und Campingplätze. Hotels findest du über die Online-Suche.</p>'),
    ('Einen Ort aus Google Maps übernehmen',
     '<p>Findest du einen Ort in OnPath nicht, etwa ein Hotel oder ein Geschäft, such ihn in Google Maps und hol ihn von dort in die App.</p>'
     '<ol><li>Tippe in der OnPath-Suche auf „Google Maps ↗“ über der Tastatur, oder öffne Google Maps direkt.</li><li>Such den Ort in Google Maps und öffne ihn.</li><li>Tippe auf „Teilen“ und wähle OnPath.</li><li>Prüfe den '
@@ -627,7 +643,8 @@ HELP = [('erste-schritte',
     'Stopp oder Ziel. Den Weg dorthin berechnet OnPath für deine gewählte Aktivität.</p>'),
    ('Welche Daten dabei übertragen werden',
     '<p>Hast du Internet, gehen dein Suchtext und eine auf etwa 3 km gerundete Position an den Suchdienst Photon von '
-    'komoot. Bei einem geteilten Ort kann OnPath einen kurzen Google-Maps-Link bei Google auflösen und, wenn die eigene '
+    'komoot. Antwortet Photon nicht, fragt OnPath bei einer abgeschickten Suche den Suchdienst Nominatim der '
+    'OpenStreetMap Foundation, mit derselben gerundeten Position. Bei einem geteilten Ort kann OnPath einen kurzen Google-Maps-Link bei Google auflösen und, wenn die eigene '
     'Suche nichts Sicheres findet, den Adressdienst deines Handys fragen (meist Google). Bei Google Maps gelten die '
     'Bedingungen und Datenschutzhinweise von Google. <a href="/datenschutz/">Mehr zum Datenschutz</a>.</p>'),
    ('Einen Treffpunkt aus einer Nachricht übernehmen',
@@ -649,7 +666,7 @@ HELP = [('erste-schritte',
     'Touren in diesem Format bereit. So kannst du eine Tour mit verschiedenen Apps nutzen.</p>'),
    ('Eine Strecke öffnen',
     '<p>Lade die GPX-Datei auf dein Handy. Öffne sie in OnPath unter „Meine Touren“ → „GPX importieren“ oder über die '
-    'Dateiverwaltung von Android. '
+    'Dateiverwaltung von Android. Im Browserplaner klickst du oben auf „GPX“ oder ziehst die Datei auf die Karte. '
     'Prüfe, ob Strecke und Aktivität passen. Lade vor dem Start die benötigten Karten vollständig.</p>'),
    ('Was du damit machen kannst',
     '<p>Du kannst einem GPX-Track direkt folgen. Mit „Als Plan übernehmen“ machst du daraus einen eigenen Plan, den '
@@ -667,7 +684,7 @@ HELP = [('erste-schritte',
     'Weitergeben an. Eine laufende Aufzeichnung ist darin nicht enthalten.</p><p>Eine zusätzliche Datei auf demselben '
     'Handy schützt nicht vor Geräteverlust. Kopiere wichtige Touren auch auf einen anderen Speicher. Wird die '
     'automatische Sicherung nicht geschrieben, zeigt OnPath einen Hinweis an.</p>'
-    '<h3>Einen Tourenplan per Link teilen</h3><p>Öffne deinen Tourenplan und wähle „Teilen“. Gib den Link an deine Freunde weiter. Sie können den Plan in OnPath öffnen, anpassen und die Navigation starten.</p>'
+    '<h3>Einen Plan per Link teilen</h3><p>Öffne deinen Plan und wähle „Teilen“. Gib den Link an deine Freunde weiter. Sie können den Plan in OnPath öffnen, anpassen und die Navigation starten.</p>'
     '<h3>Geplant, Gemacht und Entwurf</h3><p>„Geplant“ ändert sich nur, wenn du speicherst. „Gemacht“ hat, was du '
     'gegangen oder gefahren bist: Plan und Track. „Entwurf“ hat nur, was du verworfen hast – den einen Plan, der zuletzt '
     'ungespeichert die Karte verlassen hat; dort kannst du ihn wieder planen, speichern oder löschen. Auch „Los geht’s“ '
@@ -691,7 +708,7 @@ HELP = [('erste-schritte',
    ('Die Tour wurde unterbrochen',
     '<p>OnPath speichert aufgezeichnete Punkte fortlaufend und hält den Navigationsstand auf dem Handy fest. Wird die '
     'App beendet, das Handy neu gestartet oder die Aufzeichnung unterbrochen, öffne OnPath erneut. Im Dialog zur '
-    'unterbrochenen Tour wählst du „Fortsetzen“, um weiterzumachen, oder „Speichern“, um den bisherigen Verlauf zu '
+    'unterbrochenen Tour wählst du „Weiter“, um weiterzumachen, oder „Speichern“, um den bisherigen Verlauf zu '
     'behalten. „Löschen“ verwirft die Aufzeichnung bewusst.</p><p>Die Zeit, in der das Handy aus war, wird nicht '
     'nachträglich aufgezeichnet. Wiederholte Unterbrechungen können durch Androids Akku-Beschränkungen entstehen. <a '
     'href="/hilfe/akku-sicherung/#hintergrund">Hintergrundeinstellungen prüfen →</a></p>'),
@@ -708,9 +725,11 @@ HELP = [('erste-schritte',
   'Navigation Vibration links rechts Zeit Sperrbildschirm Aufzeichnung',
   [('Abzweigungen erkennen',
     '<p>OnPath zeigt die nächste Abzweigung und gibt an entscheidenden Stellen Hinweise. Die Sprachansagen nennen '
-    'Richtung und Wegtyp und können auf den weiteren Verlauf hinweisen. Die Stimme kommt von deinem Handy und '
-    'funktioniert mit einer installierten Offline-Stimme ohne Netz.</p><p>Unter Einstellungen → Navigation → „Hinweise an '
-    'Abzweigungen“ wählst du Aus, Vibration oder Stimme. Mit „Stimme testen“ hörst du sie vorher. Bei Vibration steht '
+    'die Richtung und, wo die Karte ihn kennt, den Namen der Straße oder des Wegs, etwa „In 100 Metern rechts in die '
+    'Laurinstraße.“ Ohne Namen nennen sie den Wegtyp oder nur die Richtung. Mit dem Rad sagt OnPath an Kreuzungen, '
+    'über die du geradeaus fährst, „Kreuzung überqueren, dann noch 2 km weiter.“, zu Fuß an einzelnen Abzweigen „Geradeaus.“ Die Stimme kommt von deinem Handy und '
+    'funktioniert mit einer installierten Offline-Stimme ohne Netz.</p><p>Unter Einstellungen → Navigation → „Hinweise entlang '
+    'der Route“ wählst du bei „Hinweise an Abzweigungen“ Aus, Vibration oder Stimme. Mit „Stimme testen“ hörst du sie vorher. Bei Vibration steht '
     'ein Impuls für links, zwei für rechts. Wie gut du sie spürst, '
     'hängt vom Handy und davon ab, wo du es trägst. Probiere beides auf einer bekannten Strecke aus.</p>'),
    ('Ein Blick auf den Sperrbildschirm',
