@@ -76,3 +76,4 @@ footer{padding:48px 0 24px;background:var(--forest);color:var(--paper)}footer p,
 @media(max-width:700px){:root{--radius-panel:16px;--radius-phone:20px}}
 
 .tester-shot{margin:20px 0 0;max-width:360px}.tester-shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-card)}.tester-direct{margin-top:12px;font-size:var(--small)}.tester-direct a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.tester-stay{margin-top:8px}.tester-stay a{color:var(--green);text-decoration:underline}
+.credit-list li{font-size:var(--small);padding-block:3px}.footer-bottom a{text-decoration:underline;text-underline-offset:3px}
