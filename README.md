@@ -38,24 +38,26 @@ phone images retain their complete aspect ratio.
 
 ## Review and public launch
 
-The default build is a **review build**: `noindex`, robots disallow crawling, notices describing the intended hosting configuration. This does not make a deployment private: configure preview access separately in the hosting dashboard if needed.
+The build is a **review build** while `search_indexing_enabled` is false in `site-config.json`: `noindex` in HTML and HTTP headers, robots disallow crawling, and no sitemap. This does not make a deployment private: configure preview access separately in the hosting dashboard if needed. Use `python3 build.py --review` to force a review build even after launch. Cloudflare branch previews (`CF_PAGES_BRANCH` other than `main`) always force review mode.
 
-Provider contact details and bilingual legal/privacy notices are included. See [legal sources and remaining hosting verification](docs/LEGAL-SOURCES.md). Before public launch, verify the actual hosting setup, processing and retention, update the notices as needed, then mark the review complete in `site-config.json` before using:
+Provider contact details and bilingual legal/privacy notices are included. See [legal sources and remaining hosting verification](docs/LEGAL-SOURCES.md). Before public launch, verify the actual hosting setup, processing and retention and update the notices as needed. Set `legal_review_complete` only after that review. The separate `search_indexing_enabled` switch is the owner's explicit launch decision; both are currently false. An indexing-enabled build refuses to run without legal completion.
+
+After both are approved, the existing `python3 build.py` hosting command generates indexable pages, language-aware canonical/sharing metadata and a sitemap excluding error pages. An explicit release validation is also available:
 
 ```sh
 python3 build.py --release
 ```
 
-The release command refuses incomplete operator settings and unresolved legal draft markers. A completed form is not a substitute for reviewing the actual pages and data flows.
+The release command refuses incomplete operator settings and unresolved legal draft markers. A completed form is not a substitute for reviewing the actual pages and data flows. Run `python3 scripts/check_release_modes.py` to test both modes and their safeguards in a disposable copy; it does not change the tracked configuration.
 
 ## Cloudflare Pages
 
 The owner connects **this repository only** through the Cloudflare dashboard. No API token or account credentials belong here.
 
 - Production branch: `main` (sessions push straight to it; pull requests only for workflows / deploy config, secrets and the legal pages – see `AGENTS.md`).
-- Build command during review: `python3 build.py`.
+- Build command: `python3 build.py`; the reviewed configuration selects the mode.
 - Output directory: `dist`.
-- After legal completion and launch approval: `python3 build.py --release`.
+- After legal completion and launch approval: enable `search_indexing_enabled`, keeping `legal_review_complete` true. The same build command then produces the release.
 - The app repo, its builds and its releases are not involved.
 
 No Cloudflare project, domain, DNS record or WordPress content is modified by this source change. Automatic deployment begins only after the owner connects the repository.

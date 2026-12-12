@@ -1,6 +1,7 @@
 {
   "origin": "https://onpath.earth",
   "legal_review_complete": false,
+  "search_indexing_enabled": false,
   "operator_address": "Fabriciusstr. 11–12, 40721 Hilden, Deutschland / Germany",
   "operator_email": "info@onpath.earth"
 }
