@@ -215,14 +215,34 @@
 .home-v2 .demo-duration{font-size:var(--type-label);line-height:1.6;color:var(--green);font-weight:600}
 .home-v2 .demo-film figcaption p{margin:8px 0 0;font-size:var(--type-body);line-height:1.6}
 .home-v2 .demo-film figcaption small{display:block;margin-top:8px;font-size:var(--type-label);line-height:1.6;color:var(--muted)}
-.home-v2 .demo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:32px auto 0;padding:24px 0 0;border-top:1px solid var(--line);list-style:none}
+.home-v2 .demo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto;padding:0;border:0;list-style:none}
 .home-v2 .demo-steps li{display:flex;align-items:center;gap:12px;font-size:var(--type-body);font-weight:600;line-height:1.5}
 .home-v2 .demo-steps li>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:var(--sage);color:var(--green);font-size:var(--type-action)}
-.home-v2 .demo-steps+.planning-footer{max-width:1040px;margin-inline:auto}
+.home-v2 .planning-section>.wrap{max-width:1040px}
+.home-v2 .planning-section .section-heading{margin-bottom:24px}
+.home-v2 .demo-steps+.planning-footer{max-width:1040px;margin:16px auto 24px}
+.home-v2 .round-trip-section .round-trip-intro{margin-top:0}
+.home-v2 .round-trip-section .round-trip-intro h2{max-width:24ch}
 @media(max-width:700px){
  .home-v2 .demo-frame{border-radius:var(--radius-card)}
  .home-v2 .demo-film figcaption{margin-top:16px;text-align:left}
- .home-v2 .demo-steps{gap:12px;margin-top:24px;padding-top:20px}
+ .home-v2 .demo-steps{gap:12px;margin-top:0;padding-top:0}
  .home-v2 .demo-steps li{flex-direction:column;align-items:flex-start;gap:8px;font-size:var(--type-action)}
  .home-v2 .demo-play-icon{width:60px;height:60px}
+}
+
+.home-v2 .planning-section{background:var(--sage)}
+.home-v2 .planning-section .demo-steps li>span{background:var(--paper)}
+.home-v2 .round-trip-section .round-trip-intro{background:transparent;padding:0}
+
+/* Core benefits introduce the product before the app comparison. */
+.home-v2 .core-benefits{background:var(--sage)}
+.home-v2 .core-benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.home-v2 .core-benefits article{min-width:0;border-top:2px solid var(--green);padding-top:24px}
+.home-v2 .core-benefits h2{font-size:1.5rem;line-height:1.35;letter-spacing:-.025em;text-wrap:initial;color:var(--green)}
+.home-v2 .core-benefits p{margin-top:16px}
+@media(max-width:800px){
+ .home-v2 .core-benefits-grid{grid-template-columns:1fr;gap:32px}
+ .home-v2 .core-benefits article{padding-top:20px}
+ .home-v2 .core-benefits p{max-width:60ch;margin-top:12px}
 }
