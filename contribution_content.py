@@ -12,6 +12,7 @@ CONTRIBUTE_DE = (
          '<p>Du kannst <a href="mailto:info@onpath.earth">Christian eine E-Mail schreiben</a>. Auf GitHub gibt es <a href="https://github.com/happychriss/OnPath/discussions">Diskussionen für Fragen und Ideen</a> und <a href="https://github.com/happychriss/OnPath/issues">Issues für Fehler und konkrete Vorschläge</a>. Für Beiträge auf GitHub benötigst du ein GitHub-Konto.</p>'),
         ('Eigene Verbesserungen entwickeln',
          '<p>Der Quellcode ist offen. Du kannst Funktionen verbessern, Texte verständlicher machen oder die Bedienung zugänglicher gestalten. Die Android-App, der Browserplaner und die Werkzeuge liegen im selben Repository.</p>'
+         '<p>Wie App, Routenplaner und Karten zusammenspielen, zeigt <a href="/unter-der-haube/">Unter der Haube</a>.</p>'
          '<p>Beginne im <a href="https://github.com/happychriss/OnPath#build-and-contribute">README unter „Build and contribute“</a>. Dort findest du den Einstieg zum Bauen und die Beitragsregeln. Besprich größere Änderungen zuerst in einem Issue, damit Ziel und Umfang zusammenpassen. Reiche deine Änderung anschließend als Pull Request zur Prüfung ein.</p>'),
         ('Gemeinsam an einer klaren App arbeiten',
          '<p>OnPath soll beim Wandern und Radfahren leicht bedienbar bleiben. Deshalb besprechen wir, welche Änderungen zu diesem Ziel passen. Auch ein behobener Fehler, ein verständlicherer Text oder ein hilfreicher Praxistest bringt das Projekt weiter.</p>'
@@ -31,6 +32,7 @@ CONTRIBUTE_EN = (
          '<p>You can <a href="mailto:info@onpath.earth">email Christian</a>. On GitHub, use <a href="https://github.com/happychriss/OnPath/discussions">Discussions for questions and ideas</a> and <a href="https://github.com/happychriss/OnPath/issues">Issues for bugs and specific suggestions</a>. Posting on GitHub requires a GitHub account.</p>'),
         ('Develop your own improvements',
          '<p>The source code is open. Improve a feature, make wording clearer or help make the app more accessible. The Android app, browser planner and tools share one repository.</p>'
+         '<p>How the app, route planner and maps work together: <a href="/under-the-hood/">Under the hood</a>.</p>'
          '<p>Start with <a href="https://github.com/happychriss/OnPath#build-and-contribute">Build and contribute in the README</a>. It links to build instructions and contribution guidelines. Discuss larger changes in an issue first to agree on scope, then submit your change as a pull request for review.</p>'),
         ('Keep the app clear together',
          '<p>OnPath should stay easy to use for walking and cycling. We discuss which changes support that aim. A bug fix, clearer wording or a thoughtful test outdoors can all help the project.</p>'
