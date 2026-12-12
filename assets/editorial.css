@@ -28,14 +28,16 @@ footer{background:var(--paper);color:var(--forest);border-top:1px solid var(--li
 .tester-hero{padding-block:40px}
 .tester-hero .lead{font-size:var(--body);line-height:1.75;max-width:60ch;margin-top:16px}
 .tester-hero .eyebrow{margin-bottom:16px}
+.tester-reassurance{margin-top:24px}
+.tester-reassurance p{font-size:var(--body);line-height:1.75}
 .tester-section{padding-top:36px}
 .tester h2{font-size:var(--title);line-height:1.35}
-.tester-check{margin-top:12px;font-size:var(--body)}
+.tester-check{margin-top:0;font-size:var(--body)}
 .tester-steps{list-style:none;padding:0;margin:28px 0 0;scroll-margin-top:100px}
 .tester-steps>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
 .tester-steps>li:first-child{padding-top:0}
 .tester .step-no{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--paper);font-size:var(--small);font-weight:700;line-height:1}
-.tester-steps h3{font-size:var(--title);line-height:1.45;margin:0 0 8px}
+.tester-steps h2{font-size:var(--title);line-height:1.45;margin:0 0 8px}
 .tester-steps p{font-size:var(--body);margin:0;max-width:58ch}
 .tester-steps .button{width:248px;max-width:100%;margin-top:16px;justify-content:center}
 .tester details{padding-block:20px}
@@ -48,13 +50,13 @@ footer{background:var(--paper);color:var(--forest);border-top:1px solid var(--li
 .tester-after>p{margin-top:12px;font-size:var(--body)}
 .tester-after .text-link{margin-top:4px;font-size:var(--body)}
 .tester-faq{margin-top:40px}
-.tester-trust{margin:12px 0 8px;font-size:var(--body);color:var(--green);font-weight:700}
+.tester-trust{margin:0 0 8px;font-size:var(--body);color:var(--green);font-weight:700}
 .tester-thanks{margin-top:32px;font-size:var(--body)}
 @media(max-width:800px){
  .tester-hero{padding-block:28px}
  .tester-section{padding-top:28px}
  .tester-steps>li{gap:12px;padding-block:24px}
- .tester-steps h3{font-size:var(--body);font-weight:700}
+ .tester-steps h2{font-size:var(--body);font-weight:700}
  .tester .step-no{width:30px;height:30px}
  .tester-steps .button{width:100%;padding-inline:16px}
 }

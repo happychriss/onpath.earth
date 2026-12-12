@@ -833,18 +833,19 @@ PLAY_URL='https://play.google.com/store/apps/details?id=com.onpath.app'
 TESTER_LINKS={'group':TESTER_GROUP_URL,'optin':PLAY_OPTIN_URL,'play':PLAY_URL}
 TESTER={'de':dict(
  eye='Betatest · Android ab Version 8',title='OnPath für Android testen',
- lead='Mach beim kostenlosen Betatest mit. In drei Schritten bekommst du OnPath über Google Play.',
- steps_h='So bekommst du die App',
- check='Verwende bei allen drei Schritten dasselbe Google-Konto wie auf deinem Android-Handy.',
+ lead='OnPath ist im geschlossenen Betatest bei Google Play. Du kannst mitmachen.',
+ reassurance='Deine Touren und dein Standort bleiben auf deinem Handy, solange du sie nicht selbst teilst. Andere Mitglieder der Testgruppe sehen deine E-Mail-Adresse nicht.',
+ steps_label='In drei Schritten zur App',
+ check='Verwende für die folgenden drei Schritte dasselbe Google-Konto wie auf deinem Android-Handy.',
  steps=[
-  ('Testgruppe beitreten','Die Google-Gruppe gibt dir Zugang zum geschlossenen Test.','group','Testgruppe öffnen'),
-  ('Testteilnahme bestätigen','Bestätige die Teilnahme auf der Google-Play-Testseite. Erst danach kannst du die App installieren.','optin','Teilnahme bestätigen'),
-  ('OnPath installieren','Öffne Google Play auf deinem Android-Handy und tippe auf „Installieren“.','play','Zu Google Play')],
+  ('Testgruppe beitreten','Der Beitritt zur Google-Gruppe ist Voraussetzung für den Test.','group','Testgruppe öffnen'),
+  ('Teilnahme bestätigen','Erst danach gibt Google Play die Installation für dich frei.','optin','Teilnahme bestätigen'),
+  ('App installieren','Öffne diesen Link auf deinem Android-Handy.','play','Zu Google Play')],
  switch_h='OnPath bisher außerhalb von Google Play installiert?',
  switch='<p><strong>Sichere deine Touren, bevor du die alte App deinstallierst.</strong> Das ist beim Wechsel zur Google-Play-Version nötig.</p><ol><li>Öffne in der alten App Einstellungen › Sicherung &amp; Browser und tippe auf „Jetzt alles sichern“.</li><li>Deinstalliere die alte App. Installiere OnPath anschließend über die drei Schritte oben aus Google Play.</li><li>Tippe beim ersten Start auf „Wiederherstellen“.</li><li>Verbinde Browser und Handy neu. Die Karten lädt OnPath von selbst.</li></ol>',
- after_h='Die App ist installiert?',after='Plane deine erste kleine Runde.',after_link='Erste Tour starten',after_url='/hilfe/erste-schritte/',
+ after_link='Deine erste Tour mit OnPath',after_url='/hilfe/erste-schritte/',
  caution='Beginne mit einer kurzen, bekannten Strecke. Für lange oder abgelegene Touren nutze OnPath vorerst nur ergänzend zu einer bewährten Navigation.',
- trust='Kostenlos · Ohne OnPath-Konto',
+ trust='Kostenlos · Ohne OnPath-Konto · Ohne Werbung',
  more_h='Gut zu wissen',
  before_h='Kosten, Konto und deine Daten',
  before=['Der Test ist kostenlos und unverbindlich. Du kannst die App jederzeit wieder deinstallieren.',
@@ -859,18 +860,19 @@ TESTER={'de':dict(
  thanks='Danke fürs Mitmachen. Mit deinen Erfahrungen hilfst du, OnPath weiterzuentwickeln.'),
 'en':dict(
  eye='Beta test · Android 8 or newer',title='Test OnPath for Android',
- lead='Join the free beta test. Follow three steps to get OnPath through Google Play.',
- steps_h='Get the app',
- check='Use the same Google account as on your Android phone for all three steps.',
+ lead='OnPath is in a closed beta test on Google Play. You can join.',
+ reassurance='Your tours and location stay on your phone unless you choose to share them. Other test group members cannot see your email address.',
+ steps_label='Three steps to get the app',
+ check='For the following three steps, use the same Google account as on your Android phone.',
  steps=[
-  ('Join the test group','The Google group gives you access to the closed test.','group','Open the test group'),
-  ('Confirm your participation','Confirm on the Google Play test page. You need to do this before you can install the app.','optin','Confirm participation'),
-  ('Install OnPath','Open Google Play on your Android phone and tap “Install”.','play','Go to Google Play')],
+  ('Join the test group','Joining the Google group is required to take part in the test.','group','Open the test group'),
+  ('Confirm participation','Google Play only lets you install the app once you have confirmed.','optin','Confirm participation'),
+  ('Install the app','Open this link on your Android phone.','play','Go to Google Play')],
  switch_h='Installed OnPath outside Google Play?',
  switch='<p><strong>Back up your tours before uninstalling the old app.</strong> This is needed when switching to the Google Play version.</p><ol><li>In the old app, open Settings › Backup &amp; browser and tap “Back up everything now”.</li><li>Uninstall the old app. Then install OnPath from Google Play using the three steps above.</li><li>On first start, tap “Restore”.</li><li>Connect your browser and phone again. OnPath downloads the maps itself.</li></ol>',
- after_h='App installed?',after='Plan your first short outing.',after_link='Start your first route',after_url='/help/getting-started/',
+ after_link='Your first route with OnPath',after_url='/help/getting-started/',
  caution='Start with a short route you know. For long or remote outings, use OnPath alongside an established navigation tool for now.',
- trust='Free · No OnPath account',
+ trust='Free · No OnPath account · No ads',
  more_h='Good to know',
  before_h='Costs, accounts and your data',
  before=['The test is free and without obligation. You can uninstall the app at any time.',
@@ -886,15 +888,15 @@ TESTER={'de':dict(
 def tester_page(lang='de'):
     T=TESTER[lang]
     steps='<ol class="tester-steps" id="mitmachen" role="list">'+''.join(
-        '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h3>'+title+'</h3><p>'+text+'</p><a class="button" href="'+TESTER_LINKS[key]+'">'+label+'</a></div></li>'
+        '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+title+'</h2><p>'+text+'</p><a class="button" href="'+TESTER_LINKS[key]+'">'+label+'</a></div></li>'
         for i,(title,text,key,label) in enumerate(T['steps']))+'</ol>'
     switch='<details class="tester-switch"><summary>'+T['switch_h']+'</summary>'+T['switch']+'</details>'
-    after='<section class="tester-after" aria-labelledby="tester-after-title"><h2 id="tester-after-title">'+T['after_h']+'</h2><p>'+T['after']+'</p><a class="text-link" href="'+T['after_url']+'">'+T['after_link']+'</a><p>'+T['caution']+'</p></section>'
+    after='<div class="tester-after"><a class="text-link" href="'+T['after_url']+'">'+T['after_link']+'</a><p>'+T['caution']+'</p></div>'
     trust='<details><summary>'+T['before_h']+'</summary>'+''.join('<p>'+text+'</p>' for text in T['before'])+'</details>'
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
-    more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2><p class="tester-trust">'+T['trust']+'</p>'+trust+faq+'</section>'
-    hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-labelledby="tester-steps-title"><h2 id="tester-steps-title">'+T['steps_h']+'</h2><p class="tester-check">'+T['check']+'</p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
+    hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in drei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
 article('/projekt/','Projektinformationen','Offen entwickelt. Klar beschrieben.','OnPath ist ein unabhängiges Projekt von Christian Neuhaus.',[
 ('Stand dieser Seite','<p>Stand: 12. Dezember 2026, abgeglichen mit der App-Version 0.18.20 und dem Planer auf plan.onpath.earth. Die Webseite ist noch eine Testfassung und für Suchmaschinen ausgeblendet; Impressum und Datenschutz werden vor dem öffentlichen Start rechtlich geprüft.</p><p>Aktuell läuft der geschlossene Test bei Google Play: <a href="/ausprobieren/">So machst du mit</a>.</p>'),
