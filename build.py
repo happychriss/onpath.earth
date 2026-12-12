@@ -67,6 +67,8 @@ def write(path,title,desc,body,lang='en',original=None):
     else:
         h=f'<a class="skip" href="#inhalt">Skip to content</a><header><div class="wrap header-row">{brand(lang)}<button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main navigation"><a href="/#discover">The app</a><a href="/about/">The idea</a><a href="/whats-next/">What’s next</a><a href="/help/">Help</a><a href="https://plan.onpath.earth/">Plan in your browser</a><a class="button small" href="/try/">Android beta {icon("arrow")}</a>{languages(lang,path)}</nav></div></header>'
         f=footer_en()
+    if path in ('/ausprobieren/','/try/'):
+        h=re.sub(r'<a class="button small" href="[^"]*/(?:ausprobieren|try)/">.*?</a>','',h)
     if path=='/':
         base='/de' if lang=='de' else ''
         labels=('Die App','Vergleich','Routenplaner','Hilfe','Menü') if lang=='de' else ('The app','Compare apps','Route planner','Help','Menu')
