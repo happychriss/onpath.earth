@@ -6,7 +6,7 @@ CONTRIBUTE_DE = (
     [
         ('Draußen ausprobieren',
          '<p>Eine Wanderung, eine Radtour, ein anderes Handy. Deine Erfahrungen helfen zu verstehen, was im Alltag funktioniert und wo OnPath noch besser werden kann.</p>'
-         '<p>Für die frühe Android-Beta brauchst du eine persönliche Einladung. <a href="/ausprobieren/">So kannst du OnPath ausprobieren</a>.</p>'),
+         '<p>Die Android-App ist im geschlossenen Test bei Google Play. <a href="/ausprobieren/">So machst du mit</a>.</p>'),
         ('Erzählen, was fehlt oder hakt',
          '<p>Eine unklare Beschriftung, ein umständlicher Schritt oder eine Idee für deine nächste Tour? Schreib, was du tun wolltest, was passiert ist und was du erwartet hast. Bei einem Fehler helfen Handymodell und App-Version.</p>'
          '<p>Du kannst <a href="mailto:info@onpath.earth">Christian eine E-Mail schreiben</a>. Auf GitHub gibt es <a href="https://github.com/happychriss/OnPath/discussions">Diskussionen für Fragen und Ideen</a> und <a href="https://github.com/happychriss/OnPath/issues">Issues für Fehler und konkrete Vorschläge</a>. Für Beiträge auf GitHub benötigst du ein GitHub-Konto.</p>'),
@@ -25,7 +25,7 @@ CONTRIBUTE_EN = (
     [
         ('Try it outdoors',
          '<p>A walk, a bike ride, a different phone. Your experience helps show what works in everyday use and where OnPath can improve.</p>'
-         '<p>The early Android beta requires a personal invitation. <a href="/try/">How to try OnPath</a>.</p>'),
+         '<p>The Android app is in a closed test on Google Play. <a href="/try/">How to join</a>.</p>'),
         ('Share what is missing or gets in the way',
          '<p>An unclear label, an awkward step or an idea for your next outing? Describe what you wanted to do, what happened and what you expected. For a bug, your phone model and app version help.</p>'
          '<p>You can <a href="mailto:info@onpath.earth">email Christian</a>. On GitHub, use <a href="https://github.com/happychriss/OnPath/discussions">Discussions for questions and ideas</a> and <a href="https://github.com/happychriss/OnPath/issues">Issues for bugs and specific suggestions</a>. Posting on GitHub requires a GitHub account.</p>'),
