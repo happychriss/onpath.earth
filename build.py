@@ -89,7 +89,7 @@ def article(path,title,desc,sections,help_page=False):
 
 for path,(title,desc,body,active) in de['PAGES'].items():write(path,title,desc,body,'de',active)
 for path,(title,desc,sections) in ARTICLES.items():
-    if path!='/try/':article(path,title,desc,sections)
+    article(path,title,desc,sections)
 write('/try/','Try it on Android','Closed test on Google Play: three steps to test OnPath on your Android phone.',de['tester_page']('en'))
 for slug,title,desc,keys,sections in HELP_EN:article('/help/'+slug+'/',title,desc,sections,True)
 cards=''.join(f'<a class="help-card" data-keywords="{keys}" href="/help/{slug}/"><h2>{title}</h2><p>{desc}</p><span aria-hidden="true">→</span></a>' for slug,title,desc,keys,_ in HELP_EN)
