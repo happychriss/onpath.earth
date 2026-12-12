@@ -41,7 +41,7 @@ HELP_EN = [('getting-started',
   'start install location android',
   [('Prepare at home',
     'OnPath needs Android 8 or newer. OnPath is in a closed test on Google Play; <a '
-    'href="/try/">three steps get you in</a>. On first start, OnPath shows straight away what your phone still needs, beginning with location access. Allow it for navigation and recording; the map of your area then downloads by itself. The app tells you that your location and tours stay on your phone unless you share them or plan on a computer. Plan while connected, '
+    'href="/try/">two steps get you in</a>. On first start, OnPath shows straight away what your phone still needs, beginning with location access. Allow it for navigation and recording; the map of your area then downloads by itself. The app tells you that your location and tours stay on your phone unless you share them or plan on a computer. Plan while connected, '
     'preferably at home on Wi-Fi. OnPath downloads the required maps and its place and address database automatically. '
     'Wait for the download to finish and check Settings → Offline maps. A new area can take a few minutes. <a '
     'href="/help/offline/#prepare">Offline preparation in detail →</a>'),
