@@ -319,12 +319,12 @@ def home_cta(lang='de'):
     if lang=='de':
         eye='OnPath ausprobieren';title='Bereit für deine nächste Tour?'
         text='Plane eine kleine Wanderung oder Radtour und lerne OnPath unterwegs kennen. Deine Rückmeldung hilft mir, die App weiterzuentwickeln.'
-        action=('/ausprobieren/','Jetzt kostenlos testen');help=('/hilfe/','Hilfe für die erste Tour')
+        action=('/ausprobieren/','Android-App testen');help=('/hilfe/','Hilfe für die erste Tour')
         fine='Frühe Testversion · Android ab Version 8 · Geschlossener Test bei Google Play'
     else:
         eye='Try OnPath';title='Ready for your next outing?'
         text='Plan a short walk or ride and get to know OnPath along the way. Your feedback helps me improve the app.'
-        action=('/try/','Try it free now');help=('/help/','Help for your first outing')
+        action=('/try/','Test the Android app');help=('/help/','Help for your first outing')
         fine='Early test version · Android 8 or newer · Closed test on Google Play'
     return '<section class="section soft"><div class="wrap cta"><p class="eyebrow">'+eye+'</p><h2>'+title+'</h2><p>'+text+'</p><div class="actions">'+button(action[0],action[1])+'</div><span class="fine">'+fine+'</span><a class="text-link" href="'+help[0]+'">'+help[1]+' →</a></div></section>'
 DETAIL_HIGHLIGHTS={'de': {'summary': 'Mehr durchdachte Details',
