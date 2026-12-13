@@ -44,9 +44,10 @@ HOME_STYLESHEET_URL=versioned_asset('home-v2.css')
 COMPARISON_STYLESHEET_URL=versioned_asset('app-comparison.css')
 COMPARISON_SCRIPT_URL=versioned_asset('app-comparison.js')
 EDITORIAL_STYLESHEET_URL=versioned_asset('editorial.css')
+ARCH_STYLESHEET_URL=versioned_asset('architecture.css')
 de=runpy.run_path(str(ROOT/'content_de.py'))
 icon=de['icon']
-MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/'}
+MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/','/unter-der-haube/':'/under-the-hood/'}
 for (de_slug,*_),(en_slug,*_) in zip(de['HELP'],HELP_EN):
     MAP['/hilfe/'+de_slug+'/']='/help/'+en_slug+'/'
 REVERSE={v:k for k,v in MAP.items()}
@@ -81,6 +82,8 @@ def write(path,title,desc,body,lang='en',original=None):
         head+='<meta name="twitter:card" content="summary_large_image">'
         head+=''.join(f'<meta name="twitter:{key}" content="{html.escape(value,quote=True)}">' for key,value in {'title':full_title,'description':desc,'image':image,'image:alt':image_alt}.items())
     head+=f'<link rel="stylesheet" href="{EDITORIAL_STYLESHEET_URL}">'
+    if path in ('/unter-der-haube/','/under-the-hood/'):
+        head+=f'<link rel="stylesheet" href="{ARCH_STYLESHEET_URL}">'
     if path=='/':
         head+=f'<link rel="stylesheet" href="{HOME_STYLESHEET_URL}"><link rel="stylesheet" href="{COMPARISON_STYLESHEET_URL}"><script src="{COMPARISON_SCRIPT_URL}" defer></script>'
     for code,p in [('en',en),('de','/de'+depath),('x-default',en)]:
@@ -122,6 +125,8 @@ def article(path,title,desc,sections,help_page=False):
 for path,(title,desc,body,active) in de['PAGES'].items():write(path,title,desc,body,'de',active)
 for path,(title,desc,sections) in ARTICLES.items():
     article(path,title,desc,sections)
+from architecture_content import architecture_page, TITLE as ARCH_TITLE
+write('/under-the-hood/',*ARCH_TITLE,architecture_page('en'))
 write('/try/','Try it on Android','Closed test on Google Play: two steps to test OnPath on your Android phone.',de['tester_page']('en'))
 for slug,title,desc,keys,sections in HELP_EN:article('/help/'+slug+'/',title,desc,sections,True)
 cards=''.join(f'<a class="help-card" data-keywords="{keys}" href="/help/{slug}/"><h2>{title}</h2><p>{desc}</p><span aria-hidden="true">→</span></a>' for slug,title,desc,keys,_ in HELP_EN)

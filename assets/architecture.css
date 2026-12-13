@@ -1,0 +1,53 @@
+/* Under the hood (architecture_content.py): figures and blocks of that one page. Colours from the site palette. */
+.arch{--card:#fff;--mut:#566559;--acc:#b4532a;--cf:#fbf3ec;--gc:#edf2f6;color:var(--ink)}
+.arch .alt{background:var(--sage)}
+.arch h2{margin:0 0 12px}
+.arch h3{font-size:var(--body);margin:28px 0 10px}
+.arch p{max-width:72ch;font-size:var(--body);line-height:1.75}
+.arch-intro{font-weight:600}
+.arch h2:not(:first-child){margin-top:40px}
+.arch-fig{margin:24px 0 0}
+.arch-diag{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:12px}
+.arch-diag svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+.arch-diag svg text{font-family:var(--font)}
+.arch-fig figcaption{font-size:var(--small);color:var(--mut);margin-top:10px;max-width:90ch;line-height:1.6}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.arch-grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.arch-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:18px 20px;min-width:0}
+.arch-card h3{margin:0 0 8px}
+.arch-card p{margin:0}
+.arch-card ul{margin:0;padding-left:20px}
+.arch-card li{margin:5px 0;line-height:1.6}
+.arch-safe{margin-top:24px}
+.arch-scroll{overflow-x:auto}
+.arch-table{border-collapse:collapse;width:100%;font-size:var(--small)}
+.arch-table th,.arch-table td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}
+.arch-flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:8px 0 16px;counter-reset:f}
+.arch-flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:var(--small)}
+.arch-flow li:nth-child(3),.arch-flow li:nth-child(5){border-color:var(--acc)}
+.arch-flow li:not(:last-child)::after{content:" →";color:var(--mut);font-weight:700}
+.arch-docs{padding-left:20px;font-size:var(--body);line-height:1.75}
+.arch-docs span{font-size:var(--small);color:var(--mut)}
+@media(max-width:600px){.arch-docs span{display:block}}
+.arch-note{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-control);padding:6px 12px;font-size:var(--small);margin:0 0 16px}
+.arch-block p{font-size:var(--small);line-height:1.6;margin:0 0 8px}
+.arch-block p:last-child{margin:0}
+.arch .section>.wrap>ul{max-width:72ch;font-size:var(--body);line-height:1.75;padding-left:20px}
+.arch-toc{border-bottom:1px solid var(--line);background:var(--paper)}
+.arch-toc .wrap{padding-top:14px;padding-bottom:14px}
+.arch-toc p{margin:0 0 6px;font-size:var(--small);font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.arch-toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.arch-toc a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:var(--small);text-decoration:none}
+.arch-toc a:hover,.arch-toc a:focus-visible{border-color:var(--acc)}
+.arch [id]{scroll-margin-top:80px}
+.arch-card ol{margin:0;padding-left:22px}
+.arch-card ol li{margin:5px 0;line-height:1.6}
+.arch-card p.arch-small{font-size:var(--small);color:var(--mut);margin-top:10px}
+.arch-hero-row{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.arch-me{margin:0;flex:0 0 220px;text-align:center}
+.arch-me img{width:220px;height:220px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+.arch-me figcaption{font-size:var(--small);color:var(--mut);margin-top:10px;line-height:1.5}
+@media(max-width:760px){.arch-hero-row{flex-direction:column;align-items:flex-start}.arch-me{flex:none;text-align:left;display:flex;gap:14px;align-items:center}.arch-me img{width:96px;height:96px;margin:0}.arch-me figcaption{margin:0}}
+.arch h3.arch-group{margin:32px 0 0;font-size:var(--small);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.arch-grid + h3.arch-group{margin-top:36px}
+.arch-card a{text-decoration:underline;text-underline-offset:2px}
