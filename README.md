@@ -52,6 +52,10 @@ python3 build.py --release
 
 The release command refuses incomplete operator settings and unresolved legal draft markers. A completed form is not a substitute for reviewing the actual pages and data flows. Run `python3 scripts/check_release_modes.py` to test both modes and their safeguards in a disposable copy; it does not change the tracked configuration.
 
+## Language on entry
+
+English pages (`/`, `/try/`, `/help/…`, except `/under-the-hood/` and `/404/`) pass through `functions/_middleware.js`. A browser whose `Accept-Language` ranks German before English gets a 302 to the German twin (`Vary: Accept-Language, Cookie`). The DE/EN switch links carry `?lang=de|en`; the function stores that in the cookie `onpath_lang` (one year) and redirects to the clean address. A stored choice always wins; `/de/…` addresses are never redirected. `build.py` generates `lang_routes.js` (commit it) and `dist/_routes.json`, which limits the function to these pages. The privacy notice describes the cookie.
+
 ## Cloudflare Pages
 
 The owner connects **this repository only** through the Cloudflare dashboard. No API token or account credentials belong here.
