@@ -63,18 +63,23 @@
 .hood .eyebrow{font-size:var(--small);line-height:1.6;margin:0 0 16px}
 .hood [id]{scroll-margin-top:110px}
 .hood .hood-hero{padding-block:64px}
-.hood-hero-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:0 56px;align-items:center}
+.hood-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:center}
 .hood .hood-hero h1{font-size:clamp(2.6rem,4.4vw,4rem);line-height:1.1;margin:0 0 24px}
 .hood .hood-deck{font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.3;letter-spacing:-.035em;font-weight:700;color:var(--green);margin:0 0 24px}
-.hood-hero-context>p:not(.hood-meta){max-width:48ch}
+.hood-hero-copy>p:not(.hood-deck):not(.eyebrow):not(.hood-meta){max-width:48ch}
 .hood-author{display:flex;align-items:center;gap:16px;margin-top:30px}
 .hood-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .hood-author p{margin:0}
 .hood-author b,.hood-author span{display:block}
 .hood-author span,.hood .hood-meta{font-size:var(--small);color:var(--mut);line-height:1.7}
 .hood .hood-meta{margin:20px 0 0}
+.hood-product{position:relative;display:grid;grid-template-columns:1fr 180px;column-gap:24px;align-items:center;padding:30px;margin:0;background:var(--green);border-radius:24px;color:var(--paper)}
+.hood-product-label b{display:block;font-size:1.35rem;line-height:1.45;letter-spacing:-.02em;margin-bottom:16px}
+.hood-product-label span{font-size:var(--body)}
+.hood-product figcaption{grid-column:1/-1;font-size:var(--small);line-height:1.6;margin-top:20px;max-width:34ch}
 .hood-shot{display:block;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0;max-width:100%;width:100%;cursor:zoom-in;overflow:hidden}
 .hood-shot img{display:block;width:100%;height:auto;object-fit:contain}
+.hood-phone{border:3px solid #dfe6dc;border-radius:19px;width:180px;box-shadow:0 14px 28px #102f222e}
 .hood .hood-enlarge{display:block;padding:8px 12px;background:var(--paper);color:var(--green);font:700 var(--small)/1.6 var(--font);text-align:left}
 .hood-shot:hover{border-color:var(--green)}
 .hood-toc{border-bottom:1px solid var(--line);background:var(--paper)}
@@ -110,6 +115,10 @@
 .hood-example-figure figcaption{font-size:var(--small);line-height:1.7;color:var(--mut);margin-top:16px}
 .hood-lesson{margin-top:48px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:1fr 3fr;gap:40px}
 .hood .hood-lesson>p:last-child{font-size:clamp(1.3rem,2vw,1.65rem);font-weight:700;color:var(--forest);line-height:1.5;margin:0;max-width:54ch}
+.hood-decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-bottom:48px}
+.hood-decisions>div{border-top:2px solid var(--green);padding-top:20px}
+.hood-decisions h3{margin:0 0 12px}
+.hood-decisions p{margin:0}
 .hood-reference{border-top:1px solid var(--line)}
 .hood-disclosure{border-bottom:1px solid var(--line);padding:0;margin:0}
 .hood-disclosure summary{padding:24px 12px 24px 0;cursor:pointer;color:var(--green);font-size:var(--body);line-height:1.6}
@@ -145,6 +154,9 @@
 .hood-outro-links a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--body)}
 @media(max-width:1100px){
  .hood-hero-grid{gap:36px;grid-template-columns:1.1fr 1fr}
+ .hood-product{grid-template-columns:1fr 150px;padding:24px;gap:16px}
+ .hood-phone{width:150px}
+ .hood-product-label b{font-size:1.125rem}
  .hood-team-layout{gap:40px}
  .hood-example-layout{grid-template-columns:1fr;gap:24px}
  .hood-example-copy{max-width:72ch}
@@ -155,11 +167,14 @@
  .hood-hero-grid,.hood-team-layout,.hood-outro>.wrap{grid-template-columns:1fr;gap:36px}
  .hood-hero-grid{max-width:660px}
  .hood-hero-grid .hood-hero-copy{max-width:58ch}
+ .hood-product{grid-template-columns:minmax(0,1fr) 150px;max-width:440px}
+ .hood-product-label b{font-size:1.35rem}
+ .hood-product figcaption{margin-top:4px}
  .hood .hood-hero h1{font-size:2.6rem}
  .hood-toc ul{gap:0 24px;padding-block:12px}
  .hood-section-heading{margin-bottom:32px}
  .hood-tool-list>div{grid-template-columns:1fr;gap:10px}
- .hood-release-steps{grid-template-columns:1fr;gap:28px}
+ .hood-decisions,.hood-release-steps{grid-template-columns:1fr;gap:28px}
  .hood-lesson{grid-template-columns:1fr;gap:6px;margin-top:32px}
  .hood .arch-docs{grid-template-columns:1fr}
  .hood-disclosure summary{padding-block:20px}
@@ -168,39 +183,47 @@
 }
 @media(prefers-reduced-motion:reduce){.hood *{scroll-behavior:auto}}
 .hood-diagram-hint{display:block;margin-top:8px;font-weight:700;color:var(--green)}
-
-/* Field-note illustrations add a visual explanation without replacing technical references. */
-.hood-hero-art,.hood-system-art{margin:0;min-width:0}
-.hood-hero-art figcaption,.hood-system-art figcaption{font-size:var(--small);line-height:1.7;color:var(--mut);margin-top:14px;max-width:65ch}
-.hood-artwork{border-color:#ccd5c8;border-radius:16px;box-shadow:0 6px 22px #233c2c0c}
-.hood-artwork img{aspect-ratio:3/2}
-.hood-artwork .hood-enlarge{border-top:1px solid var(--line);text-align:right;padding:8px 14px}
-.hood-system-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;align-items:start;margin-bottom:48px}
-.hood-system-stage>.hood-section-heading{grid-column:1;grid-row:1;margin:0}
-.hood-system-stage>.hood-system-art{grid-column:2;grid-row:1 / span 2;align-self:center}
-.hood-system-facts{grid-column:1;grid-row:2;margin:0}
-.hood-system-facts>div{border-top:1px solid var(--line);padding:16px 0}
-.hood-system-facts dt{font-size:var(--body);font-weight:700;color:var(--forest)}
-.hood-system-facts dd{margin:6px 0 0}
-.hood .hood-art-credit{font-size:var(--small);color:var(--mut);margin-top:28px}
-@media(max-width:1100px){
- .hood-hero-grid{grid-template-columns:1fr 1.1fr;gap:32px}
- .hood-system-stage{gap:24px 36px}
-}
-@media(max-width:800px){
- .hood-hero-grid,.hood-system-stage{grid-template-columns:1fr;gap:28px}
- .hood-system-stage>.hood-section-heading,.hood-system-stage>.hood-system-art,.hood-system-facts{grid-column:auto;grid-row:auto}
- .hood-hero-art,.hood-system-art{max-width:660px}
- .hood .hood-hero{padding-block:36px 40px}
+@media(max-width:480px){
+ .hood-product{grid-template-columns:110px minmax(0,1fr);padding:20px;gap:20px}
+ .hood-product-label{grid-column:2;grid-row:1}
+ .hood-product-label b{font-size:var(--body)}
+ .hood-product-label span{font-size:var(--small)}
+ .hood-phone{grid-column:1;grid-row:1;width:110px}
 }
 
-.hood-hero-copy{grid-column:1;grid-row:1;align-self:end}
-.hood-hero-context{grid-column:1;grid-row:2;align-self:start}
-.hood-hero-grid>.hood-hero-art{grid-column:2;grid-row:1 / span 2;align-self:center}
+/* Approved diagram direction: soft surfaces and restrained, meaningful colour. */
+.hood-live-diagram{margin:28px 0 36px}
+.hood-flow-svg{display:block;width:100%;height:auto;font-family:var(--font)}
+.hood-flow-svg text{font-family:var(--font)}
+.hood-live-diagram figcaption{font-size:var(--small);line-height:1.75;color:var(--mut);margin-top:14px;max-width:90ch}
+.hood-diagram-narrow{display:none}
+.hood-map-heading{margin-top:48px}
+.hood-map-heading h3,.hood-technology>h3{font-size:1.5rem;line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}
+.hood-map-heading p{margin:0}
+.hood-technology{margin:48px 0}
+.hood-technology>p{margin:0 0 24px}
+.hood-service-row{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);gap:20px 36px;padding:28px 0;border-top:1px solid var(--line);min-width:0}
+.hood-service-name{display:flex;gap:12px;align-items:flex-start}
+.hood-service-mark{width:32px;height:32px;flex-shrink:0;fill:var(--green)}
+.hood-code-mark{font-size:24px;line-height:32px;color:var(--green);font-weight:700}
+.hood-service-row h4,.hood-service-row h5{font-size:var(--body);line-height:1.5;letter-spacing:normal;color:var(--forest);margin:0 0 10px}
+.hood-service-row p{margin:0}
+.hood-service-name h4{margin:2px 0 0}
+.hood-service-more{grid-column:2/-1;margin:0;padding:0;border:0}
+.hood-service-more summary{font-size:var(--body);color:var(--green);padding:10px 0;cursor:pointer}
+.hood-service-more>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px}
+.hood-service-detail{border-left:2px solid #C4D8CB;padding-left:20px}
+.hood-service-detail p{margin-top:10px}
+.hood .hood-marks-credit{font-size:var(--small);margin-top:16px;color:var(--mut)}
 .hood .arch-note{font-size:var(--small)}
+@media(max-width:1000px){.hood-service-row{grid-template-columns:160px minmax(0,1fr);gap:20px 28px}.hood-service-row>div:nth-child(3){grid-column:2}.hood-service-more{grid-column:2}}
 @media(max-width:800px){
- .hood-hero-copy,.hood-hero-context,.hood-hero-grid>.hood-hero-art{grid-column:auto;grid-row:auto}
- .hood-hero-copy{align-self:start}
- .hood .hood-deck{margin-bottom:0}
- .hood-hero-context>p:first-child{margin-top:0}
+ .hood-diagram-wide{display:none}.hood-diagram-narrow{display:block;max-width:500px;margin-inline:auto}
+ .hood-service-row{grid-template-columns:1fr;gap:18px;padding-block:24px}
+ .hood-service-row>div:nth-child(3),.hood-service-more{grid-column:1}
+ .hood-service-more>div{grid-template-columns:1fr}
+ .hood-service-name{align-items:center}
+ .hood-service-name h4{margin:0}
 }
+
+.hood-mark-defs{position:absolute;overflow:hidden}
