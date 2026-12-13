@@ -8,7 +8,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 <g fill="none" stroke="currentColor" stroke-width="1.4">
 <!-- frames -->
 <rect x="296" y="16" width="544" height="560" rx="16" fill="var(--cf)" stroke="var(--acc)" stroke-opacity=".55"/>
-<rect x="866" y="16" width="318" height="388" rx="16" fill="var(--gc)" stroke="#4a78c2" stroke-opacity=".6"/>
+<rect x="866" y="16" width="318" height="388" rx="16" fill="var(--gc)" stroke="#245f46" stroke-opacity=".6"/>
 <!-- devices -->
 <rect x="16" y="60" width="220" height="200" rx="12" fill="var(--card)"/>
 <rect x="16" y="360" width="220" height="170" rx="12" fill="var(--card)"/>
@@ -28,7 +28,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 </g>
 <g fill="currentColor">
 <text x="314" y="42" font-size="15" font-weight="800" fill="var(--acc)">Cloudflare · managed services</text>
-<text x="884" y="42" font-size="15" font-weight="800" fill="#4a78c2">Google Cloud · Belgium · map builds</text>
+<text x="884" y="42" font-size="15" font-weight="800" fill="#245f46">Google Cloud · Belgium · map builds</text>
 <text x="16" y="42" font-size="15" font-weight="800">Devices</text>
 <text x="16" y="604" font-size="15" font-weight="800">Outside services and raw data</text>
 
