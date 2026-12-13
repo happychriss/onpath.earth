@@ -259,7 +259,7 @@ APPS_EN='''<svg viewBox="0 0 1200 690" role="img" aria-label="OnPath from Google
 <text x="920" y="332">sync, live</text>
 </g>
 </svg>'''
-RELEASE_EN='''<svg viewBox="0 0 1300 530" role="img" aria-label="Line map: a change travels through self-test, second look and shared test run to the main line. The test line runs by itself to OnPath Test, planner test and map server test. The production line opens only on the word release: first the servers, then the test ride in the emulator, then the test phone through Play internal testing, then the closed group.">
+RELEASE_EN='''<svg viewBox="0 0 1300 530" role="img" aria-label="Line map: a change travels through self-test, second look and shared test run to the main line. The test line runs by itself to OnPath Test, planner test and map server test. The production line opens only on the word release: first the servers after approval, then the release with its Play bundle, then a smoke test on device A through Play internal testing, then the closed group.">
 <g fill="none" stroke-linecap="round" stroke-width="9">
 <path d="M70 130 H600" stroke="currentColor"/>
 <path d="M600 130 H1230" stroke="var(--mut)" stroke-dasharray="2 14"/>
@@ -318,24 +318,25 @@ RELEASE_EN='''<svg viewBox="0 0 1300 530" role="img" aria-label="Line map: a cha
 <text x="1140" y="217" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">maps-deploy.yml</text>
 <text x="1140" y="231" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">(push to main)</text>
 <circle cx="800" cy="340" r="11" fill="var(--card)" stroke="var(--green)" stroke-width="3"/>
-<text x="800" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">1 · Server</text>
-<text x="800" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">map server and</text>
-<text x="800" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">plan.onpath.earth</text>
+<text x="800" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">1 · Servers</text>
+<text x="800" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">planner and map server,</text>
+<text x="800" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">after approval</text>
 <text x="800" y="427" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">maps-deploy.yml,</text>
 <text x="800" y="441" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">web.yml · Environment</text>
 <text x="800" y="455" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">“production”:</text>
 <text x="800" y="469" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">Required reviewer</text>
 <circle cx="940" cy="340" r="11" fill="var(--card)" stroke="var(--green)" stroke-width="3"/>
-<text x="940" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">2 · Test ride</text>
-<text x="940" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">“chain”: full flow</text>
-<text x="940" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">in the emulator, APK from</text>
-<text x="940" y="423" font-size="12" text-anchor="middle" fill="var(--mut)">the bundle, its own word</text>
-<text x="940" y="442" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">play_bundle.sh → .aab</text>
+<text x="940" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">2 · Release</text>
+<text x="940" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">version push to main,</text>
+<text x="940" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">GitHub release, Play</text>
+<text x="940" y="423" font-size="12" text-anchor="middle" fill="var(--mut)">bundle of that state</text>
+<text x="940" y="442" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">release.yml</text>
+<text x="940" y="456" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">play_bundle.sh → .aab</text>
 <circle cx="1080" cy="340" r="11" fill="var(--card)" stroke="var(--green)" stroke-width="3"/>
-<text x="1080" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">3 · Test phone</text>
-<text x="1080" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">update from Play,</text>
-<text x="1080" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">quick: start, tours,</text>
-<text x="1080" y="423" font-size="12" text-anchor="middle" fill="var(--mut)">pairing</text>
+<text x="1080" y="375" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">3 · Device A</text>
+<text x="1080" y="393" font-size="12" text-anchor="middle" fill="var(--mut)">internal test,</text>
+<text x="1080" y="408" font-size="12" text-anchor="middle" fill="var(--mut)">smoke test: start,</text>
+<text x="1080" y="423" font-size="12" text-anchor="middle" fill="var(--mut)">tours, pairing</text>
 <text x="1080" y="442" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">Play Console:</text>
 <text x="1080" y="456" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">Internal testing</text>
 <circle cx="1220" cy="340" r="11" fill="var(--card)" stroke="var(--green)" stroke-width="3"/>
