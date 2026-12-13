@@ -65,23 +65,9 @@ def team(mobile=False):
     return s+'</svg>'
 
 
-def system(mobile=False):
-    key='system-narrow' if mobile else 'system-wide'
+def system():
+    key='system-wide'
     desc='The app and browser calculate routes locally. The app downloads maps from the map service and uses the planner host for optional encrypted sync and live sharing. The browser uses its host for maps and routing data. Cloudflare Workers coordinate map requests, R2 stores built maps, and Cloud Run builds new areas from source data. Online search and routing downloads also use external providers.'
-    if mobile:
-        s=''
-        y=26
-        items=[('Android app',['Kotlin, Compose and MapLibre.','BRouter calculates routes locally.','Offline in fully loaded areas.']),('Browser planner',['TypeScript and MapLibre.','Shared Kotlin as WebAssembly.','Routes calculated in the browser.']),('Cloudflare: map service',['Worker: requests, limits and builds.','D1: queue and request state.','R2: versioned map files.']),('Cloudflare: planner host',['Page, map tiles and routing data.','D1: encrypted sync mailbox','and optional live-sharing content.']),('Google Cloud: map build',['Cloud Run Jobs build requested','areas; results go into R2.','Cloud Storage keeps source data.']),('Routing data and search',['App: routing data from brouter.de.','Browser: through its host.','Online search: Photon / Nominatim.']),('Open map sources',['OSM extracts, elevation data,','water polygons and Natural Earth.','Used by the map-building pipeline.'])]
-        for i,(title,lines) in enumerate(items):
-            import textwrap
-            lines=[part for line in lines for part in textwrap.wrap(line,28)]
-            height=max(186,96+28*(len(lines)-1))
-            s+=card(20,y,360,height,title,lines,[GREEN,BLUE,VIOLET][i%3],large=True)
-            if i<6:
-                s+=text(28,y+height+32,['Routes stay on the devices.','New areas need a connection.','Files are served from R2.','Sharing is optional.','Built versions can be reused.','Providers see connection data.'][i],22)
-            y+=height+58
-        s+=text(24,y+6,'See the connection notes below.',22)
-        return start(key,400,y+34,'Complete system map',desc)+s+'</svg>'
     s=start(key,1200,860,'Complete system map',desc)
     # Quiet service boundaries; every connection remains visible above the surfaces.
     s+='<rect x="390" y="18" width="420" height="604" rx="18" fill="#E6EFE9"/>'
@@ -114,6 +100,12 @@ def system(mobile=False):
 
 
 def responsive_diagram(kind,caption):
-    renderer=team if kind=='team' else system
+    if kind=='system':
+        return ('<figure class="hood-live-diagram"><div class="hood-system-scroll" tabindex="0" '
+                'role="region" aria-label="Complete system map. Scroll horizontally to see the full diagram.">'
+                +system()+'</div><figcaption>'+caption+
+                '<span class="hood-system-scroll-hint">Scroll sideways to view the full system map.</span>'
+                '</figcaption></figure>')
+    renderer=team
     return ('<figure class="hood-live-diagram"><div class="hood-diagram-wide">'+renderer()+'</div>'
             '<div class="hood-diagram-narrow">'+renderer(True)+'</div><figcaption>'+caption+'</figcaption></figure>')

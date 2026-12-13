@@ -197,6 +197,9 @@
 .hood-flow-svg text{font-family:var(--font)}
 .hood-live-diagram figcaption{font-size:var(--small);line-height:1.75;color:var(--mut);margin-top:14px;max-width:90ch}
 .hood-diagram-narrow{display:none}
+.hood-system-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:20px}
+.hood-system-scroll .hood-flow-svg{min-width:1200px;max-width:none}
+.hood-system-scroll-hint{display:none}
 .hood-map-heading{margin-top:48px}
 .hood-map-heading h3,.hood-technology>h3{font-size:1.5rem;line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}
 .hood-map-heading p{margin:0}
@@ -219,6 +222,7 @@
 @media(max-width:1000px){.hood-service-row{grid-template-columns:160px minmax(0,1fr);gap:20px 28px}.hood-service-row>div:nth-child(3){grid-column:2}.hood-service-more{grid-column:2}}
 @media(max-width:800px){
  .hood-diagram-wide{display:none}.hood-diagram-narrow{display:block;max-width:500px;margin-inline:auto}
+ .hood-system-scroll-hint{display:block;margin-top:8px}
  .hood-service-row{grid-template-columns:1fr;gap:18px;padding-block:24px}
  .hood-service-row>div:nth-child(3),.hood-service-more{grid-column:1}
  .hood-service-more>div{grid-template-columns:1fr}
