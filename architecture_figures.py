@@ -346,4 +346,89 @@ RELEASE_EN='''<svg viewBox="0 0 1300 530" role="img" aria-label="Line map: a cha
 <text x="1220" y="427" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">Play Console:</text>
 <text x="1220" y="441" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" fill="var(--acc)">Closed testing</text>
 </svg>'''
-FIGURES=[RUNTIME_EN,APPS_EN,RELEASE_EN]
+GITHUB_EN='''<svg viewBox="0 0 1300 630" role="img" aria-label="GitHub in the deployment flow: AI sessions push branches; a merge train moves main forward only when green; GitHub Actions test every train, publish releases and test versions, deploy Cloudflare Workers and the Google Cloud map build job (production only after approval) and run nightly, weekly and daily checks. OnPath Test updates from GitHub releases. The Play bundle is built on Christian’s computer and uploaded to Google Play by hand."><defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--green)"/></marker></defs><rect x="20" y="70" width="205" height="170" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="36" y="96" font-size="13.5" font-weight="700" fill="currentColor">Written by AI</text>
+<text x="36" y="118" font-size="12" fill="var(--mut)">Claude Code sessions on</text>
+<text x="36" y="134" font-size="12" fill="var(--mut)">developer computers and</text>
+<text x="36" y="150" font-size="12" fill="var(--mut)">in the cloud</text>
+<text x="36" y="166" font-size="12" fill="var(--mut)"></text>
+<text x="36" y="182" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">gate.sh: matching tests</text>
+<text x="36" y="198" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">before every push</text>
+<rect x="290" y="20" width="650" height="510" rx="16" fill="var(--paper)" stroke="currentColor" stroke-width="1.4" stroke-opacity=".5"/>
+<text x="310" y="48" font-size="15" font-weight="800" fill="currentColor">GitHub · code, checks, releases</text>
+<rect x="310" y="66" width="610" height="74" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="326" y="90" font-size="13.5" font-weight="700" fill="currentColor">Repository</text>
+<text x="326" y="110" font-size="12" fill="var(--mut)">branches → merge train → main. main only moves forward (fast-forward)</text>
+<text x="326" y="126" font-size="12" fill="var(--mut)">when every check on the train is green.</text>
+<text x="904" y="90" font-size="11.5" font-family="ui-monospace,Menlo,monospace" text-anchor="end" fill="var(--acc)">train.sh</text>
+<text x="310" y="170" font-size="13" font-weight="700" fill="currentColor">Actions: jobs on GitHub’s machines (runners)</text>
+<rect x="310" y="182" width="300" height="124" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="326" y="206" font-size="13.5" font-weight="700" fill="currentColor">On every train and main</text>
+<text x="326" y="226" font-size="12" fill="var(--mut)">app and core tests</text>
+<text x="326" y="241" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">unit.yml</text>
+<text x="326" y="258" font-size="12" fill="var(--mut)">planner build, browser smoke tests</text>
+<text x="326" y="273" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">web.yml</text>
+<rect x="620" y="182" width="300" height="124" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="636" y="206" font-size="13.5" font-weight="700" fill="currentColor">On a push to main</text>
+<text x="636" y="226" font-size="12" fill="var(--mut)">new version line → release</text>
+<text x="636" y="241" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">release.yml</text>
+<text x="636" y="258" font-size="12" fill="var(--mut)">map server code → map server test</text>
+<text x="636" y="273" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">maps-deploy.yml</text>
+<rect x="310" y="316" width="300" height="130" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="326" y="340" font-size="13.5" font-weight="700" fill="currentColor">Started on purpose</text>
+<text x="326" y="360" font-size="12" fill="var(--mut)">test version test-&lt;hash&gt;</text>
+<text x="326" y="375" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">prerelease.yml</text>
+<text x="326" y="392" font-size="12" fill="var(--mut)">planner → plan-test</text>
+<text x="326" y="407" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">planner-ship.yml</text>
+<text x="326" y="424" font-size="12" fill="var(--mut)">production: needs approval</text>
+<text x="326" y="439" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">web.yml, maps-deploy.yml</text>
+<rect x="620" y="316" width="300" height="130" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="636" y="340" font-size="13.5" font-weight="700" fill="currentColor">On a schedule</text>
+<text x="636" y="360" font-size="12" fill="var(--mut)">nightly: end-to-end in the emulator</text>
+<text x="636" y="375" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">e2e.yml</text>
+<text x="636" y="392" font-size="12" fill="var(--mut)">weekly: same route in app and browser</text>
+<text x="636" y="407" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">same-route.yml</text>
+<text x="636" y="424" font-size="12" fill="var(--mut)">daily: place search reachable</text>
+<text x="636" y="439" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">photon-watch.yml</text>
+<rect x="310" y="460" width="300" height="58" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="326" y="482" font-size="13.5" font-weight="700" fill="currentColor">Releases</text>
+<text x="326" y="502" font-size="12" fill="var(--mut)">versions v… and test-&lt;hash&gt; with the APK</text>
+<rect x="620" y="460" width="300" height="58" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="636" y="482" font-size="13.5" font-weight="700" fill="currentColor">Environments: test, production</text>
+<text x="636" y="502" font-size="12" fill="var(--mut)">secrets live here; production waits for approval</text>
+<rect x="990" y="60" width="290" height="110" rx="10" fill="var(--cf)" stroke="currentColor" stroke-width="1.4" />
+<text x="1006" y="86" font-size="13.5" font-weight="700" fill="currentColor">Cloudflare</text>
+<text x="1006" y="106" font-size="12" fill="var(--mut)">Workers for test and production:</text>
+<text x="1006" y="122" font-size="12" fill="var(--mut)">planner host and map server</text>
+<text x="1006" y="138" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">wrangler deploy</text>
+<rect x="990" y="200" width="290" height="96" rx="10" fill="var(--gc)" stroke="currentColor" stroke-width="1.4" />
+<text x="1006" y="226" font-size="13.5" font-weight="700" fill="currentColor">Google Cloud</text>
+<text x="1006" y="246" font-size="12" fill="var(--mut)">Cloud Run job “map build”</text>
+<text x="1006" y="262" font-size="12" fill="var(--mut)">for test and production</text>
+<rect x="990" y="326" width="290" height="96" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="1006" y="352" font-size="13.5" font-weight="700" fill="currentColor">OnPath Test on phones</text>
+<text x="1006" y="372" font-size="12" fill="var(--mut)">the update button reads</text>
+<text x="1006" y="388" font-size="12" fill="var(--mut)">GitHub releases</text>
+<rect x="990" y="524" width="290" height="92" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" stroke="var(--green)" stroke-width="2"/>
+<text x="1006" y="550" font-size="13.5" font-weight="700" fill="currentColor">Google Play: OnPath</text>
+<text x="1006" y="570" font-size="12" fill="var(--mut)">internal test, then</text>
+<text x="1006" y="586" font-size="12" fill="var(--mut)">closed test</text>
+<rect x="20" y="524" width="205" height="92" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
+<text x="36" y="550" font-size="13.5" font-weight="700" fill="currentColor">Play bundle</text>
+<text x="36" y="570" font-size="12" fill="var(--mut)">built on Christian’s computer</text>
+<text x="36" y="586" font-size="12" fill="var(--mut)">with the upload key</text>
+<text x="36" y="602" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">play_bundle.sh → .aab</text>
+<path d="M225 150 L306 103" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a4)"/>
+<text x="236" y="150" font-size="11.5" fill="var(--mut)">push a</text>
+<text x="236" y="164" font-size="11.5" fill="var(--mut)">branch</text>
+<path d="M940 115 L986 115" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a4)"/>
+<text x="946" y="108" font-size="11.5" fill="var(--mut)">deploy</text>
+<path d="M940 248 L986 248" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a4)"/>
+<text x="944" y="240" font-size="11.5" fill="var(--mut)">sign-in</text>
+<text x="944" y="268" font-size="11.5" fill="var(--mut)">no stored</text>
+<text x="944" y="282" font-size="11.5" fill="var(--mut)">key</text>
+<path d="M986 374 L940 374" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a4)"/>
+<text x="944" y="366" font-size="11.5" fill="var(--mut)">reads</text>
+<path d="M225 570 L986 570" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a5)"/>
+<text x="618" y="562" font-size="12" font-weight="700" text-anchor="middle" fill="var(--green)">uploaded by hand in the Play Console – outside GitHub</text></svg>'''
+FIGURES=[RUNTIME_EN,APPS_EN,RELEASE_EN,GITHUB_EN]
