@@ -1,6 +1,6 @@
 # onpath.earth
 
-Static English and German website for OnPath: **Your outing. Simply on your way. / Deine Tour. Einfach unterwegs.**
+Static English and German website for OnPath: **Deine Tour. Einfach. / Your route. Made simple.**
 
 This repository is independent of the Android app at `happychriss/OnPath`.
 

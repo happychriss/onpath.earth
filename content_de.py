@@ -403,7 +403,7 @@ def more_section(lang='de'):
 
 def home_hero(lang='de'):
     if lang == 'de':
-        eye='Für Wandern und Radfahren'; title='Deine Tour.<br><span>Einfach unterwegs.</span>'
+        eye='Für Wandern und Radfahren'; title='Deine Tour.<br><span>Einfach.</span>'
         lead='Plane schnell deinen Weg, lass dich führen und bleib unterwegs spontan – auch ohne Empfang.'
         together='Am Computer planen. Mit dem Handy losziehen.'
         app=('/ausprobieren/','Android-App testen'); browser='Im Browser planen'
@@ -412,7 +412,7 @@ def home_hero(lang='de'):
         photo='Ein Weg unter gelbem Herbstlaub bei Vellau'; web='OnPath im Browser: eine Wanderung von Vellau zur Leiteralm'
         phone='Dieselbe Wanderung in der Android-App'; caption='Am Computer planen. Auf dem Handy dabei.'
     else:
-        eye='For hiking and cycling'; title='Your route.<br><span>Simply on your way.</span>'
+        eye='For hiking and cycling'; title='Your route.<br><span>Made simple.</span>'
         lead='Plan your way quickly, follow directions and stay spontaneous along the way – even without reception.'
         together='Plan on your computer. Head out with your phone.'
         app=('/try/','Test the Android app'); browser='Plan in your browser'

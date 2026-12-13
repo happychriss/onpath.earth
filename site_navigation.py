@@ -52,8 +52,8 @@ def footer(lang):
         f'<nav aria-labelledby="footer-group-{i}"><h2 id="footer-group-{i}">{title}</h2>'
         + ''.join(f'<a href="{path}">{label}</a>' for path, label in links) + '</nav>'
         for i, (title, links) in enumerate(groups))
-    tagline = ('Wandern und Radfahren.<br>Mit einem Plan, der zu dir passt.' if de
-               else 'Walk or ride.<br>With a plan that suits you.')
+    tagline = ('Deine Tour. Einfach.<br>Wandern und Radfahren.' if de
+               else 'Your route. Made simple.<br>Hiking and cycling.')
     founder = ('Ein unabhängiges Open-Source-Projekt von Christian Neuhaus.' if de
                else 'An independent open-source project by Christian Neuhaus.')
     legal_links = [('/de/datenschutz/', 'Datenschutz'), ('/de/impressum/', 'Impressum'),
