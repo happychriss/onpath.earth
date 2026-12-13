@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 from content_en import ARTICLES, HELP_EN
 from help_shots import shots_html, inline as help_inline, article_pictures
 from help_topics import help_anchor
+from site_navigation import header, footer
 
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
@@ -51,12 +52,8 @@ MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/'
 for (de_slug,*_),(en_slug,*_) in zip(de['HELP'],HELP_EN):
     MAP['/hilfe/'+de_slug+'/']='/help/'+en_slug+'/'
 REVERSE={v:k for k,v in MAP.items()}
-def brand(lang):
-    return f'<a class="brand" href="{"/de/" if lang=="de" else "/"}" aria-label="OnPath"><img src="/assets/brand.svg" alt="" width="44" height="44"><span>OnPath</span></a>'
 def languages(lang,path):
     return f'<a class="language-switch" href="{MAP[path] if lang=="de" else "/de"+REVERSE[path]}" lang="{"en" if lang=="de" else "de"}" hreflang="{"en" if lang=="de" else "de"}" aria-label="{"Read in English" if lang=="de" else "Auf Deutsch lesen"}">{"EN" if lang=="de" else "DE"}</a>'
-def footer_en():
-    return f'<footer><div class="wrap"><div class="footer-grid"><div>{brand("en")}<p>Ride. Walk. Make it your route.</p><span class="fine">An independent project by Christian Neuhaus.</span></div><div><b>OnPath</b><a href="/cycling/">Cycling</a><a href="/hiking/">Hiking</a><a href="/about/">The idea</a><a href="/whats-next/">What comes next</a></div><div><b>Good to know</b><a href="/help/">Help &amp; first steps</a><a href="/try/">Try OnPath</a><a href="/privacy/">Privacy</a><a href="/legal/">Legal notice</a></div><div><b>The project</b><a href="/contribute/">Help shape OnPath</a><a href="/project/">Credits &amp; status</a><a href="mailto:info@onpath.earth">Email OnPath</a><a href="/under-the-hood/">Under the hood</a><a href="https://github.com/happychriss/OnPath">App source on GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 OnPath · Christian Neuhaus</span><span>Map images <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="/project/#section-4">Elevation data</a></span><span>Android · In development</span></div></div></footer><button class="backtop" aria-label="Back to top" hidden>↑</button>'
 def page_title(path,title,lang):
     """Home: brand first ("OnPath – …"); every other page: the page first ("… | OnPath")."""
     if path=='/':
@@ -90,23 +87,10 @@ def write(path,title,desc,body,lang='en',original=None):
         head+=f'<link rel="alternate" hreflang="{code}" href="{CFG["origin"]}{p}">'
     if not release:head+='<meta name="robots" content="noindex,nofollow">'
     elif path=='/404/':head+='<meta name="robots" content="noindex,follow">'
+    h=header(lang,languages(lang,path),local)
+    f=footer(lang)
     if lang=='de':
-        h=de['header'](original or '')
-        h=re.sub(r'href="(/[^\"]*)"',lambda m:'href="/de'+m[1]+'"',h)
-        h=h.replace('</nav>',languages(lang,path)+'</nav>')
-        f=de['footer']().replace('<a href="/datenschutz/">Datenschutz</a>','<a href="/datenschutz/">Deine Daten</a><a href="/impressum/">Impressum</a>')
-        f=re.sub(r'href="(/[^\"]*)"',lambda m:'href="/de'+m[1]+'"',f)
         body=re.sub(r'href="(/[^\"]*)"',lambda m:'href="/de'+m[1]+'"',body)
-    else:
-        h=f'<a class="skip" href="#inhalt">Skip to content</a><header><div class="wrap header-row">{brand(lang)}<button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main navigation"><a href="/#discover">The app</a><a href="/about/">The idea</a><a href="/whats-next/">What’s next</a><a href="/help/">Help</a><a href="https://plan.onpath.earth/">Plan in your browser</a><a class="button small" href="/try/">Android beta {icon("arrow")}</a>{languages(lang,path)}</nav></div></header>'
-        f=footer_en()
-    if path in ('/ausprobieren/','/try/'):
-        h=re.sub(r'<a class="button small" href="[^"]*/(?:ausprobieren|try)/">.*?</a>','',h)
-    if path=='/':
-        base='/de' if lang=='de' else ''
-        labels=('Die App','Vergleich','Routenplaner','Hilfe','Menü') if lang=='de' else ('The app','Compare apps','Route planner','Help','Menu')
-        help_path='/hilfe/' if lang=='de' else '/help/'
-        h=f'<a class="skip" href="#inhalt">{"Zum Inhalt" if lang=="de" else "Skip to content"}</a><header><div class="wrap header-row">{brand(lang)}<button class="menu" aria-expanded="false" aria-controls="navigation">{labels[4]} <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="{"Hauptnavigation" if lang=="de" else "Main navigation"}"><a href="{base}/#so-gehts">{labels[0]}</a><a href="{base}/#vergleich">{labels[1]}</a><a href="{base}/#browser">{labels[2]}</a><a href="{base}{help_path}">{labels[3]}</a>{languages(lang,path)}</nav></div></header>'
     document='<!doctype html><html lang="'+lang+'"><head>'+head+'</head><body'+(' class="homepage"' if path=='/' else '')+'>'+h+'<main id="inhalt"'+(' class="home-v2"' if path=='/' else '')+'>'+body+'</main>'+f+'</body></html>'
     dest=OUT/local.strip('/')/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(document)
 def intro(title,desc,eye='OnPath'):

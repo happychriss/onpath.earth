@@ -27,8 +27,8 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 <rect x="606" y="620" width="578" height="84" rx="10" fill="var(--sage)" stroke-opacity=".5"/>
 </g>
 <g fill="currentColor">
-<text x="314" y="42" font-size="15" font-weight="800" fill="var(--acc)">Cloudflare · always on · data in the EU</text>
-<text x="884" y="42" font-size="15" font-weight="800" fill="#4a78c2">Google Cloud · Belgium · only while building</text>
+<text x="314" y="42" font-size="15" font-weight="800" fill="var(--acc)">Cloudflare · managed services</text>
+<text x="884" y="42" font-size="15" font-weight="800" fill="#4a78c2">Google Cloud · Belgium · map builds</text>
 <text x="16" y="42" font-size="15" font-weight="800">Devices</text>
 <text x="16" y="604" font-size="15" font-weight="800">Outside services and raw data</text>
 
@@ -36,8 +36,8 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 <g font-size="12" fill="var(--mut)">
 <text x="30" y="110">Map (MapLibre), routing</text>
 <text x="30" y="127">(BRouter), navigation, recording</text>
-<text x="30" y="150">– all offline. Tracks and</text>
-<text x="30" y="167">tours stay on the phone</text>
+<text x="30" y="150">offline in loaded areas; tracks</text>
+<text x="30" y="167">are stored on the phone</text>
 <text x="30" y="194">“OnPath” from Google Play</text>
 <text x="30" y="211">“OnPath Test” from GitHub</text>
 <text x="30" y="236">Kotlin · Jetpack Compose</text>
@@ -60,7 +60,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 <text x="350" y="146">starts builds (cron, every minute),</text>
 <text x="350" y="163">serves map files from R2</text>
 <text x="350" y="186">app key, per-minute limits,</text>
-<text x="350" y="203">IP only as a daily hash</text>
+<text x="350" y="203">daily IP hash for limits</text>
 </g>
 <text x="360" y="248" font-size="12.5" font-weight="600">D1: build queue</text>
 <text x="360" y="266" font-size="12" fill="var(--mut)">requests from app and planner</text>
@@ -111,7 +111,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 <text x="350" y="646" font-size="14" font-weight="800">brouter.de: routing data</text>
 <g font-size="12" fill="var(--mut)">
 <text x="350" y="666">the app loads directly, the planner via</text>
-<text x="350" y="683">its host (brouter.de sees no IP)</text>
+<text x="350" y="683">its host (which sends its own IP)</text>
 </g>
 <text x="620" y="646" font-size="14" font-weight="800">Raw data for the map build</text>
 <g font-size="12" fill="var(--mut)">
@@ -184,7 +184,7 @@ APPS_EN='''<svg viewBox="0 0 1200 690" role="img" aria-label="OnPath from Google
 <rect x="636" y="214" width="38" height="20" rx="10" fill="var(--green)"/><circle cx="664" cy="224" r="8" fill="#fff"/>
 </g>
 <g fill="currentColor">
-<text x="600" y="44" font-size="15" font-weight="800" text-anchor="middle">One phone, two apps side by side – they share nothing</text>
+<text x="600" y="44" font-size="15" font-weight="800" text-anchor="middle">One phone, two apps with separate storage</text>
 <text x="250" y="90" font-size="18" font-weight="800" fill="var(--green)">OnPath</text>
 <text x="636" y="90" font-size="18" font-weight="800">OnPath Test</text>
 <g font-size="12.5" fill="var(--mut)">
@@ -271,7 +271,7 @@ RELEASE_EN='''<svg viewBox="0 0 1300 530" role="img" aria-label="Line map: a cha
 <text x="70" y="70" font-size="16" font-weight="800">Every change</text>
 <text x="70" y="92" font-size="13" fill="var(--mut)">small steps, each on its own branch</text>
 <text x="600" y="72" font-size="16" font-weight="800" text-anchor="middle">main</text>
-<text x="600" y="90" font-size="12" fill="var(--mut)" text-anchor="middle">the one main line, always green</text>
+<text x="600" y="90" font-size="12" fill="var(--mut)" text-anchor="middle">main: checks before merging</text>
 <text x="600" y="106" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)" text-anchor="middle">fast-forward only</text>
 <text x="720" y="72" font-size="15" font-weight="800">Test line · runs by itself</text>
 <text x="720" y="92" font-size="12.5" fill="var(--mut)">app and servers of the test world</text>
