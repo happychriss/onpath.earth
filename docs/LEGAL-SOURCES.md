@@ -1,6 +1,6 @@
 # Legal notices: sources and deployment assumptions
 
-Reviewed 27 October 2026. These are drafting sources, not a certification of legal compliance.
+Sources initially compiled on 27 October 2026; deployment notes updated on 13 December 2026. These records are not a certification of legal compliance.
 
 ## Operator
 
@@ -22,8 +22,12 @@ The existing imprint has ambiguous formatting and a malformed email. The privacy
 - Dataset-dependent log retention: https://developers.cloudflare.com/observability/logs/
 - Competent regional supervisory authority: https://www.ldi.nrw.de/
 
-## Deployment assumptions
+## Deployment review — 13 December 2026
 
-Cloudflare Pages is the intended public host; it has not been configured or verified through this repository. The pages say so. No processor agreement acceptance, particular retention setting, exclusively EU processing or fixed deletion period has been assumed. The code uses no analytics, cookies, local storage, payment provider or externally loaded fonts. Provider-added features must be checked separately.
+The website is already served by Cloudflare Pages from this repository's `main` branch. The owner confirmed the production planner and the new app release on 13 December 2026 and authorized search indexing after the final checks.
 
-`legal_review_complete` stays false until the owner checks the real host configuration and contractual arrangements. Merge into main is permitted; it does not approve public launch. A review build remains the default.
+The bilingual privacy notice was updated against app 0.18.20, the planner and the map server and merged in PR #36. Its production-server wording was prepared for the next Google Play version; the owner has now confirmed the production transition. The notice describes Cloudflare hosting, Email Routing, processing terms, international transfers, storage and request limits. See `legal_content.py` for the maintained text rather than the earlier hosting assumptions in this document.
+
+The website source uses no analytics, advertising, third-party script embeds or remote fonts. The current review covers the website build, its public pages and the source-level descriptions. It does not independently inspect the owner's Cloudflare contracts, account settings, Play Console or a tester's phone.
+
+`legal_review_complete` records completion of the project's publication review using the merged notices and the owner's release instruction; it is not legal certification. The separate `search_indexing_enabled` setting records the indexing decision. Both are enabled for the 13 December 2026 website launch. Cloudflare branch previews remain in review mode. Private hosting or data-processing changes must still be reflected in the notices when they occur.

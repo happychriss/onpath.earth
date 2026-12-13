@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Dependency-free static build. Default: review version; --release enforces legal completion."""
+"""Static build; indexing stays off until explicitly enabled and legally reviewed."""
 from pathlib import Path
-import hashlib, html, json, re, runpy, shutil, sys
+import argparse, hashlib, html, json, os, re, runpy, shutil
+from xml.etree import ElementTree as ET
 from content_en import ARTICLES, HELP_EN
 from help_shots import shots_html, inline as help_inline, article_pictures
 from help_topics import help_anchor
@@ -9,10 +10,23 @@ from help_topics import help_anchor
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
 CFG=json.loads((ROOT/'site-config.json').read_text())
-release='--release' in sys.argv
-if release and not (CFG['legal_review_complete'] and CFG['operator_address'] and CFG['operator_email']):
+parser=argparse.ArgumentParser(description=__doc__)
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument('--release',action='store_true',help='Build indexable pages after legal review')
+mode.add_argument('--review',action='store_true',help='Force a non-indexable preview')
+args=parser.parse_args()
+indexing=CFG.get('search_indexing_enabled',False)
+if not isinstance(indexing,bool):
+    raise SystemExit('search_indexing_enabled must be a JSON boolean.')
+release=args.release or (indexing and not args.review)
+# Cloudflare branch previews remain non-indexable after the main site launches.
+if os.environ.get('CF_PAGES_BRANCH') not in (None,'main'):
+    release=False
+if release and not (CFG['legal_review_complete'] is True and CFG['operator_address'] and CFG['operator_email']):
     raise SystemExit('Release blocked: complete verified operator details and legal review in site-config.json.')
 OUT.mkdir(exist_ok=True)
+# A review build must not retain an earlier release's sitemap.
+(OUT/'sitemap.xml').unlink(missing_ok=True)
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 
 def versioned_asset(filename):
@@ -42,21 +56,37 @@ def languages(lang,path):
     return f'<a class="language-switch" href="{MAP[path] if lang=="de" else "/de"+REVERSE[path]}" lang="{"en" if lang=="de" else "de"}" hreflang="{"en" if lang=="de" else "de"}" aria-label="{"Read in English" if lang=="de" else "Auf Deutsch lesen"}">{"EN" if lang=="de" else "DE"}</a>'
 def footer_en():
     return f'<footer><div class="wrap"><div class="footer-grid"><div>{brand("en")}<p>Ride. Walk. Make it your route.</p><span class="fine">An independent project by Christian Neuhaus.</span></div><div><b>OnPath</b><a href="/cycling/">Cycling</a><a href="/hiking/">Hiking</a><a href="/about/">The idea</a><a href="/whats-next/">What comes next</a></div><div><b>Good to know</b><a href="/help/">Help &amp; first steps</a><a href="/try/">Try OnPath</a><a href="/privacy/">Privacy</a><a href="/legal/">Legal notice</a></div><div><b>The project</b><a href="/contribute/">Help shape OnPath</a><a href="/project/">Credits &amp; status</a><a href="mailto:info@onpath.earth">Email OnPath</a><a href="https://github.com/happychriss/OnPath">App source on GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 OnPath · Christian Neuhaus</span><span>Map images <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="/project/#section-4">Elevation data</a></span><span>Android · In development</span></div></div></footer><button class="backtop" aria-label="Back to top" hidden>↑</button>'
-def page_title(path,title):
+def page_title(path,title,lang):
     """Home: brand first ("OnPath – …"); every other page: the page first ("… | OnPath")."""
-    return f'OnPath – {title}' if path=='/' else f'{title} | OnPath'
+    if path=='/':
+        return ('OnPath – Kostenlose Wander- und Fahrrad-App für Android' if lang=='de'
+                else 'OnPath – Free hiking and cycling navigation for Android')
+    return f'{title} | OnPath'
 
 def write(path,title,desc,body,lang='en',original=None):
     en=MAP[path] if lang=='de' else path
     depath=path if lang=='de' else REVERSE[path]
     local='/de'+path if lang=='de' else path
-    head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(page_title(path,title))}</title><meta name="description" content="{html.escape(desc,quote=True)}"><meta name="theme-color" content="#245f46"><link rel="icon" href="/assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="{STYLESHEET_URL}"><script src="{SCRIPT_URL}" defer></script>'
+    full_title=page_title(path,title,lang)
+    url=CFG['origin'].rstrip('/')+local
+    head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(full_title)}</title><meta name="description" content="{html.escape(desc,quote=True)}"><meta name="theme-color" content="#245f46"><link rel="icon" href="/assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="{STYLESHEET_URL}"><script src="{SCRIPT_URL}" defer></script>'
+    if path!='/404/':
+        head+=f'<link rel="canonical" href="{html.escape(url,quote=True)}">'
+        image=CFG['origin'].rstrip('/')+'/assets/vellau-path.webp'
+        image_alt=('Wanderweg bei Vellau in Südtirol' if lang=='de' else 'A hiking path near Vellau in South Tyrol')
+        social={'og:type':'website','og:site_name':'OnPath','og:title':full_title,
+                'og:description':desc,'og:url':url,'og:locale':'de_DE' if lang=='de' else 'en_GB',
+                'og:image':image,'og:image:alt':image_alt}
+        head+=''.join(f'<meta property="{key}" content="{html.escape(value,quote=True)}">' for key,value in social.items())
+        head+='<meta name="twitter:card" content="summary_large_image">'
+        head+=''.join(f'<meta name="twitter:{key}" content="{html.escape(value,quote=True)}">' for key,value in {'title':full_title,'description':desc,'image':image,'image:alt':image_alt}.items())
     head+=f'<link rel="stylesheet" href="{EDITORIAL_STYLESHEET_URL}">'
     if path=='/':
         head+=f'<link rel="stylesheet" href="{HOME_STYLESHEET_URL}"><link rel="stylesheet" href="{COMPARISON_STYLESHEET_URL}"><script src="{COMPARISON_SCRIPT_URL}" defer></script>'
     for code,p in [('en',en),('de','/de'+depath),('x-default',en)]:
         head+=f'<link rel="alternate" hreflang="{code}" href="{CFG["origin"]}{p}">'
     if not release:head+='<meta name="robots" content="noindex,nofollow">'
+    elif path=='/404/':head+='<meta name="robots" content="noindex,follow">'
     if lang=='de':
         h=de['header'](original or '')
         h=re.sub(r'href="(/[^\"]*)"',lambda m:'href="/de'+m[1]+'"',h)
@@ -100,12 +130,24 @@ home=de['new_home']('en')
 write('/','Your route. Made simple.','Plan and follow cycling and hiking routes, change the plan and keep your own files.',home)
 write('/404/','Page not found','Find your way back to OnPath.',intro('This path ends here.','Use the home page or help to find your way back.')+'<section class="section"><div class="wrap actions"><a class="button" href="/">Home</a><a class="text-link" href="/help/">Help →</a></div></section>')
 (OUT/'404.html').write_text((OUT/'404/index.html').read_text())
-(OUT/'robots.txt').write_text('User-agent: *\n'+('Allow: /\n' if release else 'Disallow: /\n'))
+(OUT/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+CFG['origin'].rstrip('/')+'/sitemap.xml\n' if release else 'Disallow: /\n'))
 (OUT/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n'+('' if release else '  X-Robots-Tag: noindex, nofollow\n'))
 if release:
     for legal_path in ['legal/index.html','privacy/index.html','de/impressum/index.html','de/datenschutz/index.html']:
         legal_text=(OUT/legal_path).read_text()
         if any(marker in legal_text for marker in ['Noch zu ergänzen','not a completed legal','incomplete draft','müssen die Angaben','Entwurf für den späteren','Draft provider information','[[OWNER:']):
             raise SystemExit('Release blocked: unresolved legal draft text in '+legal_path)
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+CFG['origin']+p+'</loc></url>' for p in list(MAP.values())+['/de'+p for p in MAP])+ '</urlset>')
+    ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+    xhtml='http://www.w3.org/1999/xhtml'
+    ET.register_namespace('',ns);ET.register_namespace('xhtml',xhtml)
+    sitemap=ET.Element('{'+ns+'}urlset')
+    for de_path,en_path in MAP.items():
+        if de_path=='/404/':continue
+        alternates=[('en',en_path),('de','/de'+de_path),('x-default',en_path)]
+        for path in [en_path,'/de'+de_path]:
+            entry=ET.SubElement(sitemap,'{'+ns+'}url')
+            ET.SubElement(entry,'{'+ns+'}loc').text=CFG['origin'].rstrip('/')+path
+            for lang,alternate in alternates:
+                ET.SubElement(entry,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=CFG['origin'].rstrip('/')+alternate)
+    ET.ElementTree(sitemap).write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 print('Built',len(MAP)*2,'pages; mode:', 'release' if release else 'review')
