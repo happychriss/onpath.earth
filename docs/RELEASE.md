@@ -21,3 +21,9 @@ Check the deployed homepage and a help page in both languages, actual response h
 To suspend indexing again, set `search_indexing_enabled` to false and deploy. This restores review rules and removes the sitemap from build output; search engines may take time to update their index.
 
 References: [Google indexing requirements](https://developers.google.com/search/docs/essentials/technical), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Google Play test participation](https://support.google.com/googleplay/android-developer/answer/14151465).
+
+## Website launch — 13 December 2026
+
+The owner authorized indexing after confirming the new app release and the production planner. The integrated source includes privacy PR #36 and the credits/keyword corrections in #35/#37; the architecture page in #39 remains separate. The two publication settings are enabled. The approved two-step tester flow, English screenshot and inline Play fallback are retained; the Google Play closed-test status is unchanged.
+
+Source checks cover the release build, all internal routes and language links, canonical/sharing metadata, sitemap contents and the review-mode safeguards. Deployment verification follows the merge: check the custom domain, not a `pages.dev` preview. Search Console submission requires the owner's existing property access and is not implied by allowing crawling.

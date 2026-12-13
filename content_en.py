@@ -223,7 +223,7 @@ HELP_EN = [('getting-started',
  ('gpx',
   'Open GPX files and keep your tours',
   'Take an existing route with you and keep your own.',
-  'gpx import export backup file adfc',
+  'gpx import export backup file',
   [('What a GPX file contains',
     'A GPX file holds the line of a route. Many tourist regions, hiking websites and cycling clubs offer tours in this '
     'format, so you can use one tour in different apps.'),
