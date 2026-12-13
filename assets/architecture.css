@@ -29,3 +29,7 @@
 .arch-docs{padding-left:20px;font-size:var(--body);line-height:1.75}
 .arch-docs span{font-size:var(--small);color:var(--mut)}
 @media(max-width:600px){.arch-docs span{display:block}}
+.arch-note{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-control);padding:6px 12px;font-size:var(--small);margin:0 0 16px}
+.arch-block p{font-size:var(--small);line-height:1.6;margin:0 0 8px}
+.arch-block p:last-child{margin:0}
+.arch .section>.wrap>ul{max-width:72ch;font-size:var(--body);line-height:1.75;padding-left:20px}

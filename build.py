@@ -96,7 +96,7 @@ for path,(title,desc,body,active) in de['PAGES'].items():write(path,title,desc,b
 for path,(title,desc,sections) in ARTICLES.items():
     article(path,title,desc,sections)
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
-write('/under-the-hood/',*ARCH_TITLE['en'],architecture_page('en'))
+write('/under-the-hood/',*ARCH_TITLE,architecture_page('en'))
 write('/try/','Try it on Android','Closed test on Google Play: two steps to test OnPath on your Android phone.',de['tester_page']('en'))
 for slug,title,desc,keys,sections in HELP_EN:article('/help/'+slug+'/',title,desc,sections,True)
 cards=''.join(f'<a class="help-card" data-keywords="{keys}" href="/help/{slug}/"><h2>{title}</h2><p>{desc}</p><span aria-hidden="true">→</span></a>' for slug,title,desc,keys,_ in HELP_EN)
