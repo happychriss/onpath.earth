@@ -45,7 +45,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 
 <text x="30" y="388" font-size="15" font-weight="800">Planner in the browser</text>
 <g font-size="12" fill="var(--mut)">
-<text x="30" y="410">The same Kotlin code as the</text>
+<text x="30" y="410">The shared Kotlin core from the</text>
 <text x="30" y="427">app, as WebAssembly (TeaVM)</text>
 <text x="30" y="450">Routes are computed in the browser</text>
 <text x="30" y="473">Plans in browser storage,</text>

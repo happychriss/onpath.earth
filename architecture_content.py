@@ -111,16 +111,16 @@ def architecture_page(lang):
         '<p>What each service in the picture is, what OnPath uses it for, and why it was chosen.</p>'
         f'<div class="arch-grid">{blocks}</div></div></section>'
                 '<section class="section alt"><div class="wrap"><h2 id="privacy">Encryption and privacy</h2><p>OnPath’s core functions need no OnPath account and include no advertising or usage analytics. Sync and live-sharing content is encrypted on the device. Online requests also disclose technical connection data, and some reveal a search text or a map region.</p>'
-        '<div class="arch-grid two"><div class="arch-card"><h3>Stays on the device</h3>'
+        '<div class="arch-grid two"><div class="arch-card"><h3>Stored on the device</h3>'
         + _ul(['Recorded tracks and finished tours', 'Planned tours, settings, position', 'Downloaded maps and routing data'])
-        + '</div><div class="arch-card"><h3>Leaves the device</h3><div class="arch-scroll"><table class="arch-table"><thead><tr><th>What</th><th>Where to</th><th>Protected by</th></tr></thead>'
+        + '</div><div class="arch-card"><h3>Online requests and sharing</h3><div class="arch-scroll"><table class="arch-table"><thead><tr><th>What</th><th>Where to</th><th>Protected by</th></tr></thead>'
         f'<tbody>{rows}</tbody></table></div></div></div>'
         '<h3 id="mailbox">The sync mailbox</h3><p>For sync, phone and browser exchange encrypted messages through a mailbox on the planner host. The paired devices hold the content keys; the service handles encrypted messages and metadata.</p>'
         + _ul(['<b>Pairing:</b> the browser shows a QR code, the phone scans it once. The devices use a shared secret to derive their keys. The sync protocol does not send the unencrypted secret to the mailbox service.',
                '<b>Saving:</b> a saved plan is encrypted on the device and put into the mailbox. The other side picks it up at start, after a change, when “My tours” opens and every 15 seconds while that page is open.',
                '<b>Conflicts:</b> if both sides changed the same plan, the newer version is used and the older is kept as a copy for recovery.',
                '<b>What the server keeps:</b> a random mailbox number, a hash of the access token and encrypted blobs with their size, version and time. The mailbox syncs plans and imported tracks, not completed tour recordings.',
-               '<b>The end:</b> disconnecting deletes the content at once; a mailbox nobody uses for 12 months is deleted automatically.'])
+               '<b>The end:</b> disconnecting deletes the mailbox content; unused content expires after 12 months. Some mailbox metadata is retained longer, as described in the privacy notice.'])
         + f'<h3>How the encryption works</h3>{flow}'
         '<p>App and browser share the Kotlin encryption code. AES-256-GCM authenticates the content together with the mailbox and item identifiers to detect tampering. For live sharing, the key is in the link fragment after “#”, which is not included in the HTTP request. Anyone who has the full sharing link can read the shared location; device and link security still matter.</p>'
         f'<p>All details are in the <a href="{privacy}">privacy notice</a>.</p></div></section>'
