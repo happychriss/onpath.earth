@@ -11,6 +11,7 @@ footer{background:var(--paper);color:var(--forest);border-top:1px solid var(--li
 footer p,footer .fine{color:var(--text)}footer .brand{color:var(--forest)}footer a:focus-visible{outline-color:var(--green)}
 .footer-grid{grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:40px}
 .footer-grid>div,.footer-grid>nav{min-width:0}
+.footer-grid>nav{display:block}
 .footer-grid p,.footer-grid .fine{font-size:var(--small);line-height:1.8;margin:16px 0 0;max-width:28ch}
 .footer-grid h2{color:var(--forest);font-size:1rem;font-weight:700;line-height:1.5;letter-spacing:normal;margin:0 0 12px}
 .footer-grid a:not(.brand){display:block;font-size:1rem;line-height:1.6;padding-block:6px;overflow-wrap:break-word}
