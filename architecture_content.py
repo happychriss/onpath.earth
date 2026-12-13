@@ -7,10 +7,25 @@ G = 'https://github.com/happychriss/OnPath/blob/main/'
 TITLE = ('Under the hood',
          'How the app, the route planner and the maps work together – and how a change becomes a new version.')
 
-CARDS = [
-    ('Routes on the device', 'A routing server would cost money all the time, invite abuse and fail offline. So every device computes its own routes, and the server only learns which map areas are needed.'),
-    ('One code, two places', 'Router, routing profiles, time estimate, plan format and encryption are the same Kotlin code. In the browser it runs as WebAssembly through TeaVM. A weekly test checks that both return the same route.'),
-    ('Maps on demand', 'When an area is missing, the map server queues it. A build job in Google Cloud makes it in a few minutes, then everyone gets it from R2. Known areas cost nothing more.'),
+# (group, [(title, text)])
+PRINCIPLES = [
+    ('Privacy and the phone', [
+        ('Privacy by design', 'No server stores anything worth stealing: no accounts, no tracks, no locations. What is never stored cannot be hacked or leaked.'),
+        ('Private data stays on the phone', 'Recorded tours, positions and settings never leave the device. Plans shared with the browser are encrypted end to end.'),
+        ('The phone works on its own', 'Maps, routing, navigation and recording run on the phone, also without network. No server computes a route: a routing server would cost money all the time, invite abuse and fail offline.'),
+    ]),
+    ('Operation and cost', [
+        ('No server of my own', 'Only standard cloud services: Cloudflare and Google Cloud Run. The providers keep them patched and running, and OnPath gives them nothing private to collect.'),
+        ('Low cost that scales', 'Services that cost little or nothing while idle and are paid per use, yet grow with demand without any change.'),
+        ('Maps on demand', 'Europe is built in advance. Anywhere else, a map area is built in a few minutes the first time someone needs it, and from then on everyone downloads it.'),
+        ('Test and production apart', 'On a hike, half-finished features have no place. Test has its own app, planner and map server; testers only get what passed there.'),
+    ]),
+    ('Code', [
+        ('One code for phone and browser', 'Router, time estimate, plan format and encryption are the same Kotlin code. The browser runs it as WebAssembly, and a weekly test checks that both return the same route. Most of it can serve an iPhone version later, if testers ask for one.'),
+        ('No Google Play Services', 'The app does not depend on Google Play Services. It also runs on phones without them, and the way to other app stores stays open.'),
+        ('Open code, open data', 'The source code is public on GitHub. Maps come from OpenStreetMap, routing from the open-source router BRouter.'),
+        ('Built by AI', 'Every line of code was written by AI. Christian sets the direction, decides and tests. <a href="#team">How the AI team works</a>.'),
+    ]),
 ]
 
 # (name, what it is, what OnPath does with it, why this one)
@@ -49,7 +64,7 @@ BLOCKS = [
 
 DOCS = [('Map server and map build', 'docs/design/map-hosting.md'), ('Route planner in the browser', 'docs/design/web-planner.md'),
         ('Encrypted sync', 'docs/design/web-sync.md'), ('Two apps, servers, order', 'docs/team/go-live.md'),
-        ('Release cycle', 'docs/team/release-cycle.md')]
+        ('Release cycle', 'docs/team/release-cycle.md'), ('How the AI team works', 'docs/team/captains-guide.md')]
 
 
 def _fig(i, caption):
@@ -66,7 +81,9 @@ def _ul(items):
 
 def architecture_page(lang):
     note = ('<p class="arch-note" lang="de">Diese Seite gibt es nur auf Englisch.</p>' if lang == 'de' else '')
-    cards = ''.join(f'<div class="arch-card"><h3>{a}</h3><p>{b}</p></div>' for a, b in CARDS)
+    principles = ''.join(f'<h3 class="arch-group">{g}</h3><div class="arch-grid">'
+                         + ''.join(f'<div class="arch-card"><h3>{t}</h3><p>{x}</p></div>' for t, x in items) + '</div>'
+                         for g, items in PRINCIPLES)
     blocks = ''.join(f'<div class="arch-card arch-block"><h3>{n}</h3><p>{w}</p><p><b>In OnPath:</b> {u}</p><p><b>Why:</b> {y}</p></div>'
                      for n, w, u, y in BLOCKS)
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
@@ -80,28 +97,53 @@ def architecture_page(lang):
     privacy = '/datenschutz/' if lang == 'de' else '/privacy/'
     contribute = '/mitmachen/' if lang == 'de' else '/contribute/'
     return (
-        f'<section class="page-hero" lang="en"><div class="wrap">{note}<p class="eyebrow">For the technically curious</p>'
-        '<h1>Under the hood: how OnPath works</h1><p class="lead">How the app, the route planner and the maps work together – and how a change becomes a new version.</p></div></section>'
+        f'<section class="page-hero arch-hero" lang="en"><div class="wrap">{note}<div class="arch-hero-row"><div><p class="eyebrow">For the technically curious</p>'
+        '<h1>Under the hood: how OnPath works</h1><p class="lead">How the app, the route planner and the maps work together – and how a change becomes a new version. As of app version 0.18.21.</p></div>'
+        '<figure class="arch-me"><img src="/assets/christian.webp" alt="Christian Neuhaus hiking in the mountains" width="400" height="400"><figcaption>Christian Neuhaus, who builds OnPath with an AI team</figcaption></figure></div></div></section>'
         '<div class="arch" lang="en">'
-        + '<nav class="arch-toc" aria-label="On this page"><div class="wrap"><p>On this page</p><ul>' + ''.join(f'<li><a href="#{i}">{n}</a></li>' for i, n in [('runtime', 'What runs where'), ('building-blocks', 'Building blocks'), ('apps', 'OnPath and OnPath Test'), ('release', 'From a change to a new version'), ('playbook', 'Release playbook'), ('privacy', 'Encryption and privacy'), ('mailbox', 'Sync mailbox'), ('details', 'More details')]) + '</ul></div></nav>'
-        '<section class="section"><div class="wrap"><p class="arch-intro">OnPath computes routes on your phone or in your browser. Servers only deliver maps and routing data and pass on encrypted plans. What must always run lives at Cloudflare. Google Cloud only computes when a new map area is needed. As of app version 0.18.21.</p>'
-        '<h2 id="runtime">What runs where</h2><p>The arrows show who talks to whom. No server computes a route, and none sees a recorded tour.</p>'
+        + '<nav class="arch-toc" aria-label="On this page"><div class="wrap"><p>On this page</p><ul>' + ''.join(f'<li><a href="#{i}">{n}</a></li>' for i, n in [('principles', 'Principles'), ('runtime', 'What runs where'), ('building-blocks', 'Building blocks'), ('privacy', 'Encryption and privacy'), ('mailbox', 'Sync mailbox'), ('apps', 'OnPath and OnPath Test'), ('team', 'The AI team'), ('release', 'From a change to a new version'), ('playbook', 'Release playbook'), ('details', 'More details')]) + '</ul></div></nav>'
+        '<section class="section"><div class="wrap"><h2 id="principles">Principles</h2><p>What mattered from the first line on. Everything further down follows from these.</p>'
+        + principles + '</div></section>'
+        '<section class="section alt"><div class="wrap"><h2 id="runtime">What runs where</h2><p>The arrows show who talks to whom. No server computes a route, and none sees a recorded tour.</p>'
         + _fig(0, 'App and planner exchange the same things but take different paths: the app talks to the map server directly and loads routing data straight from brouter.de. The browser gets everything through the planner host. Everything at Cloudflare and Google Cloud exists twice, for test and production.')
-        + f'<div class="arch-grid">{cards}</div></div></section>'
-        '<section class="section alt"><div class="wrap"><h2 id="building-blocks">The building blocks, and why these</h2>'
+        + '</div></section>'
+        '<section class="section"><div class="wrap"><h2 id="building-blocks">The building blocks, and why these</h2>'
         '<p>What each service in the picture is, what OnPath uses it for, and why it was chosen.</p>'
         f'<div class="arch-grid">{blocks}</div></div></section>'
+                '<section class="section alt"><div class="wrap"><h2 id="privacy">Encryption and privacy</h2><p>No accounts, no ads, no analytics, no tracking. What leaves the device is coarse, encrypted or public.</p>'
+        '<div class="arch-grid two"><div class="arch-card"><h3>Stays on the device</h3>'
+        + _ul(['Recorded tracks and finished tours', 'Planned tours, settings, position', 'Downloaded maps and routing data'])
+        + '</div><div class="arch-card"><h3>Leaves the device</h3><div class="arch-scroll"><table class="arch-table"><thead><tr><th>What</th><th>Where to</th><th>Protected by</th></tr></thead>'
+        f'<tbody>{rows}</tbody></table></div></div></div>'
+        '<h3 id="mailbox">The sync mailbox</h3><p>Phone and browser never talk to each other directly. They leave encrypted notes in a mailbox on the planner host, like two people sharing a locked post box that only they can open.</p>'
+        + _ul(['<b>Pairing:</b> the browser shows a QR code, the phone scans it once. From then on both know the same secret; the server never sees it.',
+               '<b>Saving:</b> a saved plan is encrypted on the device and put into the mailbox. The other side picks it up at start, after a change, when “My tours” opens and every 15 seconds while that page is open.',
+               '<b>Conflicts:</b> if both sides changed the same plan, the newer version wins and the older stays as a copy, so nothing is lost.',
+               '<b>What the server keeps:</b> a random mailbox number, a hash of the access token and encrypted blobs with their size, version and time. Recorded tours never go into the mailbox.',
+               '<b>The end:</b> disconnecting deletes the content at once; a mailbox nobody uses for 12 months is deleted automatically.'])
+        + f'<h3>How the encryption works</h3>{flow}'
+        '<p>The encryption is plain Kotlin and runs identically in app and browser. Mailbox and item numbers are part of the encrypted data, so a blob can be neither changed unnoticed nor moved elsewhere. Live sharing works the same way: the key is only in the link after the “#”, a part of a link that never reaches a server.</p>'
+        f'<p>All details are in the <a href="{privacy}">privacy notice</a>.</p></div></section>'
         '<section class="section"><div class="wrap"><h2 id="apps">OnPath and OnPath Test</h2><p>The same code makes two apps. “OnPath” comes from Google Play and runs on production. “OnPath Test” comes from GitHub, is for developers and runs on the test server. Both fit side by side on one phone.</p>'
         + _fig(1, 'Solid and green: production. Dashed: test. The two differ only in their build type: app name, ID, folder and server addresses. Unfinished work sits behind a switch in the developer tools.')
         + '</div></section>'
-        '<section class="section alt"><div class="wrap"><h2 id="release">From a change to a new version</h2><p>Every change travels the same way to the main line. From there the test line runs by itself. The production line has a barrier only Christian opens: first the servers, then the release, then a smoke test on a device, then the testers. The <a href="#playbook">release playbook</a> below spells out every step.</p>'
+                '<section class="section alt"><div class="wrap"><h2 id="team">How it is built: an AI team</h2>'
+        '<p>OnPath is built with Claude Code. Christian does not write code. He writes the vision, a single page of direction, makes the decisions and tests on the trail. Everything else is done by AI sessions that work together like a small team.</p>'
+        '<div class="arch-grid">'
+        '<div class="arch-card"><h3>Project lead</h3><p>One Claude session is the central desk. Christian talks only to it, from his computer or his phone. It hands on new work and reports back.</p></div>'
+        '<div class="arch-card"><h3>Captain</h3><p>Plans and splits the work, checks every change against the vision and gives the go before a change is merged.</p></div>'
+        '<div class="arch-card"><h3>Workers</h3><p>Claude Code sessions on several of Christian’s own computers, used as a pool of computing power. One of them has the test phone attached by cable for debugging. Cloud sessions take the website and documentation.</p></div>'
+        '<div class="arch-card"><h3>Second look</h3><p>A second AI reads every change before it lands on the main line. The shared test run on GitHub has the last word.</p></div>'
+        '</div>'
+        '<p>Because all sessions run remotely, Christian can steer the work from his phone, also on the way. The team’s rules live in the repository, so every new session starts from the same page.</p></div></section>'
+        '<section class="section"><div class="wrap"><h2 id="release">From a change to a new version</h2><p>Every change travels the same way to the main line. From there the test line runs by itself. The production line has a barrier only Christian opens: first the servers, then the release, then a smoke test on a device, then the testers. The <a href="#playbook">release playbook</a> below spells out every step.</p>'
         + _fig(2, 'Servers first, then the app, because the servers must keep serving older apps. Unfinished work lands on main too, behind a switch. Nightly, weekly and daily checks run on their own: end-to-end tests in the Android emulator, the same routes in app and browser, place search reachable. Orange: the names in GitHub and the Play Console.')
         + '<div class="arch-card arch-safe"><h3>Deploying safely</h3>' + _ul([
             'GitHub signs in to Google without a stored key, only from the OnPath repository and only from main.',
             'Test cannot change anything of production at Google. The build job writes only to its own environment’s storage.',
             'A map area becomes visible only after a complete upload. Worker and build job can be rolled back to the previous state in one step.'])
         + '</div></div></section>'
-        '<section class="section"><div class="wrap"><h2 id="playbook">Release playbook: two apps, two devices</h2>'
+        '<section class="section alt"><div class="wrap"><h2 id="playbook">Release playbook: two apps, two devices</h2>'
         '<p>The steps behind the picture above, as a checklist. The devices are named by role only.</p>'
         '<div class="arch-grid two"><div class="arch-card"><h3>Two apps</h3>'
         + _ul(['<b>OnPath Test</b> comes from GitHub, has its own app ID and a “T” on its icon. It is the playground: it runs against the test map server and plan-test, and its update button offers every state of main as a test version.',
@@ -129,20 +171,6 @@ def architecture_page(lang):
                'Internal testing reaches an account only after it accepted the opt-in link; being on the tester list is not enough.',
                'One account cannot be in internal and closed testing at the same time. So device A stays in internal testing and device B in closed testing.'])
         + '</div></div></section>'
-        '<section class="section alt"><div class="wrap"><h2 id="privacy">Encryption and privacy</h2><p>No accounts, no ads, no analytics, no tracking. What leaves the device is coarse, encrypted or public.</p>'
-        '<div class="arch-grid two"><div class="arch-card"><h3>Stays on the device</h3>'
-        + _ul(['Recorded tracks and finished tours', 'Planned tours, settings, position', 'Downloaded maps and routing data'])
-        + '</div><div class="arch-card"><h3>Leaves the device</h3><div class="arch-scroll"><table class="arch-table"><thead><tr><th>What</th><th>Where to</th><th>Protected by</th></tr></thead>'
-        f'<tbody>{rows}</tbody></table></div></div></div>'
-        '<h3 id="mailbox">The sync mailbox</h3><p>Phone and browser never talk to each other directly. They leave encrypted notes in a mailbox on the planner host, like two people sharing a locked post box that only they can open.</p>'
-        + _ul(['<b>Pairing:</b> the browser shows a QR code, the phone scans it once. From then on both know the same secret; the server never sees it.',
-               '<b>Saving:</b> a saved plan is encrypted on the device and put into the mailbox. The other side picks it up at start, after a change, when “My tours” opens and every 15 seconds while that page is open.',
-               '<b>Conflicts:</b> if both sides changed the same plan, the newer version wins and the older stays as a copy, so nothing is lost.',
-               '<b>What the server keeps:</b> a random mailbox number, a hash of the access token and encrypted blobs with their size, version and time. Recorded tours never go into the mailbox.',
-               '<b>The end:</b> disconnecting deletes the content at once; a mailbox nobody uses for 12 months is deleted automatically.'])
-        + f'<h3>How the encryption works</h3>{flow}'
-        '<p>The encryption is plain Kotlin and runs identically in app and browser. Mailbox and item numbers are part of the encrypted data, so a blob can be neither changed unnoticed nor moved elsewhere. Live sharing works the same way: the key is only in the link after the “#”, a part of a link that never reaches a server.</p>'
-        f'<p>All details are in the <a href="{privacy}">privacy notice</a>.</p></div></section>'
         f'<section class="section"><div class="wrap"><h2 id="details">More details on GitHub</h2><p>This page is the overview. The documentation that is kept up to date lives in the repository:</p>{docs}'
         f'<p>Want to help? <a href="{contribute}">Here is how you can shape OnPath</a>.</p></div></section></div>'
     )

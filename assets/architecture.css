@@ -43,3 +43,11 @@
 .arch-card ol{margin:0;padding-left:22px}
 .arch-card ol li{margin:5px 0;line-height:1.6}
 .arch-card p.arch-small{font-size:var(--small);color:var(--mut);margin-top:10px}
+.arch-hero-row{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.arch-me{margin:0;flex:0 0 220px;text-align:center}
+.arch-me img{width:220px;height:220px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+.arch-me figcaption{font-size:var(--small);color:var(--mut);margin-top:10px;line-height:1.5}
+@media(max-width:760px){.arch-hero-row{flex-direction:column;align-items:flex-start}.arch-me{flex:none;text-align:left;display:flex;gap:14px;align-items:center}.arch-me img{width:96px;height:96px;margin:0}.arch-me figcaption{margin:0}}
+.arch h3.arch-group{margin:32px 0 0;font-size:var(--small);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.arch-grid + h3.arch-group{margin-top:36px}
+.arch-card a{text-decoration:underline;text-underline-offset:2px}
