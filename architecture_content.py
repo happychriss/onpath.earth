@@ -190,12 +190,12 @@ def _reference_sections(lang):
     }
 
 
-def _shot(src, alt, width, height, css=''):
+def _shot(src, alt, width, height, css='', eager=False):
     """Use the site's existing, keyboard-accessible image viewer; keep real screenshots intact."""
     from html import escape
     return (f'<button type="button" class="hood-shot {css}" data-lightbox aria-haspopup="dialog" '
             f'aria-label="Enlarge: {escape(alt, quote=True)}"><img src="{src}" '
-            f'alt="{escape(alt, quote=True)}" width="{width}" height="{height}" loading="lazy">'
+            f'alt="{escape(alt, quote=True)}" width="{width}" height="{height}" loading="{"eager" if eager else "lazy"}">'
             '<span class="hood-enlarge">View larger</span></button>')
 
 
@@ -212,7 +212,8 @@ def architecture_page(lang):
     # The German idea route is named /idee/ in the shared site navigation.
     contribute = '/mitmachen/' if lang == 'de' else '/contribute/'
     docs = '<ul class="arch-docs">' + ''.join(f'<li><a href="{G}{path}">{label}</a></li>' for label, path in DOCS) + '</ul>'
-    preview = _shot('/assets/help/fertig-en.webp', 'OnPath: a planned hike, its elevation profile and available offline status', 540, 1200, 'hood-phone')
+    team_art = _shot('/assets/illustrations/ai-team-fieldnotes.webp', 'Illustrated AI team: Christian chooses the destination; a notebook represents the project lead, a compass the Captain, and workstations the specialists.', 1536, 1024, 'hood-artwork', eager=True)
+    system_art = _shot('/assets/illustrations/system-fieldnotes.webp', 'Illustrated system overview: app and browser calculate routes on their own devices, share a code base, and download maps from map services.', 1536, 1024, 'hood-artwork')
     example = _shot('/assets/help/mehrtage-uebersicht-en.webp', 'The browser planner: five daily stages of the Meraner Höhenweg, overnight stops and elevation profile', 1200, 750)
     toc = ''.join(f'<li><a href="#{key}">{title}</a></li>' for key, title in [
         ('team', 'The workflow'), ('tools', 'The tools'), ('architecture', 'The architecture'), ('shipping', 'Testing & releases')])
@@ -237,15 +238,17 @@ def architecture_page(lang):
           <p class="eyebrow">An independent open-source project</p>
           <h1>Under the hood</h1>
           <p class="hood-deck">How I build OnPath<br>with an AI team.</p>
+        </div>
+        <figure class="hood-hero-art">
+          {team_art}
+          <figcaption>A team, drawn as a hiking expedition. The compass stands for the Captain.</figcaption>
+        </figure>
+        <div class="hood-hero-context">
           <p>On a hike in Tirol, my planned route disappeared in another app. Without reception, I could not plan a new one. OnPath started with that problem. This is how I build it.</p>
           <div class="hood-author"><img src="/assets/christian.webp" alt="" width="400" height="400"><p><b>Christian Neuhaus</b><span>Developer & product owner · <a href="https://44-2.de/">My background</a></span></p></div>
           <p class="hood-meta">Development notes · Reviewed 13 December 2026</p>
         </div>
-        <figure class="hood-product">
-          <div class="hood-product-label"><b>What all this work is for</b><span>Plan. Check. Go.</span></div>
-          {preview}
-          <figcaption>A real OnPath screen. The technical work serves the tour.</figcaption>
-        </figure>
+
       </div>
     </div>
   </section>
@@ -253,22 +256,22 @@ def architecture_page(lang):
 
   <section class="section" aria-labelledby="team">
     <div class="wrap">
-      <div class="hood-section-heading"><p class="eyebrow">The working method</p><h2 id="team">One product owner.<br>Several AI roles.</h2><p>I set the vision, decide what belongs in the app and test it outdoors. AI sessions help turn that direction into code, reviews and documentation. Clear roles make the work easier to follow.</p></div>
+      <div class="hood-section-heading"><p class="eyebrow">The working method</p><h2 id="team">One product owner.<br>Several AI roles.</h2><p>I choose what belongs in the app and test it outdoors. Each AI role has a clear job, with the vision and the agreed scope as its reference.</p></div>
       <div class="hood-team-layout">
         <dl class="hood-roles">
-          <div><dt>Product owner <span>Christian</span></dt><dd>Sets priorities, decides on the experience and approves production releases.</dd></div>
-          <div><dt>Project lead <span>A coordinating session</span></dt><dd>Keeps the conversation together and passes assignments between me and the working sessions.</dd></div>
-          <div><dt>Captain <span>Planning & review</span></dt><dd>Splits larger changes, tracks the work and checks it against the vision and the agreed scope.</dd></div>
-          <div><dt>Specialists <span>Local & cloud sessions</span></dt><dd>Implement and test the app and planner, review changes, and maintain the website and documentation.</dd></div>
+          <div><dt>Product owner <span>Christian</span></dt><dd>I set priorities, test outdoors and approve production releases.</dd></div>
+          <div><dt>Project lead <span>A coordinating session</span></dt><dd>Keeps the conversation together and relays assignments between sessions.</dd></div>
+          <div><dt>Captain <span>Planning & review</span></dt><dd>Splits the work, tracks progress and checks the result against the vision.</dd></div>
+          <div><dt>Specialists <span>Local & cloud sessions</span></dt><dd>Implement, test, review and document on local machines or in the cloud.</dd></div>
         </dl>
-        <aside class="hood-owner-note"><h3>Three questions before a change moves on</h3><ul><li>Does it fit the vision?</li><li>Did we ask for it?</li><li>Was it built as agreed?</li></ul><p>These questions also catch something tests cannot: a technically correct feature that makes the app more complicated.</p><a href="{G}VISION.md">Read the product vision</a></aside>
+        <aside class="hood-owner-note"><h3>Three questions before a change moves on</h3><ul><li>Does it fit the vision?</li><li>Did we ask for it?</li><li>Was it built as agreed?</li></ul><p>A technically correct feature can still make the app more complicated. That needs a human decision.</p><a href="{G}VISION.md">Read the product vision</a></aside>
       </div>
     </div>
   </section>
 
   <section class="section hood-tools" aria-labelledby="tools">
     <div class="wrap">
-      <div class="hood-section-heading"><p class="eyebrow">Finding a workable setup</p><h2 id="tools">Local execution.<br>Remote direction.</h2><p>I tried working mainly in the terminal, then mainly in cloud sessions. The useful setup turned out to be a mix: local machines for builds and devices, cloud sessions for coordination and work that does not need that hardware.</p></div>
+      <div class="hood-section-heading"><p class="eyebrow">Finding a workable setup</p><h2 id="tools">Local execution.<br>Remote direction.</h2><p>I tried the terminal, cloud sessions and then a mix. Today, local machines handle builds and devices; cloud sessions coordinate work, review changes and maintain content.</p></div>
       <dl class="hood-tool-list">
         <div><dt>Claude Code</dt><dd>Implementation and debugging on my own computers, with the Android toolchain, emulators and a phone connected by cable.</dd></div>
         <div><dt>Claude Remote Control</dt><dd>I can continue those local coding sessions from a browser or my phone. Execution and file access stay on the host computer, which must remain running.</dd></div>
@@ -291,11 +294,14 @@ def architecture_page(lang):
 
   <section class="section alt" aria-labelledby="architecture">
     <div class="wrap">
-      <div class="hood-section-heading"><p class="eyebrow">The engineering behind the experience</p><h2 id="architecture">The route runs on your device.</h2><p>The architecture follows a practical goal: change a route on the trail without needing a routing server. Downloading a new area still needs a connection; offline use depends on fully loaded maps and routing data.</p></div>
-      <div class="hood-decisions">
-        <div><h3>One shared routing core</h3><p>Kotlin and BRouter calculate routes on Android. TeaVM compiles shared code to WebAssembly for the browser planner. MapLibre draws the maps on both.</p></div>
-        <div><h3>Maps built when needed</h3><p>A Cloudflare Worker manages requests and serves files from R2. Google Cloud Run Jobs build requested areas from open map data. A new build can take several minutes; retained versions can be reused.</p></div>
-        <div><h3>Sharing by choice</h3><p>Tours are stored locally. Optional pairing and live sharing encrypt their content on the device. Servers still handle metadata and connection data; links and devices need to be kept secure.</p></div>
+      <div class="hood-system-stage">
+          <div class="hood-section-heading"><p class="eyebrow">The engineering behind the experience</p><h2 id="architecture">The route runs<br>on your device.</h2><p>Change a route on the trail without a routing server. Offline use depends on fully loaded maps and routing data. A new area needs a connection; building it can take several minutes.</p></div>
+        <figure class="hood-system-art">{system_art}<figcaption>A conceptual view of the system. The complete wiring and privacy details are below.</figcaption></figure>
+          <dl class="hood-system-facts">
+            <div><dt>Shared routing core</dt><dd>Kotlin and BRouter on Android; shared code compiled to WebAssembly by TeaVM in the browser. MapLibre draws the maps.</dd></div>
+            <div><dt>Maps on demand</dt><dd>Cloudflare serves map files from R2. Cloud Run builds new areas when requested; retained versions can be reused.</dd></div>
+            <div><dt>Sharing by choice</dt><dd>Optional sync and live sharing encrypt content on the device. Services still handle connection data and metadata.</dd></div>
+          </dl>
       </div>
       <div class="hood-reference" aria-label="Architecture details">{disclosures}</div>
     </div>
@@ -306,7 +312,7 @@ def architecture_page(lang):
       <div class="hood-section-heading"><p class="eyebrow">From code to a tour</p><h2 id="shipping">A change needs more than a green check.</h2><p>Code review, automated checks, device testing and a deliberate release decision each cover a different part of the risk. They help find problems; they cannot guarantee that a release has no defects.</p></div>
       <ol class="hood-release-steps"><li><b>Check the change</b><p>Review the scope and code. Run the relevant tests and compare shared behaviour in app and browser.</p></li><li><b>Try the whole journey</b><p>Use the test app and test services. Check real interactions, including the phone and browser together.</p></li><li><b>Release deliberately</b><p>Update compatible services first. Try the Play build in internal testing before promoting it to the closed test.</p></li></ol>
       <div class="hood-reference" aria-label="Release details">{release_details}</div>
-      <div class="hood-source-index" id="details"><h3>Explore the source</h3><p>This is a snapshot of an evolving project. The implementation and maintained documents live on GitHub.</p>{docs}<p class="hood-tool-docs">Tool documentation: <a href="https://code.claude.com/docs/en/remote-control">Claude Remote Control</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude models</a>.</p></div>
+      <div class="hood-source-index" id="details"><h3>Explore the source</h3><p>This is a snapshot of an evolving project. The implementation and maintained documents live on GitHub.</p>{docs}<p class="hood-art-credit">The field-note illustrations were created with AI. The planner image shows the actual interface.</p><p class="hood-tool-docs">Tool documentation: <a href="https://code.claude.com/docs/en/remote-control">Claude Remote Control</a> · <a href="https://platform.claude.com/docs/en/models/overview">Claude models</a>.</p></div>
     </div>
   </section>
 

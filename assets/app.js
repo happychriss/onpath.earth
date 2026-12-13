@@ -22,13 +22,13 @@ const screenshotTriggers=document.querySelectorAll('[data-lightbox]');
 if(screenshotTriggers.length){
   const viewer=document.createElement('dialog');
   viewer.className='screenshot-viewer';
-  viewer.setAttribute('aria-label',english?'Enlarged screenshot':'Vergrößerter Screenshot');
+  viewer.setAttribute('aria-label',english?'Enlarged image':'Vergrößertes Bild');
   const close=document.createElement('button');
   close.type='button';close.className='screenshot-close';close.textContent='×';
-  close.setAttribute('aria-label',english?'Close screenshot':'Screenshot schließen');
+  close.setAttribute('aria-label',english?'Close image':'Bild schließen');
   const full=document.createElement('button');
   full.type='button';full.className='screenshot-full';
-  full.setAttribute('aria-label',english?'Close screenshot':'Screenshot schließen');
+  full.setAttribute('aria-label',english?'Close image':'Bild schließen');
   const img=document.createElement('img');full.append(img);viewer.append(close,full);document.body.append(viewer);
   let trigger=null;
   const dismiss=()=>viewer.close();
