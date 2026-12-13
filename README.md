@@ -15,7 +15,7 @@ node --check assets/app.js
 python3 -m http.server 8000 --directory dist
 ```
 
-Header and footer navigation are shared by all pages in `site_navigation.py`. Keep both languages aligned; project links place the idea and its technical implementation next to each other.
+Header and footer navigation are shared by all pages in `site_navigation.py`. Keep both languages aligned; project links place the idea and its technical implementation next to each other. The architecture article remains in English; links from German pages identify that language before the reader opens it.
 
 English is at `/`, German at `/de/`. Every page has a corresponding language-switch destination and `hreflang` links. Font, photograph and scripts are served locally. No analytics or third-party embeds are included.
 
