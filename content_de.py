@@ -838,7 +838,7 @@ TESTER={'de':dict(
  steps_label='In zwei Schritten zur App',
  check='Nutze für beide Schritte das Google-Konto deines Android-Handys.',
  steps=[
-  ('Testgruppe beitreten','Tippe dort auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
+  ('Testgruppe beitreten','Fragt der Browser nach einer Anmeldung, nimm dein Google-Konto vom Handy. Tippe dort auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -867,7 +867,7 @@ TESTER={'de':dict(
  steps_label='Two steps to get the app',
  check='Use your Android phone’s Google account for both steps.',
  steps=[
-  ('Join the test group','Tap “Join group” there, then come back here.','group','Open the test group'),
+  ('Join the test group','If the browser asks you to sign in, use the Google account from your phone. Tap “Join group” there, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
