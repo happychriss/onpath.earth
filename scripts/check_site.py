@@ -27,19 +27,23 @@ origin=json.loads((ROOT/'site-config.json').read_text())['origin'].rstrip('/')
 robots=(D/'robots.txt').read_text()
 review='Disallow: /' in robots
 expected_sitemap=set()
+# English-only pages: the German address names the English page as canonical and is left out of the sitemap.
+english_only={'de/unter-der-haube/index.html':'under-the-hood/index.html','under-the-hood/index.html':'under-the-hood/index.html'}
 for p,page in pages.items():
     if page.h1!=1:errors.append(f'{p}: expected one h1')
     if page.lang not in ['de','en']:errors.append(f'{p}: missing language')
-    if page.languages!={'de','en','x-default'}:errors.append(f'{p}: missing translation metadata')
     relative=p.relative_to(D).as_posix()
+    if page.languages!=({'en','x-default'} if relative in english_only else {'de','en','x-default'}):errors.append(f'{p}: missing translation metadata')
     is_error=relative in ['404.html','404/index.html','de/404/index.html']
     if review or is_error:
         if 'noindex' not in page.meta.get('robots',''):errors.append(f'{p}: missing noindex')
     elif 'noindex' in page.meta.get('robots',''):errors.append(f'{p}: release page blocks indexing')
     if not is_error:
         url=origin+'/'+relative.removesuffix('index.html')
-        expected_sitemap.add(url)
-        if page.canonicals!=[url]:errors.append(f'{p}: incorrect canonical URL')
+        canonical=origin+'/'+english_only.get(relative,relative).removesuffix('index.html')
+        expected_sitemap.add(canonical)
+        if page.canonicals!=[canonical]:errors.append(f'{p}: incorrect canonical URL')
+        if any('?lang=' in link for link in page.links):errors.append(f'{p}: language switch links to a redirect')
         if page.meta.get('og:url')!=url:errors.append(f'{p}: incorrect sharing URL')
         for key in ['description','og:title','og:description','og:image','og:image:alt','twitter:card']:
             if not page.meta.get(key):errors.append(f'{p}: missing {key}')
@@ -71,7 +75,9 @@ else:
         if set(urls)!=expected_sitemap or len(urls)!=len(set(urls)):errors.append('Sitemap does not match indexable pages')
         for entry in sitemap.findall('s:url',ns):
             alternates=entry.findall('x:link',ns)
-            if {e.get('hreflang') for e in alternates}!={'de','en','x-default'}:errors.append('Sitemap entry lacks language alternatives')
+            loc=entry.find('s:loc',ns).text
+            wanted={'en','x-default'} if loc==origin+'/under-the-hood/' else {'de','en','x-default'}
+            if {e.get('hreflang') for e in alternates}!=wanted:errors.append('Sitemap entry lacks language alternatives')
             if any(e.get('href') not in expected_sitemap for e in alternates):errors.append('Sitemap language alternative points to an excluded page')
     except (OSError,ET.ParseError) as error:errors.append('Invalid or missing sitemap: '+str(error))
 if errors:

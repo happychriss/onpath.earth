@@ -40,3 +40,6 @@ if(screenshotTriggers.length){
     img.src=source.src;img.alt=source.alt;viewer.showModal();close.focus();
   }));
 }
+
+// DE/EN switch: remember the choice (same cookie the middleware sets for "?lang=" links), then follow the plain link.
+document.querySelectorAll('.language-switch').forEach(a=>a.addEventListener('click',()=>{const lang=a.getAttribute('hreflang');if(lang==='de'||lang==='en')document.cookie='onpath_lang='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure'}));
