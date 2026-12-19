@@ -432,8 +432,8 @@ HELP = [('erste-schritte',
   'Start Installation Android Berechtigung Standort',
   [('OnPath installieren',
     '<p>OnPath läuft auf Android ab Version 8. Eine iPhone-Version gibt es derzeit nicht.</p><p>OnPath ist im geschlossenen '
-    'Test bei Google Play. Du trittst der Testgruppe bei, bestätigst deine Teilnahme und installierst OnPath dann aus Google Play. Die '
-    'zwei Schritte stehen unter <a href="/ausprobieren/">OnPath für Android testen</a>.</p>'),
+    'Test bei Google Play. Du trittst mit der E-Mail-Adresse deines Play Stores der Testgruppe bei, bestätigst deine Teilnahme und installierst OnPath dann aus Google Play. Die '
+    'drei Schritte stehen unter <a href="/ausprobieren/">OnPath für Android testen</a>.</p>'),
    ('Zu Hause vorbereiten',
     '<ol><li>Öffne OnPath mit Internetverbindung, möglichst im WLAN.</li><li>Beim ersten Start zeigt OnPath gleich, '
     'was am Handy noch fehlt, zuerst den Standort. Dort steht: „Standort und Touren bleiben auf deinem Handy, außer du teilst sie '
@@ -835,9 +835,9 @@ TESTER={'de':dict(
  eye='Kostenloser Betatest für Android',title='OnPath für Android testen',
  lead='OnPath ist im geschlossenen Betatest bei Google Play. Mitmachen kann jeder.',
  reassurance='Deine Touren und dein Standort bleiben auf deinem Handy, solange du sie nicht selbst teilst. Andere Mitglieder der Testgruppe sehen deine E-Mail-Adresse nicht.',
- steps_label='In zwei Schritten zur App',
- check='<strong>Wichtig:</strong> Nutze für beide Schritte genau die E-Mail-Adresse, mit der du im Play Store Apps installierst. Du siehst sie, wenn du im Play Store oben rechts auf dein Profilbild tippst.',
+ steps_label='In drei Schritten zur App',
  steps=[
+  ('E-Mail-Adresse im Play Store nachsehen','Öffne auf deinem Handy den Play Store und tippe oben rechts auf dein Profilbild. Die E-Mail-Adresse, die dort steht, nutzt du für die nächsten beiden Schritte.','email',''),
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
  profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
@@ -865,9 +865,9 @@ TESTER={'de':dict(
  eye='Free Android beta test',title='Test OnPath for Android',
  lead='OnPath is in a closed beta test on Google Play. Anyone can join.',
  reassurance='Your tours and location stay on your phone unless you choose to share them. Other test group members cannot see your email address.',
- steps_label='Two steps to get the app',
- check='<strong>Important:</strong> For both steps, use exactly the email address you install apps with in the Play Store. To see it, tap your profile picture at the top right of the Play Store.',
+ steps_label='Three steps to get the app',
  steps=[
+  ('Check your email address in the Play Store','Open the Play Store on your phone and tap your profile picture at the top right. Use the email address shown there for the next two steps.','email',''),
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
  profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
@@ -894,7 +894,7 @@ TESTER={'de':dict(
 def tester_page(lang='de'):
     T=TESTER[lang]
     steps='<ol class="tester-steps" id="mitmachen" role="list">'+''.join(
-        '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+title+'</h2><p>'+text+'</p><a class="button" href="'+tester_link(key,lang)+'">'+label+'</a>'
+        '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+title+'</h2><p>'+text+'</p>'+('<figure class="tester-shot"><img src="/assets/tester/play-profilbild.webp" width="1080" height="170" alt="'+T['profile_alt']+'"></figure>' if key=='email' else '<a class="button" href="'+tester_link(key,lang)+'">'+label+'</a>')
         +(('<figure class="tester-shot"><img src="/assets/tester/play-tester-link.webp" width="1035" height="881" loading="lazy" alt="'+T['shot_alt']+'"></figure><p class="tester-direct">'+T['direct']+' <a href="'+tester_link('play',lang)+'">'+T['direct_link']+'</a></p>') if key=='optin' else '')
         +'</div></li>'
         for i,(title,text,key,label) in enumerate(T['steps']))+'</ol><p class="tester-stay">'+T['stay']+'</p>'
@@ -904,10 +904,10 @@ def tester_page(lang='de'):
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
     more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
     hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><figure class="tester-shot tester-profile"><img src="/assets/tester/play-profilbild.webp" width="1080" height="170" alt="'+T['profile_alt']+'"></figure>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'">'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
-page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
+page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in drei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
 article('/projekt/','Projektinformationen','Offen entwickelt. Klar beschrieben.','OnPath ist ein unabhängiges Projekt von Christian Neuhaus.',[
 ('Stand dieser Seite','<p>Stand: 12. Dezember 2026, abgeglichen mit der App-Version 0.18.20 und dem Planer auf plan.onpath.earth.</p><p>Aktuell läuft der geschlossene Test bei Google Play: <a href="/ausprobieren/">So machst du mit</a>.</p>'),
 ('Vom ersten Test zum öffentlichen Start','<p><b>Persönliche Einladungen – abgeschlossen.</b> Einzelne Wanderer und Radfahrer haben OnPath mit persönlicher Einladung getestet.</p><p><b>Geschlossene Testgruppe – jetzt.</b> Eine größere Gruppe testet OnPath über Google Play. <a href="/ausprobieren/">So machst du mit</a>.</p><p><b>Öffentlicher Start – später.</b> Nach den Tests soll OnPath regulär über Google Play verfügbar werden. Die Testgruppe ist dann nicht mehr nötig.</p>'),
