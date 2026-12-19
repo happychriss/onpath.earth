@@ -927,6 +927,7 @@ article('/datenschutz/','Deine Daten','Datenschutzhinweise','Website und Android
 GUIDE={'de':dict(
  eye='Testversion für Android',title='Anmeldung zum Test – Schritt für Schritt',
  lead='So kommst du in die Testgruppe und zur App. Das dauert etwa fünf Minuten.',
+ note='Diese Anmeldung gibt es nur, solange OnPath im geschlossenen Test ist. Den Ablauf hat sich Google ausgedacht, nicht ich. Später installierst du OnPath ganz normal aus dem Play Store. Danke schon jetzt, dass du dir die Zeit nimmst!',
  key='<strong>Das Wichtigste:</strong> Play Store = Testgruppe = Testseite. Nutze überall dieselbe E-Mail-Adresse, dann gibt Google Play OnPath für dich frei.',
  steps=[
   ('E-Mail-Adresse im Play Store nachsehen','Öffne auf deinem Handy den Play Store und tippe oben rechts auf dein Profilbild. Oben im Fenster steht deine E-Mail-Adresse. Diese Adresse nutzt du in allen weiteren Schritten.',None,
@@ -949,6 +950,7 @@ GUIDE={'de':dict(
 'en':dict(
  eye='Android test version',title='Joining the test – step by step',
  lead='How to join the test group and get the app. It takes about five minutes.',
+ note='This sign-up is only needed while OnPath is in a closed test. Google came up with the process, not me. Later you will install OnPath from the Play Store like any other app. Thank you in advance for taking the time!',
  key='<strong>The key point:</strong> Play Store = test group = test page. Use the same email address everywhere, and Google Play makes OnPath available to you.',
  steps=[
   ('Check your email address in the Play Store','Open the Play Store on your phone and tap your profile picture at the top right. Your email address is shown at the top of the window. Use this address in all the following steps.',None,
@@ -979,6 +981,6 @@ def guide_page(lang='de'):
         +''.join(pic(*x) for x in pics)+(('<details class="tester-switch"><summary>'+G['switch_h']+'</summary>'+G['switch']+'</details>') if key=='group' else '')+'</div></li>'
         for i,(t,text,key,pics) in enumerate(G['steps']))+'</ol>'
     na='<section class="tester-faq"><h2>'+G['na_h']+'</h2>'+G['na']+'</section>'
-    hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+G['eye']+'</p><h1>'+G['title']+'</h1><p class="lead">'+G['lead']+'</p></div></section>'
+    hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+G['eye']+'</p><h1>'+G['title']+'</h1><p class="lead">'+G['lead']+'</p><div class="tester-reassurance"><p>'+G['note']+'</p></div></div></section>'
     return hero+'<section class="section tester-section"><div class="wrap tester"><p class="tester-check">'+G['key']+'</p>'+steps+na+'<p class="tester-guide"><a class="text-link" href="'+G['back_url']+'">'+G['back']+'</a></p></div></section>'
 page('/ausprobieren/anleitung/','Anmeldung zum Test','Schritt für Schritt mit Bildern: Testgruppe beitreten, Teilnahme bestätigen und OnPath aus Google Play installieren.',guide_page('de'))
