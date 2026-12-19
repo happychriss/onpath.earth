@@ -930,7 +930,7 @@ GUIDE={'de':dict(
  key='<strong>Das Wichtigste:</strong> Nutze überall die E-Mail-Adresse, mit der du im Play Store Apps installierst. Dann gibt Google Play OnPath für dich frei.',
  steps=[
   ('E-Mail-Adresse im Play Store nachsehen','Öffne auf deinem Handy den Play Store und tippe oben rechts auf dein Profilbild. Oben im Fenster steht deine E-Mail-Adresse. Diese Adresse nutzt du in allen weiteren Schritten.',None,
-   [('play-profilbild.webp',1080,170,'Play Store oben: rechts das Profilbild, rot eingekreist.'),(None,0,0,'Geöffnetes Kontofenster im Play Store mit der E-Mail-Adresse')]),
+   [('play-profilbild.webp',1080,170,'Play Store oben: rechts das Profilbild, rot eingekreist.'),('play-konto.webp',1080,375,'Kontofenster im Play Store: unter dem Namen die E-Mail-Adresse, rot eingerahmt.')]),
   ('Testgruppe öffnen','Öffne die Testgruppe. Oben rechts siehst du, mit welchem Konto du angemeldet bist. Tippe darauf, um die E-Mail-Adresse zu sehen.','group',
    [(None,0,0,'Testgruppe im Browser, oben rechts das Kontobild')]),
   ('Mit dieser E-Mail-Adresse anmelden','Steht dort eine andere Adresse, wechsle zu der aus Schritt 1. Fragt Google nach einer Anmeldung, melde dich mit genau dieser Adresse an.',None,
@@ -952,7 +952,7 @@ GUIDE={'de':dict(
  key='<strong>The key point:</strong> Use the email address you install apps with in the Play Store, everywhere. Google Play then makes OnPath available to you.',
  steps=[
   ('Check your email address in the Play Store','Open the Play Store on your phone and tap your profile picture at the top right. Your email address is shown at the top of the window. Use this address in all the following steps.',None,
-   [('play-profilbild.webp',1080,170,'Top of the Play Store: the profile picture on the right, circled in red.'),(None,0,0,'Account window in the Play Store showing the email address')]),
+   [('play-profilbild.webp',1080,170,'Top of the Play Store: the profile picture on the right, circled in red.'),('play-konto.webp',1080,375,'Account window in the Play Store: the email address below the name, outlined in red.')]),
   ('Open the test group','Open the test group. At the top right you can see which account you are signed in with. Tap it to see the email address.','group',
    [(None,0,0,'Test group in the browser, account picture at the top right')]),
   ('Sign in with this email address','If a different address is shown, switch to the one from step 1. If Google asks you to sign in, use exactly this address.',None,
