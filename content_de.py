@@ -836,9 +836,9 @@ TESTER={'de':dict(
  lead='OnPath ist im geschlossenen Betatest bei Google Play. Mitmachen kann jeder.',
  reassurance='Deine Touren und dein Standort bleiben auf deinem Handy, solange du sie nicht selbst teilst. Andere Mitglieder der Testgruppe sehen deine E-Mail-Adresse nicht.',
  steps_label='In zwei Schritten zur App',
- check='Nutze für beide Schritte das Google-Konto deines Android-Handys.',
+ check='<strong>Wichtig:</strong> Nutze für beide Schritte genau die E-Mail-Adresse, mit der du im Play Store Apps installierst. Du siehst sie, wenn du im Play Store oben rechts auf dein Profilbild tippst.',
  steps=[
-  ('Testgruppe beitreten','Fragt der Browser nach einer Anmeldung, nimm dein Google-Konto vom Handy. Tippe dort auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
+  ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -855,7 +855,7 @@ TESTER={'de':dict(
  'Touren und Standort bleiben auf deinem Handy, außer du teilst sie bewusst mit Freunden oder deinem Browser. <a href="/datenschutz/">Datenschutz</a>',
  'OnPath ist Open Source. Der Quellcode ist öffentlich: <a href="'+GITHUB+'">Quellcode auf GitHub</a>.'],
  faq=[
-  ('Installation klappt nicht?','Prüfe, ob du der Testgruppe beigetreten bist, deine Teilnahme bestätigt hast und überall dasselbe Google-Konto verwendest. Warte danach ein paar Minuten. Hilft das nicht, schreib mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.'),
+  ('Google Play sagt „App nicht verfügbar“?','Dann gehört die Testgruppe meist zu einer anderen E-Mail-Adresse als dein Play Store. Tippe im Play Store oben rechts auf dein Profilbild. Mit genau dieser Adresse trittst du der Testgruppe bei und bestätigst deine Teilnahme. Nach ein paar Minuten kannst du OnPath installieren. Hilft das nicht, schreib mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.'),
   ('Gibt es OnPath auch für das iPhone?','Derzeit gibt es OnPath nur für Android. Den <a href="https://plan.onpath.earth/">Routenplaner im Browser</a> kannst du unabhängig davon nutzen.'),
   ('Kann ich ohne Testgruppe etwas ausprobieren?','Ja. Den <a href="https://plan.onpath.earth/">Routenplaner im Browser</a> kannst du ohne Konto und ohne Installation ausprobieren.'),
   ('Wie gebe ich Rückmeldung?','Schreib mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>. Sag kurz, was du machen wolltest, was passiert ist und was du erwartet hast. Handymodell und App-Version helfen bei Fehlern. Auch eine unklare Anleitung ist eine hilfreiche Rückmeldung.')],
@@ -865,9 +865,9 @@ TESTER={'de':dict(
  lead='OnPath is in a closed beta test on Google Play. Anyone can join.',
  reassurance='Your tours and location stay on your phone unless you choose to share them. Other test group members cannot see your email address.',
  steps_label='Two steps to get the app',
- check='Use your Android phone’s Google account for both steps.',
+ check='<strong>Important:</strong> For both steps, use exactly the email address you install apps with in the Play Store. To see it, tap your profile picture at the top right of the Play Store.',
  steps=[
-  ('Join the test group','If the browser asks you to sign in, use the Google account from your phone. Tap “Join group” there, then come back here.','group','Open the test group'),
+  ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
@@ -884,7 +884,7 @@ TESTER={'de':dict(
  'Tours and location stay on your phone unless you choose to share them with friends or your browser. <a href="/privacy/">Privacy</a>',
  'OnPath is open source. Its code is public: <a href="'+GITHUB+'">Source code on GitHub</a>.'],
  faq=[
-  ('Having trouble installing?','Check that you have joined the test group, confirmed your participation and are using the same Google account everywhere. Then wait a few minutes. If that does not help, email me at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.'),
+  ('Google Play says “App not available”?','The test group is then usually linked to a different email address than your Play Store. Tap your profile picture at the top right of the Play Store. Join the test group and confirm your participation with exactly that address. After a few minutes you can install OnPath. If that does not help, email me at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.'),
   ('Is OnPath available for iPhone?','OnPath is currently available only for Android. You can still use the <a href="https://plan.onpath.earth/">route planner in your browser</a>.'),
   ('Can I try anything without the test group?','Yes. You can try the <a href="https://plan.onpath.earth/">route planner in your browser</a> without an account or installation.'),
   ('How do I send feedback?','Email me at <a href="mailto:info@onpath.earth">info@onpath.earth</a>. Briefly say what you wanted to do, what happened and what you expected. Your phone model and app version help with bugs. An unclear instruction is useful feedback too.')],
