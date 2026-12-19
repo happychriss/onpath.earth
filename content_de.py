@@ -840,7 +840,7 @@ TESTER={'de':dict(
  steps=[
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
- guide_link='Schritt-für-Schritt-Anleitung',guide_sub='Mit einem Bild zu jedem Schritt',guide_url='/ausprobieren/anleitung/',
+ guide_link='Schritt für Schritt',guide_sub='Mit einem Bild zu jedem Schritt',guide_url='/ausprobieren/anleitung/',
  profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -871,7 +871,7 @@ TESTER={'de':dict(
  steps=[
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
- guide_link='Step-by-step guide',guide_sub='With a picture for every step',guide_url='/try/guide/',
+ guide_link='Step by step',guide_sub='With a picture for every step',guide_url='/try/guide/',
  profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
