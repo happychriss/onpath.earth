@@ -840,7 +840,7 @@ TESTER={'de':dict(
  steps=[
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
- guide_link='Lieber in kleinen Schritten mit Bildern? Zur ausführlichen Anleitung →',guide_url='/ausprobieren/anleitung/',
+ guide_link='Lieber Schritt für Schritt mit Bildern? Zur Anleitung →',guide_url='/ausprobieren/anleitung/',
  profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -871,7 +871,7 @@ TESTER={'de':dict(
  steps=[
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
- guide_link='Prefer smaller steps with pictures? See the detailed guide →',guide_url='/try/guide/',
+ guide_link='Prefer step by step with pictures? See the guide →',guide_url='/try/guide/',
  profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
@@ -899,14 +899,14 @@ def tester_page(lang='de'):
         '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+title+'</h2><p>'+text+'</p><a class="button" href="'+tester_link(key,lang)+'">'+label+'</a>'
         +(('<figure class="tester-shot"><img src="/assets/tester/play-tester-link.webp" width="1035" height="881" loading="lazy" alt="'+T['shot_alt']+'"></figure><p class="tester-direct">'+T['direct']+' <a href="'+tester_link('play',lang)+'">'+T['direct_link']+'</a></p>') if key=='optin' else '')
         +'</div></li>'
-        for i,(title,text,key,label) in enumerate(T['steps']))+'</ol><p class="tester-guide"><a class="text-link" href="'+T['guide_url']+'">'+T['guide_link']+'</a></p><p class="tester-stay">'+T['stay']+'</p>'
+        for i,(title,text,key,label) in enumerate(T['steps']))+'</ol><p class="tester-stay">'+T['stay']+'</p>'
     switch='<details class="tester-switch"><summary>'+T['switch_h']+'</summary>'+T['switch']+'</details>'
     after='<div class="tester-after"><a class="text-link" href="'+T['after_url']+'">'+T['after_link']+'</a><p>'+T['caution']+'</p></div>'
     trust='<details><summary>'+T['before_h']+'</summary>'+''.join('<p>'+text+'</p>' for text in T['before'])+'</details>'
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
     more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
     hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><p class="tester-guide"><a class="text-link" href="'+T['guide_url']+'">'+T['guide_link']+'</a></p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
