@@ -841,7 +841,6 @@ TESTER={'de':dict(
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
  guide_link='Schritt für Schritt',guide_sub='Mit einem Bild zu jedem Schritt',guide_url='/ausprobieren/anleitung/',
- profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
  stay='Bleibe bitte mindestens 14 Tage durchgehend für den Test angemeldet und probiere OnPath in dieser Zeit aus. Was gut klappt und was unklar ist, erzähl mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.',
@@ -872,7 +871,6 @@ TESTER={'de':dict(
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
  guide_link='Step by step',guide_sub='With a picture for every step',guide_url='/try/guide/',
- profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
  stay='Please stay opted in to the test for at least 14 consecutive days and try OnPath during that time. Tell me what works well and what is unclear at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.',
@@ -923,7 +921,7 @@ page('/404/','Seite nicht gefunden','Hier geht es zurück zur Übersicht.',ph('S
 from legal_content import DE_LEGAL, DE_PRIVACY
 article('/impressum/','Anbieterangaben','Impressum','Anbieter und Kontakt für OnPath.',DE_LEGAL)
 article('/datenschutz/','Deine Daten','Datenschutzhinweise','Website und Android-App: verständlich getrennt erklärt.',DE_PRIVACY)
-# Step-by-step guide for joining the closed test (linked from the tester page). Pictures marked None are still missing.
+# Step-by-step guide for joining the closed test (linked from the tester page).
 GUIDE={'de':dict(
  eye='Testversion für Android',title='Anmeldung zum Test – Schritt für Schritt',
  lead='So kommst du in die Testgruppe und zur App. Das dauert etwa fünf Minuten.',
@@ -943,7 +941,6 @@ GUIDE={'de':dict(
  switch_h='Andere Adresse? So wechselst du das Konto',
  switch='<ol><li>Tippe oben rechts auf das Profilbild.</li><li>Tippe in der Liste auf die E-Mail-Adresse aus dem Play Store.</li><li>Steht sie nicht in der Liste, tippe auf „Weiteres Konto hinzufügen“ und melde dich mit ihr an.</li></ol><p>Fragt Google gleich nach einer Anmeldung, melde dich direkt mit dieser Adresse an.</p>',
  btn={'group':'Testgruppe öffnen','optin':'Teilnahme bestätigen'},
- missing='Bild folgt',
  na_h='Google Play sagt „App nicht verfügbar“?',
  na='<p>Dann gehört die Testgruppe meist zu einer anderen E-Mail-Adresse als dein Play Store. So bekommst du OnPath:</p><ol><li>Sieh im Play Store nach, welche E-Mail-Adresse dort steht (Schritt 1).</li><li>Tritt mit genau dieser Adresse der Testgruppe bei (Schritte 2 und 3).</li><li>Bestätige die Teilnahme mit derselben Adresse (Schritt 4).</li><li>Warte ein paar Minuten und öffne OnPath dann erneut bei Google Play.</li></ol><p>Hilft das nicht, schreib mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.</p>',
  back='← Zurück zu „OnPath für Android testen“',back_url='/ausprobieren/'),
@@ -966,14 +963,12 @@ GUIDE={'de':dict(
  switch_h='Different address? How to switch accounts',
  switch='<ol><li>Tap the profile picture at the top right.</li><li>In the list, tap the email address from the Play Store.</li><li>If it is not in the list, tap “Add another account” and sign in with it.</li></ol><p>If Google asks you to sign in straight away, sign in with this address.</p>',
  btn={'group':'Open the test group','optin':'Confirm participation'},
- missing='Picture to follow',
  na_h='Google Play says “App not available”?',
  na='<p>The test group is then usually linked to a different email address than your Play Store. Here is how to get OnPath:</p><ol><li>Check which email address your Play Store shows (step 1).</li><li>Join the test group with exactly that address (steps 2 and 3).</li><li>Confirm your participation with the same address (step 4).</li><li>Wait a few minutes, then open OnPath on Google Play again.</li></ol><p>If that does not help, email me at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.</p>',
  back='← Back to “Test OnPath for Android”',back_url='/try/')}
 def guide_page(lang='de'):
     G=GUIDE[lang]
     def pic(f,w,h,alt):
-        if f is None:return '<figure class="tester-shot guide-missing"><span>'+G['missing']+': '+alt+'</span></figure>'
         return '<figure class="tester-shot"><img src="/assets/tester/'+f+'" width="'+str(w)+'" height="'+str(h)+'" loading="lazy" alt="'+alt+'"></figure>'
     steps='<ol class="tester-steps" role="list">'+''.join(
         '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+t+'</h2><p>'+text+'</p>'
