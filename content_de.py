@@ -840,6 +840,7 @@ TESTER={'de':dict(
  steps=[
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
+ profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
  stay='Bleibe bitte mindestens 14 Tage durchgehend für den Test angemeldet und probiere OnPath in dieser Zeit aus. Was gut klappt und was unklar ist, erzähl mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.',
@@ -869,6 +870,7 @@ TESTER={'de':dict(
  steps=[
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
+ profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
  stay='Please stay opted in to the test for at least 14 consecutive days and try OnPath during that time. Tell me what works well and what is unclear at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.',
@@ -902,7 +904,7 @@ def tester_page(lang='de'):
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
     more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
     hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><figure class="tester-shot tester-profile"><img src="/assets/tester/play-profilbild.webp" width="1080" height="170" alt="'+T['profile_alt']+'"></figure>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
