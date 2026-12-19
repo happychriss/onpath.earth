@@ -6,6 +6,7 @@ export const GERMAN_FOR_ENGLISH = {
   "/about/": "/de/idee/",
   "/whats-next/": "/de/ausblick/",
   "/try/": "/de/ausprobieren/",
+  "/try/guide/": "/de/ausprobieren/anleitung/",
   "/privacy/": "/de/datenschutz/",
   "/project/": "/de/projekt/",
   "/help/": "/de/hilfe/",

@@ -48,7 +48,7 @@ EDITORIAL_STYLESHEET_URL=versioned_asset('editorial.css')
 ARCH_STYLESHEET_URL=versioned_asset('architecture.css')
 de=runpy.run_path(str(ROOT/'content_de.py'))
 icon=de['icon']
-MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/','/unter-der-haube/':'/under-the-hood/'}
+MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/ausprobieren/anleitung/':'/try/guide/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/','/unter-der-haube/':'/under-the-hood/'}
 for (de_slug,*_),(en_slug,*_) in zip(de['HELP'],HELP_EN):
     MAP['/hilfe/'+de_slug+'/']='/help/'+en_slug+'/'
 REVERSE={v:k for k,v in MAP.items()}
@@ -125,6 +125,7 @@ for path,(title,desc,sections) in ARTICLES.items():
     article(path,title,desc,sections)
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 write('/under-the-hood/',*ARCH_TITLE,architecture_page('en'))
+write('/try/guide/','Joining the test','Step by step with pictures: join the test group, confirm your participation and install OnPath from Google Play.',de['guide_page']('en'))
 write('/try/','Try it on Android','Closed test on Google Play: two steps to test OnPath on your Android phone.',de['tester_page']('en'))
 for slug,title,desc,keys,sections in HELP_EN:article('/help/'+slug+'/',title,desc,sections,True)
 cards=''.join(f'<a class="help-card" data-keywords="{keys}" href="/help/{slug}/"><h2>{title}</h2><p>{desc}</p><span aria-hidden="true">→</span></a>' for slug,title,desc,keys,_ in HELP_EN)

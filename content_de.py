@@ -840,6 +840,7 @@ TESTER={'de':dict(
  steps=[
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
+ guide_link='Hakt es? Schritt für Schritt mit Bildern →',guide_url='/ausprobieren/anleitung/',
  profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -870,6 +871,7 @@ TESTER={'de':dict(
  steps=[
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
+ guide_link='Stuck? Step by step with pictures →',guide_url='/try/guide/',
  profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
@@ -897,14 +899,14 @@ def tester_page(lang='de'):
         '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+title+'</h2><p>'+text+'</p><a class="button" href="'+tester_link(key,lang)+'">'+label+'</a>'
         +(('<figure class="tester-shot"><img src="/assets/tester/play-tester-link.webp" width="1035" height="881" loading="lazy" alt="'+T['shot_alt']+'"></figure><p class="tester-direct">'+T['direct']+' <a href="'+tester_link('play',lang)+'">'+T['direct_link']+'</a></p>') if key=='optin' else '')
         +'</div></li>'
-        for i,(title,text,key,label) in enumerate(T['steps']))+'</ol><p class="tester-stay">'+T['stay']+'</p>'
+        for i,(title,text,key,label) in enumerate(T['steps']))+'</ol><p class="tester-guide"><a class="text-link" href="'+T['guide_url']+'">'+T['guide_link']+'</a></p><p class="tester-stay">'+T['stay']+'</p>'
     switch='<details class="tester-switch"><summary>'+T['switch_h']+'</summary>'+T['switch']+'</details>'
     after='<div class="tester-after"><a class="text-link" href="'+T['after_url']+'">'+T['after_link']+'</a><p>'+T['caution']+'</p></div>'
     trust='<details><summary>'+T['before_h']+'</summary>'+''.join('<p>'+text+'</p>' for text in T['before'])+'</details>'
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
     more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
     hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><figure class="tester-shot tester-profile"><img src="/assets/tester/play-profilbild.webp" width="1080" height="170" alt="'+T['profile_alt']+'"></figure>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
@@ -921,3 +923,62 @@ page('/404/','Seite nicht gefunden','Hier geht es zurück zur Übersicht.',ph('S
 from legal_content import DE_LEGAL, DE_PRIVACY
 article('/impressum/','Anbieterangaben','Impressum','Anbieter und Kontakt für OnPath.',DE_LEGAL)
 article('/datenschutz/','Deine Daten','Datenschutzhinweise','Website und Android-App: verständlich getrennt erklärt.',DE_PRIVACY)
+# Step-by-step guide for joining the closed test (linked from the tester page). Pictures marked None are still missing.
+GUIDE={'de':dict(
+ eye='Testversion für Android',title='Anmeldung zum Test – Schritt für Schritt',
+ lead='So kommst du in die Testgruppe und zur App. Das dauert etwa fünf Minuten.',
+ key='<strong>Das Wichtigste:</strong> Nutze überall die E-Mail-Adresse, mit der du im Play Store Apps installierst. Dann gibt Google Play OnPath für dich frei.',
+ steps=[
+  ('E-Mail-Adresse im Play Store nachsehen','Öffne auf deinem Handy den Play Store und tippe oben rechts auf dein Profilbild. Oben im Fenster steht deine E-Mail-Adresse. Diese Adresse nutzt du in allen weiteren Schritten.',None,
+   [('play-profilbild.webp',1080,170,'Play Store oben: rechts das Profilbild, rot eingekreist.'),(None,0,0,'Geöffnetes Kontofenster im Play Store mit der E-Mail-Adresse')]),
+  ('Testgruppe öffnen','Öffne die Testgruppe. Oben rechts siehst du, mit welchem Konto du angemeldet bist. Tippe darauf, um die E-Mail-Adresse zu sehen.','group',
+   [(None,0,0,'Testgruppe im Browser, oben rechts das Kontobild')]),
+  ('Mit dieser E-Mail-Adresse anmelden','Steht dort eine andere Adresse, wechsle zu der aus Schritt 1. Fragt Google nach einer Anmeldung, melde dich mit genau dieser Adresse an.',None,
+   [(None,0,0,'Kontoauswahl von Google mit mehreren Adressen')]),
+  ('Gruppe beitreten','Tippe auf „Gruppe beitreten“ und bestätige. Danach bist du in der Testgruppe.',None,
+   [(None,0,0,'Knopf „Gruppe beitreten“'),(None,0,0,'Bestätigung: du bist Mitglied')]),
+  ('Teilnahme bestätigen','Öffne die Testseite von Google Play und bestätige dort, dass du testen möchtest.','optin',
+   [(None,0,0,'Google-Play-Testseite mit dem Knopf zum Bestätigen')]),
+  ('OnPath installieren','Tippe auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.',None,
+   [('play-tester-link.webp',1035,881,'Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.')])],
+ btn={'group':'Testgruppe öffnen','optin':'Teilnahme bestätigen'},
+ missing='Bild folgt',
+ na_h='Google Play sagt „App nicht verfügbar“?',
+ na='<p>Dann gehört die Testgruppe meist zu einer anderen E-Mail-Adresse als dein Play Store. So bekommst du OnPath:</p><ol><li>Sieh im Play Store nach, welche E-Mail-Adresse dort steht (Schritt 1).</li><li>Tritt mit genau dieser Adresse der Testgruppe bei (Schritte 2 bis 4).</li><li>Bestätige die Teilnahme mit derselben Adresse (Schritt 5).</li><li>Warte ein paar Minuten und öffne OnPath dann erneut bei Google Play.</li></ol><p>Hilft das nicht, schreib mir an <a href="mailto:info@onpath.earth">info@onpath.earth</a>.</p>',
+ back='← Zurück zu „OnPath für Android testen“',back_url='/ausprobieren/'),
+'en':dict(
+ eye='Android test version',title='Joining the test – step by step',
+ lead='How to join the test group and get the app. It takes about five minutes.',
+ key='<strong>The key point:</strong> Use the email address you install apps with in the Play Store, everywhere. Google Play then makes OnPath available to you.',
+ steps=[
+  ('Check your email address in the Play Store','Open the Play Store on your phone and tap your profile picture at the top right. Your email address is shown at the top of the window. Use this address in all the following steps.',None,
+   [('play-profilbild.webp',1080,170,'Top of the Play Store: the profile picture on the right, circled in red.'),(None,0,0,'Account window in the Play Store showing the email address')]),
+  ('Open the test group','Open the test group. At the top right you can see which account you are signed in with. Tap it to see the email address.','group',
+   [(None,0,0,'Test group in the browser, account picture at the top right')]),
+  ('Sign in with this email address','If a different address is shown, switch to the one from step 1. If Google asks you to sign in, use exactly this address.',None,
+   [(None,0,0,'Google account chooser with several addresses')]),
+  ('Join the group','Tap “Join group” and confirm. You are now in the test group.',None,
+   [(None,0,0,'“Join group” button'),(None,0,0,'Confirmation: you are a member')]),
+  ('Confirm your participation','Open the Google Play test page and confirm that you want to test.','optin',
+   [(None,0,0,'Google Play test page with the confirm button')]),
+  ('Install OnPath','Tap “download it on Google Play” (outlined in red in the image) and install OnPath.',None,
+   [('play-tester-link.webp',1035,881,'Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.')])],
+ btn={'group':'Open the test group','optin':'Confirm participation'},
+ missing='Picture to follow',
+ na_h='Google Play says “App not available”?',
+ na='<p>The test group is then usually linked to a different email address than your Play Store. Here is how to get OnPath:</p><ol><li>Check which email address your Play Store shows (step 1).</li><li>Join the test group with exactly that address (steps 2 to 4).</li><li>Confirm your participation with the same address (step 5).</li><li>Wait a few minutes, then open OnPath on Google Play again.</li></ol><p>If that does not help, email me at <a href="mailto:info@onpath.earth">info@onpath.earth</a>.</p>',
+ back='← Back to “Test OnPath for Android”',back_url='/try/')}
+def guide_page(lang='de'):
+    G=GUIDE[lang]
+    def pic(f,w,h,alt):
+        if f is None:return '<figure class="tester-shot guide-missing"><span>'+G['missing']+': '+alt+'</span></figure>'
+        return '<figure class="tester-shot"><img src="/assets/tester/'+f+'" width="'+str(w)+'" height="'+str(h)+'" loading="lazy" alt="'+alt+'"></figure>'
+    steps='<ol class="tester-steps" role="list">'+''.join(
+        '<li><span class="step-no" aria-hidden="true">'+str(i+1)+'</span><div><h2>'+t+'</h2><p>'+text+'</p>'
+        +(('<a class="button" href="'+tester_link(key,lang)+'">'+G['btn'][key]+'</a>') if key else '')
+        +''.join(pic(*x) for x in pics)+'</div></li>'
+        for i,(t,text,key,pics) in enumerate(G['steps']))+'</ol>'
+    na='<section class="tester-faq"><h2>'+G['na_h']+'</h2>'+G['na']+'</section>'
+    hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+G['eye']+'</p><h1>'+G['title']+'</h1><p class="lead">'+G['lead']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><p class="tester-check">'+G['key']+'</p>'+steps+na+'<p class="tester-guide"><a class="text-link" href="'+G['back_url']+'">'+G['back']+'</a></p></div></section>'
+page('/ausprobieren/anleitung/','Anmeldung zum Test','Schritt für Schritt mit Bildern: Testgruppe beitreten, Teilnahme bestätigen und OnPath aus Google Play installieren.',guide_page('de'))
