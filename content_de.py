@@ -21,7 +21,7 @@ icons={
 'phone':'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',
 'computer':'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 22h8m-4-5v5"/>',
 'heart':'<path d="M12 21S2 15 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13Z"/>'}
-icons.update({'group':'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 1.4 5 4"/>','clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','cable':'<path d="M3 4l18 4"/><path d="M12 6v4"/><rect x="6" y="10" width="12" height="9" rx="2"/><path d="M6 14h12"/>','vibrate':'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>','profile':'<path d="M3 18 8 11l4 3 4-7 5 6"/><path d="M3 21h18"/>'})
+icons.update({'group':'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 1.4 5 4"/>','clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','cable':'<path d="M3 4l18 4"/><path d="M12 6v4"/><rect x="6" y="10" width="12" height="9" rx="2"/><path d="M6 14h12"/>','vibrate':'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>','profile':'<path d="M3 18 8 11l4 3 4-7 5 6"/><path d="M3 21h18"/>','steps':'<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><path d="M14 6h7M14 9h4M14 16h7M14 19h4"/>'})
 def icon(k):return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>'
 brand='<a class="brand" href="/" aria-label="OnPath Startseite"><img src="/assets/brand.svg" alt="" width="44" height="44"><span>OnPath</span></a>'
 
@@ -840,7 +840,7 @@ TESTER={'de':dict(
  steps=[
   ('Testgruppe beitreten','Melde dich dort mit dieser E-Mail-Adresse an. Tippe auf „Gruppe beitreten“ und komm dann hierher zurück.','group','Testgruppe öffnen'),
   ('Teilnahme bestätigen und installieren','Bestätige deine Teilnahme auf der Google-Seite. Tippe danach auf „download it on Google Play“ (im Bild rot markiert) und installiere OnPath.','optin','Teilnahme bestätigen')],
- guide_link='Lieber Schritt für Schritt mit Bildern? Zur Anleitung →',guide_url='/ausprobieren/anleitung/',
+ guide_link='Schritt-für-Schritt-Anleitung',guide_sub='Mit einem Bild zu jedem Schritt',guide_url='/ausprobieren/anleitung/',
  profile_alt='Play Store oben: rechts das Profilbild, rot eingekreist.',
  shot_alt='Google-Play-Seite nach der Bestätigung: „You are a tester.“, darunter der markierte Link „download it on Google Play“.',
  direct='Seite geschlossen oder Link nicht mehr sichtbar?',direct_link='OnPath direkt bei Google Play öffnen',
@@ -871,7 +871,7 @@ TESTER={'de':dict(
  steps=[
   ('Join the test group','Sign in there with this email address. Tap “Join group”, then come back here.','group','Open the test group'),
   ('Confirm and install','Confirm your participation on the Google page. Then tap “download it on Google Play” (outlined in red in the image) and install OnPath.','optin','Confirm participation')],
- guide_link='Prefer step by step with pictures? See the guide →',guide_url='/try/guide/',
+ guide_link='Step-by-step guide',guide_sub='With a picture for every step',guide_url='/try/guide/',
  profile_alt='Top of the Play Store: the profile picture on the right, circled in red.',
  shot_alt='Google Play page after confirming: “You are a tester.”, with the link “download it on Google Play” marked below.',
  direct='Closed the page or cannot see the link?',direct_link='Open OnPath directly on Google Play',
@@ -906,7 +906,7 @@ def tester_page(lang='de'):
     faq=''.join('<details><summary>'+question+'</summary><p>'+answer+'</p></details>' for question,answer in T['faq'])
     more='<section class="tester-faq" aria-labelledby="tester-more-title"><h2 id="tester-more-title">'+T['more_h']+'</h2>'+trust+faq+'</section>'
     hero='<section class="page-hero tester-hero"><div class="wrap tester"><p class="eyebrow">'+T['eye']+'</p><h1>'+T['title']+'</h1><p class="lead">'+T['lead']+'</p><div class="tester-reassurance"><p class="tester-trust">'+T['trust']+'</p><p>'+T['reassurance']+'</p></div></div></section>'
-    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><p class="tester-guide"><a class="text-link" href="'+T['guide_url']+'">'+T['guide_link']+'</a></p>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
+    return hero+'<section class="section tester-section"><div class="wrap tester"><section aria-label="'+T['steps_label']+'"><p class="tester-check">'+T['check']+'</p><a class="tester-guide-card" href="'+T['guide_url']+'"><span class="guide-icon">'+icon('steps')+'</span><span><strong>'+T['guide_link']+'</strong><small>'+T['guide_sub']+'</small></span>'+icon('arrow')+'</a>'+steps+'</section>'+switch+after+more+'<p class="tester-thanks">'+T['thanks']+'</p></div></section>'
 from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
