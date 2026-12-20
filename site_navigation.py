@@ -15,9 +15,9 @@ def header(lang, language_switch, current_path):
     de = lang == 'de'
     home = '/de/' if de else '/'
     help_path = '/de/hilfe/' if de else '/help/'
-    labels = ('Die App', 'Vergleich', 'Routenplaner', 'Hilfe') if de else (
-        'The app', 'Compare apps', 'Route planner', 'Help')
-    paths = (home + '#so-gehts', home + '#vergleich', home + '#browser', help_path)
+    labels = ('Die App', 'Touren', 'Routenplaner', 'Hilfe') if de else (
+        'The app', 'Your tours', 'Route planner', 'Help')
+    paths = (home + '#so-gehts', home + '#touren', home + '#browser', help_path)
     links = ''.join(
         f'<a href="{path}"' + (' aria-current="page"' if current_path == help_path and path == help_path else '')
         + f'>{label}</a>' for path, label in zip(paths, labels))
@@ -34,7 +34,7 @@ def footer(lang):
     de = lang == 'de'
     groups = [
         ('OnPath nutzen', [('/de/wandern/', 'Wandern'), ('/de/radfahren/', 'Radfahren'),
-                           ('https://plan.onpath.earth/', 'Routenplaner'), ('/de/ausprobieren/', 'Android-App testen')]),
+                           ('https://plan.onpath.earth/', 'Routenplaner'), ('/de/ausprobieren/', 'Android-App testen'), ('/de/app-vergleich/', 'Navigations-Apps im Vergleich')]),
         ('Hilfe &amp; Kontakt', [('/de/hilfe/', 'Hilfe &amp; erste Schritte'),
                                 ('mailto:info@onpath.earth', 'Kontakt'), (GITHUB + '/issues', 'Fehler melden ↗')]),
         ('Das Projekt', [('/de/idee/', 'Die Idee hinter OnPath'),
@@ -42,7 +42,7 @@ def footer(lang):
                          ('/de/mitmachen/', 'OnPath mitgestalten'), (GITHUB, 'Quellcode auf GitHub ↗')]),
     ] if de else [
         ('Use OnPath', [('/hiking/', 'Hiking'), ('/cycling/', 'Cycling'),
-                        ('https://plan.onpath.earth/', 'Route planner'), ('/try/', 'Try the Android app')]),
+                        ('https://plan.onpath.earth/', 'Route planner'), ('/try/', 'Try the Android app'), ('/compare/', 'Navigation apps compared')]),
         ('Help &amp; contact', [('/help/', 'Help &amp; first steps'),
                                ('mailto:info@onpath.earth', 'Contact'), (GITHUB + '/issues', 'Report a problem ↗')]),
         ('The project', [('/about/', 'The idea behind OnPath'), ('/under-the-hood/', 'How OnPath works'),

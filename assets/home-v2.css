@@ -1,5 +1,5 @@
 /* Homepage components. One type scale, spacing rhythm and help-link treatment. */
-.home-v2{--type-body:1.125rem;--type-label:.875rem;--type-action:1rem;--deep:#2b4335;--muted:#627065;font-size:var(--type-body);line-height:1.7}
+.home-v2{--type-body:1.125rem;--type-label:.875rem;--type-action:1rem;--deep:var(--green);--muted:#627065;font-size:var(--type-body);line-height:1.7}
 .home-v2 *{box-sizing:border-box}
 .home-v2 .wrap{width:min(1220px,calc(100% - 96px));margin-inline:auto}
 .home-v2 .section,.home-v2 .app-comparison{padding-block:72px}
@@ -25,7 +25,7 @@
 .home-v2 .section-heading{display:block;max-width:none;margin-bottom:32px}
 
 /* The main actions appear in the hero and the final invitation only. */
-.home-v2 .hero{padding:48px 0 60px;overflow:hidden;background:linear-gradient(105deg,#fafaf6 45%,#f0f2e9 100%)}
+.home-v2 .hero{padding:48px 0 60px;overflow:hidden;background:linear-gradient(105deg,var(--paper) 45%,var(--sage) 100%)}
 .home-v2 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
 .home-v2 .hero-copy{padding-block:24px;min-width:0}
 .home-v2 .hero-status{display:flex;align-items:center;gap:10px;margin-bottom:24px;color:var(--green);font-size:var(--type-label);font-weight:700;line-height:1.5}
@@ -47,7 +47,7 @@
 .home-v2 .planning-step-copy{position:relative;padding-left:44px;margin-bottom:24px}
 .home-v2 .planning-step-number{position:absolute;top:2px;left:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--green);font-size:var(--type-action);font-weight:700}
 .home-v2 .planning-step-copy p{margin-top:12px}
-.home-v2 .planning-shot{margin:auto auto 0;border:2px solid #344b3b;border-radius:var(--radius-card)}
+.home-v2 .planning-shot{margin:auto auto 0;border:2px solid var(--green);border-radius:var(--radius-card)}
 .home-v2 .planning-shot img{height:280px;width:auto;max-width:100%;object-fit:contain}
 .home-v2 .planning-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:24px}
 .home-v2 .planning-footer .text-link{margin-top:0}
@@ -55,7 +55,7 @@
 .home-v2 .round-trip-intro{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:48px;align-items:center;margin-top:40px;padding:32px 40px;background:var(--sage);border-radius:var(--radius-panel)}
 .home-v2 .round-trip-intro h3{max-width:33ch}
 .home-v2 .round-trip-intro p{max-width:56ch;margin-top:16px}
-.home-v2 .round-trip-shot{width:144px;justify-self:center;border:2px solid #344b3b;border-radius:var(--radius-card)}
+.home-v2 .round-trip-shot{width:144px;justify-self:center;border:2px solid var(--green);border-radius:var(--radius-card)}
 
 /* The comparison keeps its own table controls and verified cell content. */
 .home-v2 .comparison-promise{max-width:62ch;margin-top:16px}
@@ -72,35 +72,35 @@
 .home-v2 .map-preparation-details summary{display:flex;align-items:center;min-height:48px;padding-block:10px;font-size:var(--type-action);font-weight:600;line-height:1.5;color:var(--green)}
 .home-v2 .map-preparation-details summary:after{top:50%;transform:translateY(-50%)}
 .home-v2 .map-preparation-details p{margin:0;padding-bottom:18px;font-size:var(--type-body);line-height:1.75}
-.home-v2 .outdoors-visual{display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px;background:#dce3d4;border-radius:var(--radius-panel);min-width:0}
+.home-v2 .outdoors-visual{display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px;background:var(--sage);border-radius:var(--radius-panel);min-width:0}
 .home-v2 .section-counter,.home-v2 .offline-note{font-size:var(--type-label);color:var(--green);line-height:1.6}
-.home-v2 .outdoors-phone{width:210px;border:4px solid #344b3b;border-radius:var(--radius-phone);box-shadow:var(--shadow-float)}
+.home-v2 .outdoors-phone{width:210px;border:4px solid var(--green);border-radius:var(--radius-phone);box-shadow:var(--shadow-float)}
 .home-v2 .offline-note{display:flex;align-items:center;gap:8px}
 .home-v2 .offline-note svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .home-v2 .navigation-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:center}
 .home-v2 .navigation-grid .lead{max-width:50ch;margin-top:24px}
 .home-v2 .navigation-visual{display:flex;justify-content:center;min-width:0}
 .home-v2 .navigation-visual figure{display:flex;align-items:center;gap:24px}
-.home-v2 .navigation-phone{width:150px;flex-shrink:0;border:4px solid #344b3b;border-radius:var(--radius-phone)}
+.home-v2 .navigation-phone{width:150px;flex-shrink:0;border:4px solid var(--green);border-radius:var(--radius-phone)}
 .home-v2 .navigation-visual figcaption{max-width:24ch;color:var(--text);font-size:var(--type-action);line-height:1.6}
 
 /* Three equal benefits; optional proof is an image, not another accordion. */
-.home-v2 .independence,.home-v2 .founder{background:var(--green);color:#edf0e9}
+.home-v2 .independence,.home-v2 .founder{background:var(--green);color:var(--sage)}
 .home-v2 .independence h2,.home-v2 .independence h3,.home-v2 .founder h2{color:#fff}
-.home-v2 .independence p,.home-v2 .founder p{color:#edf0e9}
-.home-v2 .independence .text-link,.home-v2 .founder .text-link{color:#fff;text-decoration-color:#8bae95}
+.home-v2 .independence p,.home-v2 .founder p{color:var(--sage)}
+.home-v2 .independence .text-link,.home-v2 .founder .text-link{color:#fff;text-decoration-color:rgba(255,255,255,.6)}
 .home-v2 .independence .text-link:hover,.home-v2 .founder .text-link:hover{text-decoration-color:#fff}
 .home-v2 .independence :is(a,button):focus-visible,.home-v2 .founder a:focus-visible{outline-color:#fff}
 .home-v2 .safety-feature h2{margin-bottom:32px}
 .home-v2 .safety-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.home-v2 .safety-benefit{min-width:0;border-top:1px solid #769a80;padding-top:24px}
+.home-v2 .safety-benefit{min-width:0;border-top:1px solid rgba(255,255,255,.4);padding-top:24px}
 .home-v2 .safety-benefit h3{min-height:2.8em}
 .home-v2 .safety-benefit p{margin-top:12px}
 .home-v2 .safety-more{margin-top:8px}
 .home-v2 .safety-more .text-link{margin-top:0}
 .home-v2 .location-preview{display:flex;gap:16px;align-items:center;margin-top:16px}
-.home-v2 .location-preview .shot-button{width:80px;flex-shrink:0;border:1px solid #a9c2ad;border-radius:var(--radius-control)}
-.home-v2 .location-preview figcaption{max-width:19ch;color:#edf0e9;font-size:var(--type-label);line-height:1.6}
+.home-v2 .location-preview .shot-button{width:80px;flex-shrink:0;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius-control)}
+.home-v2 .location-preview figcaption{max-width:19ch;color:var(--sage);font-size:var(--type-label);line-height:1.6}
 
 /* One planner description, one screenshot and one help destination. */
 .home-v2 .browser-section{background:var(--sage)}
@@ -111,7 +111,7 @@
 .home-v2 .browser-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--paper);font-size:var(--type-label);color:var(--muted)}
 .home-v2 .browser-dots{display:flex;gap:5px}
 .home-v2 .browser-dots i{width:6px;height:6px;border-radius:50%;background:#bec7b6}
-.home-v2 .route-sharing{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;margin-top:40px;padding-top:32px;border-top:1px solid #becbb8}
+.home-v2 .route-sharing{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
 .home-v2 .route-sharing h3{max-width:26ch}
 .home-v2 .route-sharing p{max-width:58ch}
 .home-v2 .founder-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:72px;max-width:1050px;align-items:center}
@@ -200,7 +200,7 @@
 .home-v2 .demo-play[hidden]{display:none}
 .home-v2 .demo-play-icon{display:grid;place-items:center;width:68px;height:68px;border:1px solid #ffffff99;border-radius:50%;background:#fafaf6;box-shadow:0 6px 24px #07170d44}
 .home-v2 .demo-play-icon svg{width:30px;height:30px;fill:var(--green)}
-.home-v2 .demo-play:hover .demo-play-icon{background:#eaf2e7}
+.home-v2 .demo-play:hover .demo-play-icon{background:var(--sage)}
 .home-v2 .demo-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .home-v2 .demo-film figcaption{max-width:76ch;margin:20px auto 0;text-align:center}
 .home-v2 .demo-duration{font-size:var(--type-label);line-height:1.6;color:var(--green);font-weight:600}

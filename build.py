@@ -42,13 +42,14 @@ def versioned_asset(filename):
 STYLESHEET_URL=versioned_asset('style.css')
 SCRIPT_URL=versioned_asset('app.js')
 HOME_STYLESHEET_URL=versioned_asset('home-v2.css')
+TOUR_STYLESHEET_URL=versioned_asset('tour-overview.css')
 COMPARISON_STYLESHEET_URL=versioned_asset('app-comparison.css')
 COMPARISON_SCRIPT_URL=versioned_asset('app-comparison.js')
 EDITORIAL_STYLESHEET_URL=versioned_asset('editorial.css')
 ARCH_STYLESHEET_URL=versioned_asset('architecture.css')
 de=runpy.run_path(str(ROOT/'content_de.py'))
 icon=de['icon']
-MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/ausprobieren/anleitung/':'/try/guide/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/','/unter-der-haube/':'/under-the-hood/'}
+MAP={'/':'/','/wandern/':'/hiking/','/radfahren/':'/cycling/','/idee/':'/about/','/ausblick/':'/whats-next/','/ausprobieren/':'/try/','/ausprobieren/anleitung/':'/try/guide/','/datenschutz/':'/privacy/','/projekt/':'/project/','/hilfe/':'/help/','/impressum/':'/legal/','/404/':'/404/','/mitmachen/':'/contribute/','/unter-der-haube/':'/under-the-hood/','/app-vergleich/':'/compare/'}
 for (de_slug,*_),(en_slug,*_) in zip(de['HELP'],HELP_EN):
     MAP['/hilfe/'+de_slug+'/']='/help/'+en_slug+'/'
 REVERSE={v:k for k,v in MAP.items()}
@@ -95,8 +96,8 @@ def write(path,title,desc,body,lang='en',original=None):
     head+=f'<link rel="stylesheet" href="{EDITORIAL_STYLESHEET_URL}">'
     if path in ('/unter-der-haube/','/under-the-hood/'):
         head+=f'<link rel="stylesheet" href="{ARCH_STYLESHEET_URL}">'
-    if path=='/':
-        head+=f'<link rel="stylesheet" href="{HOME_STYLESHEET_URL}"><link rel="stylesheet" href="{COMPARISON_STYLESHEET_URL}"><script src="{COMPARISON_SCRIPT_URL}" defer></script>'
+    if path in ('/','/app-vergleich/','/compare/'):
+        head+=f'<link rel="stylesheet" href="{TOUR_STYLESHEET_URL}"><link rel="stylesheet" href="{HOME_STYLESHEET_URL}"><link rel="stylesheet" href="{COMPARISON_STYLESHEET_URL}"><script src="{COMPARISON_SCRIPT_URL}" defer></script>'
     for code,p in [('en',en),('x-default',en)] if en in ENGLISH_ONLY else [('en',en),('de','/de'+depath),('x-default',en)]:
         head+=f'<link rel="alternate" hreflang="{code}" href="{CFG["origin"]}{p}">'
     if not release:head+='<meta name="robots" content="noindex,nofollow">'
@@ -133,6 +134,12 @@ write('/help/','Help & first steps','Short, practical guides for planning, navig
 home=de['new_home']('en')
 write('/','Your route. Made simple.','Plan and follow cycling and hiking routes, change the plan and keep your own files.',home)
 write('/404/','Page not found','Find your way back to OnPath.',intro('This path ends here.','Use the home page or help to find your way back.')+'<section class="section"><div class="wrap actions"><a class="button" href="/">Home</a><a class="text-link" href="/help/">Help →</a></div></section>')
+for comparison_lang, comparison_path, comparison_title, comparison_desc in [
+    ('de', '/app-vergleich/', 'Navigations-Apps im Vergleich', 'Kostenlose Android-Apps fürs Wandern und Radfahren: Funktionen, Grenzen und Quellen.'),
+    ('en', '/compare/', 'Navigation apps compared', 'Free Android apps for hiking and cycling: features, limitations and sources.')]:
+    comparison_body=(ROOT/f'comparison_{comparison_lang}.html').read_text()
+    comparison_intro=intro(comparison_title,comparison_desc)
+    write(comparison_path,comparison_title,comparison_desc,comparison_intro+'<div class="home-v2">'+comparison_body+'</div>',comparison_lang)
 write_language_routes()
 (OUT/'404.html').write_text((OUT/'404/index.html').read_text())
 (OUT/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+CFG['origin'].rstrip('/')+'/sitemap.xml\n' if release else 'Disallow: /\n'))

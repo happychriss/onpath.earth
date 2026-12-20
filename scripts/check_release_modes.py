@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 with tempfile.TemporaryDirectory(prefix='onpath-release-check-') as folder:
     work=Path(folder)
-    for source in [*ROOT.glob('*.py'),*ROOT.glob('home_*.html'),ROOT/'site-config.json']:
+    for source in [*ROOT.glob('*.py'),*ROOT.glob('*.html'),ROOT/'site-config.json']:
         shutil.copy2(source,work/source.name)
     (work/'assets').symlink_to(ROOT/'assets',target_is_directory=True)
     (work/'scripts').mkdir()

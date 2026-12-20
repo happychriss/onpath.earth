@@ -12,6 +12,7 @@ export const GERMAN_FOR_ENGLISH = {
   "/help/": "/de/hilfe/",
   "/legal/": "/de/impressum/",
   "/contribute/": "/de/mitmachen/",
+  "/compare/": "/de/app-vergleich/",
   "/help/getting-started/": "/de/hilfe/erste-schritte/",
   "/help/offline/": "/de/hilfe/offline/",
   "/help/planning/": "/de/hilfe/route-planen/",
