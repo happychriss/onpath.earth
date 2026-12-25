@@ -44,7 +44,7 @@ BLOCKS = [
      'All built map areas in version folders, plus status files written by the build job.',
      'A fit for serving the same map files repeatedly; storage and request costs still need to be budgeted.'),
     ('Cloud Run Jobs', 'Google runs a container until it is done, then stops; you pay per second.',
-     'One run builds one map area (about 40 × 40 km) with 4 CPUs and 16 GB memory; many run in parallel.',
+     'One run builds one map area (about 25 × 25 km in Central Europe) with 4 CPUs and 16 GB memory; many run in parallel.',
      'Computing resources are used for each build rather than a continuously running build machine. Storage and other service costs remain between builds.'),
     ('Cloud Storage bucket', 'Google’s file storage, in the same region as the build job.',
      'The raw data: OpenStreetMap extracts and the water and Natural Earth sources the map build needs.',

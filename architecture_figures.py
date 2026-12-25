@@ -79,7 +79,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 
 <text x="620" y="256" font-size="15" font-weight="800">R2: map areas</text>
 <g font-size="12" fill="var(--mut)">
-<text x="620" y="278">Per area (≈ 40 × 40 km):</text>
+<text x="620" y="278">Per area (≈ 25 × 25 km):</text>
 <text x="620" y="295">base map (PMTiles), terrain,</text>
 <text x="620" y="312">contours, paths, POIs</text>
 <text x="620" y="335">version folders, immutable;</text>
