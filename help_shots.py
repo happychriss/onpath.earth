@@ -226,9 +226,6 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
 
 IMAGES.update({
     'erster-start': ('A05-handy-erster-start-erster-schritt-de.png', None, 'Der erste Start: gleich der erste fehlende Schritt, hier der Standort.', 'The first start: straight to the first missing step, here location access.'),
-    'karte-laden': ('D14-handy-kartenfenster-im-hintergrund-laden-de.png', None, 'Die Karte deiner Gegend lädt. Mit „OK“ planst du weiter.', 'The map of your area is loading. Tap “OK” and keep planning.'),
-    'zeichen-orange': ('D15-handy-zeichen-oben-rechts-orange-de.png', 'D15-handy-zeichen-oben-rechts-orange-en.png', 'Oben rechts steht, was für die Route gerade lädt.', 'The top right says what is loading for the route.'),
-    'zeichen-gruen': (None, 'D16-handy-zeichen-oben-rechts-gruen-en.png', 'Oben rechts: Grün, wenn alles für die Route auf dem Handy ist.', 'Top right: green when everything for the route is on your phone.'),
     'web-routen-folgen': ('B16-web-aktivitaet-wanderrouten-folgen-de.png', 'B16-web-aktivitaet-wanderrouten-folgen-en.png', 'Im Planer bei der Aktivität: „Wanderrouten folgen“ mit Weniger, Standard oder Mehr.', 'In the planner, next to the activity: how closely to follow signed hiking routes.'),
 })
 
@@ -365,26 +362,8 @@ ARTICLE_SHOTS = {
 def article_pictures(lang, path, index):
     return figures(lang, ARTICLE_SHOTS.get(lang, {}).get((path,index), []))
 
-# 0.18.17 (2026-12-03): map loading in the background, the sign top right, the planner's marked-routes setting
-for _lang, _off, _plan in (('de', 'offline', 'route-planen'), ('en', 'offline', 'planning')):
-    assert (_off, 1) not in SHOTS[_lang] and (_plan, 4) not in SHOTS[_lang]
-    SHOTS[_lang][(_off, 1)] = ['karte-laden', 'zeichen-orange', 'zeichen-gruen']
+# 0.18.17 (2026-12-03): the planner's marked-routes setting
+for _lang, _plan in (('de', 'route-planen'), ('en', 'planning')):
+    assert (_plan, 4) not in SHOTS[_lang]
     SHOTS[_lang][(_plan, 4)] = ['web-routen-folgen']
 
-# 0.18.18 (2026-12-04): the box before „Los geht’s“ with its bar, the offline sign in the navigation, privacy by activity
-# (pictures from the app's screenshot tests on main: StartBoxProgress*, NavOfflineSign*, PrivacyByAction*, routesMapRows)
-IMAGES.update({
-    'startbox-laden': ('P18-startbox-laden-de.png', 'P18-startbox-laden-en.png',
-                       'Vor dem Start, während die Karten laden: wie weit sie sind, und deine Wahl zwischen Losgehen und Warten.',
-                       'Before the start, while the maps load: how far they are, and your choice between going and waiting.'),
-    'navi-offline': ('P18-navi-offline-laedt-de.png', 'P18-navi-offline-laedt-en.png',
-                     'In der Navigation: das Offline-Zeichen unten links über dem Maßstab, solange Karten laden.',
-                     'In the navigation: the offline sign at the bottom left above the scale while maps load.'),
-    'datenschutz-app': ('P18-datenschutz-taetigkeit-de.png', 'P18-datenschutz-taetigkeit-en.png',
-                        'Einstellungen → Datenschutz: was du tust und welche Daten dafür gebraucht werden.',
-                        'Settings → Privacy: what you do and which data it needs.'),
-})
-for _lang, _off in (('de', 'offline'), ('en', 'offline')):
-    SHOTS[_lang][(_off, 1)] = SHOTS[_lang][(_off, 1)] + ['startbox-laden', 'navi-offline']
-SHOTS['de'][('offline', 3)] = SHOTS['de'].get(('offline', 3), []) + ['datenschutz-app']
-SHOTS['en'][('offline', 2)] = SHOTS['en'].get(('offline', 2), []) + ['datenschutz-app']
