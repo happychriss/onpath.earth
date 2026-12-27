@@ -138,7 +138,7 @@ HELP_EN = [('getting-started',
     'profile and notes as in the app. “3D” shows the route in the terrain, “▶ Fly along” flies it.</li><li>Click “Share” and scan the QR code with your phone camera. The route '
     'opens in OnPath.</li><li>Let the phone download the maps for the route before you head out without '
     'reception.</li></ol>'
-    '<p>From a GPX file the planner makes a plan that follows the track. At the top right you can show or hide the '
+    '<p>From a GPX file the planner makes a plan that follows the track. With the eye at the top you can show or hide the '
     '“GPX track” and the “Planned route”; where the track leaves the planned route, it turns red. The plan says how '
     'closely the two match, for example “The planned route follows the track for 94%.”, with the deviations listed '
     'below. Click one to see it on the map.</p>[[shots:web-gpx]]'
