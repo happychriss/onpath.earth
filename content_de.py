@@ -435,9 +435,8 @@ HELP = [('erste-schritte',
     'Test bei Google Play. Du trittst der Testgruppe bei, bestätigst deine Teilnahme und installierst OnPath dann aus Google Play. Die '
     'zwei Schritte stehen unter <a href="/ausprobieren/">OnPath für Android testen</a>.</p>'),
    ('Zu Hause vorbereiten',
-    '<ol><li>Öffne OnPath mit Internetverbindung, möglichst im WLAN.</li><li>Beim ersten Start zeigt OnPath gleich, '
-    'was am Handy noch fehlt, zuerst den Standort. Dort steht: „Standort und Touren bleiben auf deinem Handy, außer du teilst sie '
-    'oder planst am Computer.“ Erlaube den Standort für Navigation und Aufzeichnung. Die Karte deiner Gegend '
+    '<ol><li>Öffne OnPath mit Internetverbindung, möglichst im WLAN.</li><li>Beim ersten Start begrüßt dich OnPath und richtet dann mit dir das Handy ein, zuerst den Standort. '
+    'Dein genauer Standort und deine Touren bleiben auf deinem Handy; du entscheidest, was du teilst. Erlaube den Standort für Navigation und Aufzeichnung. Die Karte deiner Gegend '
     'lädt danach von selbst.</li><li>Plane deine Strecke. OnPath lädt die nötigen Karten und die Orts- und '
     'Adressdatenbank automatisch herunter.</li><li>Lass den Download vollständig abschließen. Prüfe unter '
     'Einstellungen → Offline-Karten, ob die Gebiete bereit sind.</li></ol><p>Beim ersten Laden kann ein neues Gebiet '
@@ -451,7 +450,7 @@ HELP = [('erste-schritte',
    ('Los geht’s',
     '<p>Tippe auf „Los geht’s“. OnPath führt dich los und zeichnet deine Tour auf. Einen noch nicht gespeicherten Plan '
     'legt es dabei unter „Meine Touren“ → „Geplant“ ab; eine gespeicherte Tour bleibt so, wie du sie gespeichert hast.</p><p>Unterwegs ist die Leiste unten gegen Tippen in der Tasche gesperrt: Halte „Anhalten“ '
-    'oder „Planen“ etwa eine Sekunde gedrückt, bis sich der Knopf füllt. Danach bleibt die Leiste 20 Sekunden offen. '
+    'oder „Planen“ eine halbe Sekunde gedrückt, bis sich der Knopf füllt. Danach bleibt die Leiste 20 Sekunden offen. '
     'Wie lange du halten musst, stellst du unter Einstellungen → Navigation ein.</p>')]),
  ('offline',
   'Ohne Netz unterwegs',
@@ -471,25 +470,24 @@ HELP = [('erste-schritte',
     'Standort eingeschaltet und teste Suche sowie eine kleine Routenänderung.</li></ol><p>Bereits geladene Gebiete '
     'bleiben auf dem Handy. Führt ein Abstecher darüber hinaus, brauchst du zum Nachladen wieder Internet. Auch der '
     'erste Download muss abgeschlossen sein, bevor du ohne Netz startest.</p>'
-    '<p>Dauert das Laden einer Karte länger, tippe auf „Im Hintergrund laden“. Das Fenster schließt sich, der Download '
-    'läuft weiter. Oben rechts zeigt ein Zeichen den Stand: orange, solange die Karte lädt, danach kurz grün. Ein Tipp '
-    'auf das orange Zeichen zeigt, wie weit der Download ist. Ab etwa 300 MB fragt OnPath einmal, bevor es lädt.</p>'
+    '<p>Dauert das Laden einer Karte länger, tippe auf „OK“ und plane weiter. Der Download läuft dabei. Oben rechts '
+    'steht, was gerade lädt und wie viel, etwa „Route lädt · 8 von 23 MB“, danach „Umgebung lädt“. Ein Tipp darauf zeigt '
+    'das Fenster wieder. Ist alles da, steht dort „Offline verfügbar“. Ab etwa 300 MB fragt OnPath einmal, bevor es lädt.</p>'
     '<p>Vor dem Losgehen prüft OnPath, ob die Karten der Route und ihrer Umgebung da sind – 10 km zu Fuß, 20 km mit '
-    'dem Rad. Fehlt etwas, steht dort: „Es sind noch nicht alle Karten für die Route geladen.“ Lädt OnPath sie gerade, zeigt '
-    'ein Balken darunter den Stand, zum Beispiel „3 von 7 Kartenbereichen · noch etwa 2 Minuten“. Ohne Netz steht dort, '
-    'wie viel schon da ist: „Offline: 5 von 7 Karten da, der Rest kommt mit Netz.“ Du kannst trotzdem mit '
-    '„Los geht’s“ starten.</p>'
+    'dem Rad. Fehlt etwas, steht dort „Karten noch nicht vollständig“, mit Balken, Größe und Restzeit, solange sie laden. '
+    'Du hast die Wahl:</p><ul><li><b>„Mit Kartenlücken los“:</b> Du startest sofort. Fehlende Karten laden unterwegs weiter, '
+    'solange du Netz hast, und erscheinen von selbst.</li><li><b>„Auf Karten warten“:</b> Du bleibst im Plan. OnPath meldet '
+    '„Karten vollständig“, dann startest du mit „Los geht’s“.</li></ul><p>Für eine Tour ohne Empfang warte, bis alles geladen ist.</p>'
     '<p>In der Navigation steht das Offline-Zeichen unten links über dem Maßstab, mit denselben Wörtern wie im Plan: '
-    '„Offline verfügbar“, „Offline: lädt …“ in Orange oder „Offline: unvollständig“.</p>'),
+    '„Offline verfügbar“, „Offline: lädt …“ oder „Offline: unvollständig“.</p>'),
    ('Wenn ein Gebiet fehlt',
     '<p>Ein neues Gebiet benötigt Internet. Beim ersten Abruf kann die Bereitstellung einige Minuten dauern. Starte '
     'die Vorbereitung deshalb zu Hause. Sind nur Teile geladen, ist noch nicht alles offline verfügbar.</p>'),
    ('Was Internet braucht',
     '<p>Neue Karten, App-Updates und zusätzliche Online-Suchergebnisse benötigen eine Verbindung. Wenn du einen Ort in '
     'Google Maps öffnest, gelten außerdem dessen Offline-Möglichkeiten und Datenverbindungen.</p>'
-    '<p>Was dabei wohin geht, zeigt die App unter Einstellungen → Datenschutz, nach Tätigkeit geordnet: was von selbst '
-    'geschieht, etwa Karten und Routendaten laden, und was nur, wenn du es auslöst, etwa Online suchen, Mit dem Browser '
-    'verbinden oder Standort teilen. Ein Tipp auf eine Zeile sagt, wann es geschieht. '
+    '<p>Welche Daten dafür gebraucht werden, steht in der App unter Einstellungen → Datenschutz: ein kurzer Absatz zu allem, '
+    'was du tust, etwa Karten nutzen, Orte suchen oder den Standort teilen. '
     '<a href="/datenschutz/">Mehr zum Datenschutz</a>.</p>')]),
  ('route-planen',
   'Eine eigene Route planen',
@@ -514,7 +512,8 @@ HELP = [('erste-schritte',
     'Im Browserplaner fragt OnPath vorher „Plan speichern?“, wenn der offene Plan Änderungen hat; mit „Verwerfen“ kommt er in den Papierkorb. „Rückgängig“ beginnt neu, sobald du '
     'eine Tour, einen Tag oder einen Link öffnest.</p>'),
    ('Die Strecke ansehen',
-    '<p>Ziehe das Plan-Fenster nach oben, um Höhenprofil, Wegarten und Untergrund anzusehen. Oben rechts zeigt „Offline '
+    '<p>Ziehe das Plan-Fenster nach oben, um Höhenprofil, Wegarten und Untergrund anzusehen. Im Profil siehst du Start, '
+    'Stopps und Ziel; je kräftiger das Grün, desto steiler. Oben rechts zeigt „Offline '
     'verfügbar“, wenn alles für die Strecke auf dem Handy ist. Die Hinweiszeile macht '
     'dich je nach Aktivität auf steile Abschnitte, Schiebestrecken, Treppen, anspruchsvollere Wanderabschnitte, '
     'Fähren, Baustellen, Wasserquerungen und bestimmte Hindernisse für Räder aufmerksam. Tippe auf einen Hinweis, um '
@@ -570,7 +569,7 @@ HELP = [('erste-schritte',
     '<p>Einmal verbinden – dann sind deine geplanten Touren im Browser und auf dem Handy, in beide Richtungen.</p>'
     '<h3>Verbinden</h3><ol><li>Im Browser: Klicke oben rechts auf „Handy verbinden“ und im Fenster noch einmal auf „Handy '
     'verbinden“. Ein QR-Code erscheint.</li><li>Auf dem Handy: Öffne OnPath, tippe auf ☰ → „Meine Touren“ und ganz oben '
-    'auf „Browser verbinden“ (auch unter Einstellungen), dann auf „Kamera öffnen“ und scanne den Code.</li><li>OnPath zeigt sechs Prüfziffern. Stimmen sie mit denen im Browser '
+    'auf „Mit Browser verbinden“ (auch unter Einstellungen), dann auf „Kamera öffnen“ und scanne den Code.</li><li>OnPath zeigt sechs Prüfziffern. Stimmen sie mit denen im Browser '
     'überein, tippe auf „Verbinden“. Danach bist du wieder in „Meine Touren“.</li></ol><p>Scanne den Code mit OnPath, nicht mit der Kamera-App des '
     'Handys – die öffnet ihn im Browser. Öffnet sich trotzdem der Browser: Android-Einstellungen → Apps → OnPath → '
     '„Standardmäßig öffnen“ → „Unterstützte Links öffnen“ einschalten.</p>[[shots:web-koppeln,app-koppeln]]'
@@ -583,8 +582,7 @@ HELP = [('erste-schritte',
     '<p>OnPath verwaltet für Browser und Handy zusammen bis zu 500 geplante Touren, importierte GPX-Tracks eingeschlossen. '
     'Aufgezeichnete Touren zählen nicht mit. Sind es beim Verbinden mehr, sagt OnPath, wie viele du vorher löschen musst.</p>'
     '<p>Wurde dieselbe Tour auf beiden Geräten geändert, bleiben beide Fassungen erhalten, eine davon mit dem Zusatz „(Kopie)“. '
-    'Löschst du eine geplante Tour im Browser, kommt sie auf dem Handy in den Papierkorb. Löschst du sie auf dem Handy, '
-    'verschwindet sie auch im Browser.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
+    'Löschst du eine geplante Tour auf einem Gerät, kommt sie auf dem anderen in den Papierkorb.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
     '<h3>Trennen</h3><p>Im Browser: Klicke oben rechts auf dein Handy und im Fenster unten auf „Trennen“. Oder in der '
     'App: Einstellungen → Browser-Abgleich → „Trennen“. Deine geplanten Touren bleiben auf beiden Geräten.</p>[[shots:app-trennen]]'
     '<p>Ende-zu-Ende verschlüsselt, ohne Konto. Gib den QR-Code nicht weiter – wer ihn scannt, sieht deine '
@@ -609,7 +607,7 @@ HELP = [('erste-schritte',
     'Ein Tipp auf „Weiter geht’s“ bringt dich zurück in die Navigation. Von selbst wechselt OnPath nicht.</p>'),
    ('Du bist von der Route abgewichen',
     '<p>OnPath zeigt zuerst die Karte „Abseits der Route“ und sucht einen Rückweg. Dann fragt es, auch per Ansage: '
-    '„Neue Route“ oder „Original behalten“. Würde die neue Route einen Stopp '
+    '„Neue Route“ oder „Original behalten“. Die Karte zeigt dabei, wo die neue Route von der alten abweicht. Würde die neue Route einen Stopp '
     'auslassen, fragt OnPath: über den Stopp oder ihn auslassen.</p>'
     '<p>Möchtest du nicht gefragt werden, schalte unter Einstellungen → Navigation „Abseits der Route automatisch neu '
     'planen“ ein. Der Schalter ist aus, bis du ihn einschaltest, und wirkt nur zusammen mit „Warnung abseits der Route“. '
@@ -621,9 +619,10 @@ HELP = [('erste-schritte',
   [('In OnPath suchen',
     '<p>Gib einen Ortsnamen oder eine Adresse ein. OnPath durchsucht die eigene Orts- und Adressdatenbank auf deinem '
     'Handy. Sie wird automatisch mit den Karten geladen und enthält unter anderem Straßen mit Hausnummern, Dörfer, '
-    'Hütten, Gipfel und Bahnhöfe.</p><p>Diese Suche funktioniert in vollständig geladenen Gebieten ohne Netz. Mit '
-    'Internet kommen zusätzliche Online-Ergebnisse hinzu. Außerhalb der geladenen Gebiete brauchst du Internet zum '
-    'Nachladen; nicht jeder Ort oder jede Hausnummer ist erfasst.</p><p>Unter der Suche helfen Filter, etwa „Essen“ oder „Schlafen“ für Hütten, Biwaks und Campingplätze. Hotels findest du über die Online-Suche.</p>'),
+    'Hütten, Gipfel und Bahnhöfe.</p><p>Diese Suche funktioniert in vollständig geladenen Gebieten ohne Netz. Mit Internet kommen Ergebnisse aus unserer eigenen Online-Suche dazu. Der beste Treffer steht oben, egal woher er kommt. Außerhalb der geladenen Gebiete brauchst du Internet zum '
+    'Nachladen; nicht jeder Ort oder jede Hausnummer ist erfasst.</p><p><b>Tippfehler sind kein Problem:</b> „Bozn“ findet Bozen.</p><p><b>Sag, was du suchst:</b> „Hütte“, „Seilbahn“ oder „Bahnhof“ '
+    'zeigt die nächsten in deiner Nähe. Mit einem Ort dazu, etwa „Bahnhof Marling“, sucht OnPath dort.</p><p>Orte, die du schon '
+    'gewählt hast, und deine Favoriten findest du beim Tippen wieder, auch offline.</p><p>Unter der Suche helfen Filter, etwa „Essen“ oder „Schlafen“ für Hütten, Biwaks und Campingplätze. Hotels findest du über die Online-Suche.</p>'),
    ('Einen Ort aus Google Maps übernehmen',
     '<p>Findest du einen Ort in OnPath nicht, etwa ein Hotel oder ein Geschäft, such ihn in Google Maps und hol ihn von dort in die App.</p>'
     '<ol><li>Tippe in der OnPath-Suche auf „Google Maps ↗“ über der Tastatur, oder öffne Google Maps direkt.</li><li>Such den Ort in Google Maps und öffne ihn.</li><li>Tippe auf „Teilen“ und wähle OnPath.</li><li>Prüfe den '
@@ -716,17 +715,16 @@ HELP = [('erste-schritte',
   'Abzweigungen, Ankunftszeit und das Ende deiner Tour.',
   'Navigation Vibration links rechts Zeit Sperrbildschirm Aufzeichnung',
   [('Abzweigungen erkennen',
-    '<p>OnPath zeigt die nächste Abzweigung und gibt an entscheidenden Stellen Hinweise. Die Sprachansagen nennen '
+    '<p>OnPath zeigt die nächste Abzweigung oben und als Pfeil auf der Route und gibt an entscheidenden Stellen Hinweise. Die Sprachansagen nennen '
     'die Richtung und, wo die Karte ihn kennt, den Namen der Straße oder des Wegs, etwa „In 100 Metern rechts in die '
     'Laurinstraße.“ Ohne Namen nennen sie den Wegtyp oder nur die Richtung. Mit dem Rad sagt OnPath an Kreuzungen, '
-    'über die du geradeaus fährst, „Kreuzung überqueren, dann noch 2 km weiter.“, zu Fuß an einzelnen Abzweigen „Geradeaus.“ Die Stimme kommt von deinem Handy und '
-    'funktioniert mit einer installierten Offline-Stimme ohne Netz.</p><p>Unter Einstellungen → Navigation → „Hinweise entlang '
+    'über die du geradeaus fährst, „Kreuzung überqueren, dann noch 2 km weiter.“, zu Fuß an einzelnen Abzweigen „Geradeaus.“ Die Stimme kommt von deinem Handy und funktioniert mit einer installierten Offline-Stimme ohne Netz.</p><p>Bist du noch weit vom Start weg, '
+    'fragt OnPath „Zum Start hinführen?“. Mit „Hinführen“ zeigt es dir den Weg dorthin.</p><p>Unter Einstellungen → Navigation → „Hinweise entlang '
     'der Route“ wählst du bei „Hinweise an Abzweigungen“ Aus, Vibration oder Stimme. Mit „Stimme testen“ hörst du sie vorher. Bei Vibration steht '
     'ein Impuls für links, zwei für rechts. Wie gut du sie spürst, '
     'hängt vom Handy und davon ab, wo du es trägst. Probiere beides auf einer bekannten Strecke aus.</p>'),
    ('Ein Blick auf den Sperrbildschirm',
-    '<p>Die OnPath-Benachrichtigung zeigt die nächste Abzweigung und die geschätzte Ankunftszeit. Am Fahrrad zeigt die '
-    'Ruheanzeige vor allem Richtung, Entfernung und Ankunft; vor der Abzweigung erscheint wieder die Karte. Die '
+    '<p>Die OnPath-Benachrichtigung zeigt die nächste Abzweigung und die geschätzte Ankunftszeit. Am Fahrrad zeigt die Ruheanzeige groß Richtung, Entfernung, Restzeit, Ankunft und die Höhenmeter, die noch kommen; vor der Abzweigung erscheint wieder die Karte. Die '
     'Hinweise an Abzweigungen stellst du unter Einstellungen → Navigation ein.</p>'),
    ('Die Zeit passt sich deinem Tempo an',
     '<p>Zu Beginn nutzt OnPath deine Fitness-Einstellung. Nach ungefähr 15 Minuten und einem Kilometer berücksichtigt '
@@ -820,6 +818,7 @@ article('/ausblick/','Heute & als Nächstes','OnPath wächst mit deinen Touren.'
 ('Neu: Sprachansagen','<p><span class="tag">In der App</span></p><p>Abbiegehinweise hören, ohne aufs Display zu schauen: OnPath sagt kurz und rechtzeitig an, wo es langgeht – nur dort, wo du dich vertun könntest. Die Stimme kommt vom Handy selbst und braucht kein Netz.</p>'),
 ('Neu: Browser und Handy verbinden','<p><span class="tag">Verfügbar</span></p><p>Einmal mit der OnPath-App den Code auf dem Computerbildschirm scannen: Danach sind deine geplanten Touren auf beiden Geräten – verschlüsselt und ohne OnPath-Konto. Die Verbindung lässt sich jederzeit wieder trennen. <a href="/hilfe/route-planen/#koppeln">So verbindest du →</a></p>'),
 ('Neu: Standort teilen','<p><span class="tag">In der App</span></p><p>Unterwegs schickst du einen Link, und wer ihn öffnet, sieht im Browser, wo du gerade bist – zum Beispiel die Familie zu Hause. Verschlüsselt, nur in eine Richtung und nur, solange du teilst. <a href="/hilfe/standort-teilen/">So teilst du deinen Standort →</a></p>'),
+('Neu: unsere eigene Ortssuche','<p><span class="tag">In App und Planer</span></p><p>Orte, Hütten, Bahnhöfe und Adressen findest du jetzt über unsere eigene Suche. Sie versteht Tippfehler und Wörter wie „Hütte“ oder „Seilbahn“. Wir können sie selbst pflegen und hoffen, dass sie so mit der Zeit immer besser wird. In geladenen Gebieten sucht dein Handy weiterhin auch ohne Netz. <a href="/hilfe/orte/">So findest du Orte →</a></p>'),
 ('Der Kern bleibt frei','<p>Die wichtigsten Funktionen bleiben kostenlos nutzbar und brauchen kein OnPath-Konto: Routen auf dem Handy planen, navigieren, aufzeichnen, mit geladenen Karten offline umplanen und Browser und Handy verbinden. OnPath ist Open Source. Der App-Code ist öffentlich, und deine Touren kannst du als Dateien sichern und in anderen Apps nutzen.</p>'),
 ('Spätere Beiträge: Kosten, Arbeit und Spende','<p>Karten bereitzustellen und die App weiterzuentwickeln kostet Geld und Zeit. Spätere kostenpflichtige Zusatzangebote sollen das Projekt tragen. Ein solches Extra kann zum Beispiel ein Konto sein, das deine Touren sichert. Das Verbinden von Browser und Handy bleibt kostenlos und ohne Konto.</p><ul><li>Ein Teil soll die laufenden Kosten decken, zum Beispiel für Kartenbereitstellung und Betrieb.</li><li>Ein Teil soll meine Entwicklungsarbeit vergüten.</li><li>Ein Teil soll an eine Hilfsorganisation gespendet werden.</li></ul><p>OnPath ist nicht als gewinnorientiertes Geschäftsmodell gedacht. Es soll sich fair tragen und zugleich etwas weitergeben.</p>'),
 ('Die Aufteilung soll nachvollziehbar sein','<p>Vorgesehen ist eine offene Übersicht: Einnahmen, Gebühren, Betriebskosten, mein Anteil und die tatsächlich geleisteten Spenden. So soll sichtbar werden, wohin das Geld geht.</p><p>Preise, Anteile, Hilfsorganisation, genauer Leistungsumfang und Zahlungsweg stehen noch nicht fest. Es gibt hier noch kein bestellbares Bezahlangebot.</p>')])
@@ -908,7 +907,7 @@ from architecture_content import architecture_page, TITLE as ARCH_TITLE
 page('/unter-der-haube/',*ARCH_TITLE,architecture_page('de'))
 page('/ausprobieren/','Für Android testen','Im geschlossenen Test bei Google Play: in zwei Schritten OnPath auf deinem Android-Handy testen.',tester_page('de'))
 article('/projekt/','Projektinformationen','Offen entwickelt. Klar beschrieben.','OnPath ist ein unabhängiges Projekt von Christian Neuhaus.',[
-('Stand dieser Seite','<p>Stand: 12. Dezember 2026, abgeglichen mit der App-Version 0.18.20 und dem Planer auf plan.onpath.earth.</p><p>Aktuell läuft der geschlossene Test bei Google Play: <a href="/ausprobieren/">So machst du mit</a>.</p>'),
+('Stand dieser Seite','<p>Stand: 28. Dezember 2026, abgeglichen mit der App-Version 0.18.25 und dem Planer auf plan.onpath.earth.</p><p>Aktuell läuft der geschlossene Test bei Google Play: <a href="/ausprobieren/">So machst du mit</a>.</p>'),
 ('Vom ersten Test zum öffentlichen Start','<p><b>Persönliche Einladungen – abgeschlossen.</b> Einzelne Wanderer und Radfahrer haben OnPath mit persönlicher Einladung getestet.</p><p><b>Geschlossene Testgruppe – jetzt.</b> Eine größere Gruppe testet OnPath über Google Play. <a href="/ausprobieren/">So machst du mit</a>.</p><p><b>Öffentlicher Start – später.</b> Nach den Tests soll OnPath regulär über Google Play verfügbar werden. Die Testgruppe ist dann nicht mehr nötig.</p>'),
 ('Bildnachweis','<p>Foto auf der Startseite: Christian Neuhaus, bei Vellau (Südtirol). Porträt: Christian Neuhaus, privat. Keine KI-generierten Fotos.</p><p>Die Bildschirmbilder sind echte Aufnahmen der App (mit simulierter Fahrt) und des Planers.</p>'),
 ('Quellcode und Karten','<p>Wie App, Planer und Karten zusammenspielen, zeigt die Seite <a href="/unter-der-haube/">Under the hood</a> (auf Englisch).</p><p><a href="'+GITHUB+'">OnPath auf GitHub</a> · Apache 2.0. Karten und Suche: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, Daten unter ODbL; Orte der Suche auch von der Overture Maps Foundation. <a href="https://github.com/happychriss/OnPath/blob/main/DATA-LICENSE.md">Wie wir daraus Karten und Suchindex bauen</a>, steht offen auf GitHub; die Dateien geben wir auf Anfrage heraus. Kartenschema: <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routenberechnung: <a href="https://github.com/abrensch/brouter">BRouter</a>.</p>'),

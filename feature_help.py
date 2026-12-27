@@ -3,25 +3,25 @@
 HELP_DE = [
     (
         'rundtouren', 'Eine passende Rundtour finden',
-        'Startpunkt wählen, Wünsche einstellen und eine Runde übernehmen.',
+        'Startpunkt wählen, Wünsche einstellen und eine Runde im Plan öffnen.',
         'Rundtour Rundgang Vorschläge Rundwanderung Zeit Höhenmeter Einkehr Wasser',
         [
             ('Eine Runde für den freien Nachmittag',
-             '<p>Du hast ein paar Stunden Zeit und möchtest wieder an deinem Startpunkt ankommen. OnPath berechnet Rundtouren passend zu deiner Aktivität, deiner gewünschten Dauer und den Höhenmetern. Das funktioniert auf dem Handy und im Browserplaner.</p>'),
+             '<p>Du hast ein paar Stunden Zeit und möchtest wieder an deinem Startpunkt ankommen. OnPath berechnet Rundtouren passend zu deiner Aktivität, deiner gewünschten Zeit oder Länge und den Höhenmetern. Das funktioniert auf dem Handy und im Browserplaner.</p>'),
             ('Start und Wünsche wählen',
              '<p>Beginne mit einem leeren Plan. Halte deinen Startpunkt auf der Karte gedrückt und wähle <strong>„Rundtouren vorschlagen“</strong>. Prüfe die Aktivität und beim Wandern die Schwierigkeit.</p>'
              '[[shots:rundtour-start]]'
-             '<p>Stelle einen Bereich für die Dauer ein, zum Beispiel zwei bis drei Stunden, und wie viel Aufstieg du dir vornehmen möchtest. Als Ziel kannst du etwa Wasser, Aussicht oder eine Einkehr wählen.</p>'
+             '<p>Stelle mit − und + eine <strong>Zeit oder eine Länge</strong> ein und, wenn du magst, die Höhenmeter: von „möglichst eben“ bis 1500 m. Unter <strong>„Vorlieben“</strong> wählst du Gipfel, Wasser, Aussicht, Einkehr oder Kultur.</p>'
              '[[shots:rundtour-wunsch]]'),
             ('Die Vorschläge durchsehen',
-             '<p>Die Ergebnisse stehen als Karten nebeneinander. Wische durch die Reihe und wähle eine Runde aus. Auf der Karte siehst du jeweils den Verlauf des ausgewählten Vorschlags.</p>'
+             '<p>Bis zu fünf Vorschläge stehen als Karten nebeneinander. Wische durch die Reihe und wähle eine Runde aus. Auf der Karte siehst du jeweils den Verlauf des ausgewählten Vorschlags.</p>'
              '<p>Entfernung, Dauer, Aufstieg und die kurze Beschreibung helfen bei der Auswahl. Schau auch auf die Hinweise zu Straßenabschnitten und Wegen. Über „Wunsch ändern“ kannst du die Suche anpassen.</p>'
              '[[shots:rundtour-vorschlaege]]'),
-            ('Die Runde übernehmen',
-             '<p>Mit <strong>„Übernehmen“</strong> wird der Vorschlag zu deinem Plan. Prüfe den Weg, das Höhenprofil und die Streckenhinweise. Du kannst Zwischenstopps ergänzen oder den Verlauf ändern.</p>'
+            ('Die Runde im Plan öffnen',
+             '<p>Mit <strong>„Im Plan öffnen“</strong> wird der Vorschlag zu deinem Plan. Prüfe den Weg, das Höhenprofil und die Streckenhinweise. Du kannst Zwischenstopps ergänzen oder den Verlauf ändern.</p>'
              '<p>Warte vor einer Offline-Tour, bis die benötigten Karten und Daten vollständig geladen sind. Dann kannst du starten. <a href="/hilfe/offline/#vorbereiten">Offline-Tour vorbereiten</a>.</p>'),
             ('Wenn keine passende Runde erscheint',
-             '<p>Versuche einen anderen Startpunkt oder einen größeren Zeitbereich und prüfe die gewählte Aktivität. Die Vorschläge hängen vom nutzbaren Wegenetz und den verfügbaren Gebietsdaten ab. Fehlende Daten müssen zunächst über eine Internetverbindung geladen werden.</p>'),
+             '<p>Versuche einen anderen Startpunkt, eine andere Zeit oder Länge und prüfe die gewählte Aktivität. Die Vorschläge hängen vom nutzbaren Wegenetz und den verfügbaren Gebietsdaten ab. Fehlende Daten müssen zunächst über eine Internetverbindung geladen werden.</p>'),
         ],
     ),
     (
@@ -60,7 +60,6 @@ HELP_DE = [
             ('Speichern und auf dem Handy einen Tag wählen',
              '<p>Speichere die Mehrtagestour wie jeden anderen Plan. Über die <a href="/hilfe/route-planen/#koppeln">Verbindung von Browser und Handy</a> kommt sie in deine App. Dort liegt sie unter „Meine Touren“ als eine Tour mit der Zahl ihrer Tage, etwa „6 Tage“. Ein Tipp darauf zeigt die Tage und fragt: „Welchen Tag möchtest du öffnen?“ Die Zeiten der Tage sind dieselben wie im Planer, sobald die Tour dort neu gespeichert ist.</p>'
              '<p>Öffnest du einen Tag, lädt OnPath die Karten aller Tage der Reise von selbst, den nächsten Tag zuerst. Warten musst du nur auf den geöffneten Tag, den Rest lädt OnPath im Hintergrund. Ist „Karten auch über Mobilfunk laden“ ausgeschaltet, wartet der Download im Mobilfunk auf WLAN, bis du „Jetzt über Mobilfunk laden“ tippst. Warte vor dem Start ohne Netz, bis die benötigten Daten vollständig geladen sind.</p>'
-             '[[shots:mehrtage-karte,mehrtage-handy]]'
              '<p>Morgens tippst du zum Beispiel auf Tag 2. Der Tag kommt in deinen Plan, oben steht „Tag 2 von 6“. Prüfe den Tagesplan und starte mit „Los geht’s“. Den nächsten Tag öffnest du wieder über „Meine Touren“. Gefahrene Tage bekommen dort einen Haken.</p>'
              '<p>Änderst du Punkte eines Tages und bleiben Start und Ziel gleich, übernimmt OnPath den Tag beim Speichern in die Reise. Änderst du Start, Ziel, Aktivität, Schwierigkeit oder die Wegewahl, wird daraus eine eigene Tour; die Reise bleibt unverändert. Die ganze Reise änderst du im Planer.</p>'),
         ],
@@ -74,21 +73,21 @@ HELP_EN = [
         'round trip loop suggestions hiking cycling time ascent cafe water',
         [
             ('A loop for a free afternoon',
-             '<p>You have a few hours and want to finish where you started. OnPath calculates round trips for your activity, preferred duration and climbing. You can do this on your phone and in the browser planner.</p>'),
+             '<p>You have a few hours and want to finish where you started. OnPath calculates round trips for your activity, the time or length you want and the climbing. You can do this on your phone and in the browser planner.</p>'),
             ('Choose your start and preferences',
              '<p>Begin with an empty plan. Press and hold your starting point on the map and choose <strong>“Suggest round trips”</strong>. Check the activity and, for hiking, the difficulty.</p>'
              '[[shots:rundtour-start]]'
-             '<p>Set a duration range, such as two to three hours, and how much climbing you want. You can also choose destinations such as water, a view or a place for a break.</p>'
+             '<p>Use − and + to set a <strong>time or a length</strong> and, if you like, the climbing: from “as flat as possible” to 1500 m. Under <strong>“Preferences”</strong>, choose a summit, water, a view, a place for a break or culture.</p>'
              '[[shots:rundtour-wunsch]]'),
             ('Browse the suggestions',
-             '<p>The results appear as cards side by side. Swipe through the row and select a trip. The map shows the course of the selected suggestion.</p>'
+             '<p>Up to five suggestions appear as cards side by side. Swipe through the row and select a trip. The map shows the course of the selected suggestion.</p>'
              '<p>Distance, time, climbing and a short description help you choose. Check the road and path notes too. Use “Change preferences” to adjust your search.</p>'
              '[[shots:rundtour-vorschlaege]]'),
-            ('Use the loop as your plan',
-             '<p>Choose <strong>“Use this”</strong> to turn the suggestion into your plan. Check the course, elevation profile and route notices. You can add stops or change the route.</p>'
+            ('Open the loop in Plan',
+             '<p>Choose <strong>“Open in Plan”</strong> to turn the suggestion into your plan. Check the course, elevation profile and route notices. You can add stops or change the route.</p>'
              '<p>Before a tour without reception, wait until the required maps and data have finished downloading. Then you can set off. <a href="/help/offline/#prepare">Prepare for a tour without reception</a>.</p>'),
             ('If no suitable loop appears',
-             '<p>Try a different start or a wider time range and check your activity. Suggestions depend on the usable paths and area data available. Missing data needs an internet connection to download first.</p>'),
+             '<p>Try a different start, time or length and check your activity. Suggestions depend on the usable paths and area data available. Missing data needs an internet connection to download first.</p>'),
         ],
     ),
     (
@@ -127,7 +126,6 @@ HELP_EN = [
             ('Save and choose a day on your phone',
              '<p>Save the multi-day tour like any other plan. <a href="/help/planning/#pair">Connect your browser and phone</a> to bring it into the app, where it appears in “My tours” as one tour with its number of days. Tap it to see the days and choose the one to open. The day times match the planner once the tour has been saved there again.</p>'
              '<p>When you open a day, OnPath downloads the maps for every day of the journey by itself, the next day first. You only wait for the day you opened; the rest downloads in the background. If “Download maps on mobile data too” is off, the download waits for Wi-Fi until you tap “Load now over mobile data”. Before setting off offline, wait for the required data to finish downloading.</p>'
-             '[[shots:mehrtage-karte,mehrtage-handy]]'
              '<p>In the morning, tap day 2, for example. The day goes into your plan, and the top of the plan shows which day of how many it is. Check the day’s plan, then start with “Let’s go”. Open the next day from “My tours” again; days you have done get a tick there.</p>'
              '<p>If you change points of a day and its start and goal stay the same, saving writes the day back into the journey. If you change its start, goal, activity, difficulty or route setting, it becomes a separate tour and the journey stays unchanged. You change the whole journey in the planner.</p>'),
         ],
