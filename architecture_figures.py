@@ -110,7 +110,7 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 </g>
 <text x="350" y="646" font-size="14" font-weight="800">brouter.de: routing data</text>
 <g font-size="12" fill="var(--mut)">
-<text x="350" y="666">copied by the planner host;</text>
+<text x="350" y="666">passed on by the planner host;</text>
 <text x="350" y="683">app and planner load it there</text>
 </g>
 <text x="620" y="646" font-size="14" font-weight="800">Raw data for the map build</text>

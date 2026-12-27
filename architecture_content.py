@@ -331,7 +331,7 @@ def architecture_page(lang):
         <p>With our own index we can fix weak spots ourselves: typos, words such as “hut” or “cable car”, or missing villages. Fixed sets of questions show whether a new version finds more. We hope this will make the search better and better over the long term.</p>
       </section>
       <div class="hood-map-heading"><h3 id="runtime">Complete system map</h3><p>Devices calculate routes locally. The services supply maps, build new areas and handle optional sharing.</p></div>
-      {responsive_diagram('system', 'The main connections between devices and services. App and browser load routing data from the planner host, which copies the files from brouter.de. Place search runs on OnPath’s own search service.')}
+      {responsive_diagram('system', 'The main connections between devices and services. App and browser load routing data from the planner host, which passes the files on from brouter.de. Place search runs on OnPath’s own search service.')}
       {_technology_choices()}
       <div class="hood-reference" aria-label="Architecture details">{disclosures}</div>
     </div>

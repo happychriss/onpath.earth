@@ -23,7 +23,8 @@ ARTICLES = {
  ('New: spoken directions', '<span class="tag">In the app</span> Hear turn instructions without looking at the screen: OnPath announces turns briefly and in good time – only where you could go wrong. The voice comes from your phone and needs no connection.'),
  ('New: connect browser and phone', '<span class="tag">Available</span> Scan the code on the computer screen once with the OnPath app: your planned tours are then on both devices – encrypted and without an OnPath account. You can disconnect at any time. <a href="/help/planning/#pair">How to connect →</a>'),
  ('New: share your location', '<span class="tag">In the app</span> On your way you send a link, and whoever opens it sees in the browser where you are – your family at home, for example. Encrypted, one way only and only while you share. <a href="/help/share-location/">How to share your location →</a>'),
- ('New: our own place search', '<span class="tag">In the app and planner</span> Places, huts, stations and addresses now come from our own search. It understands typos and words like “hut” or “cable car”. We can look after it ourselves, and we hope it will keep getting better over time. In downloaded areas your phone still searches without a connection too. <a href="/help/places/">How to find places →</a>'),
+ ('New: our own place search', '<span class="tag">In the app and planner</span> Places, huts, stations and addresses now come from our own search. It understands typos and words like “hut” or “cable car”, and online a country helps too, such as “Santo Antão Cape Verde”. We can look after it ourselves, and we hope it will keep getting better over time. In downloaded areas your phone still searches without a connection too. <a href="/help/places/">How to find places →</a>'),
+ ('New: more places on the map', '<span class="tag">In the app and planner</span> Ferry landings, tram stops, via ferratas and rescue points get signs of their own. There are also more lifts, funiculars, observation towers and drinking-water points, and the search finds more alpine pastures. The new places appear step by step, area by area.'),
  ('The core stays free', 'Planning, navigation, recording, offline route changes with downloaded maps and connecting browser and phone remain free and need no OnPath account. Your tours can be kept as normal files and used in other apps.'),
  ('Costs, development and a donation', 'Future paid extras – for example an account that backs up your tours – should help cover operating costs, compensate some development work and contribute a share to a charitable organization. Connecting browser and phone stays free and needs no account. A transparent breakdown of income, costs, the developer’s share and donations is planned. Prices, amounts, the organization and payment method are undecided. There is nothing to buy on this site.')]),
  '/project/': ('Open code. Clear information.', 'OnPath is an independent project by Christian Neuhaus.', [
@@ -122,14 +123,17 @@ HELP_EN = [('getting-started',
     'missing or outdated. Check weather, conditions and your own experience; signs and closures on the ground take '
     'priority.'),
    ('Map colors and signed routes',
-    'The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
+    '<p>The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
     'hiking routes are also shown with their names. Long-distance routes, including national and international '
     'networks such as EuroVelo, have a pink-and-green marking. Zoomed out, you mainly see long-distance routes. '
     'Regional and local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
     'Cycling maps also indicate surfaces. Colors help with planning; check the route, difficulty and signs too. How '
     'closely a route follows signed hiking or cycling routes is set in the app’s planning settings (less, standard or '
     'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
-    'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.'),
+    'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.</p>'
+    '<p>Small signs show places along the way, such as drinking water, lifts and funiculars, ferry landings, tram stops, '
+    'observation towers, via ferratas and rescue points. Some of them are new and reach the maps step by step, area by '
+    'area. Path names stand above the path, so it stays clear.</p>'),
    ('Plan on a computer and transfer to your phone',
     '<p><a class="text-link" href="https://plan.onpath.earth/">Open the route planner →</a></p>'
     '<ol><li>Open <a href="https://plan.onpath.earth/">plan.onpath.earth</a> on your computer – no account, nothing '
@@ -193,7 +197,7 @@ HELP_EN = [('getting-started',
     'automatically with the maps. It includes streets, house numbers, villages, huts, peaks and stations. In fully downloaded areas this works without reception. When connected, results from our own online search are added, '
     'with the best match on top wherever it comes from. New areas need a '
     'connection to download; not every place or house number is recorded. </p><p><b>Typos are no problem:</b> “Bozn” finds Bozen.</p><p><b>Say what you are looking for:</b> “hut”, “cable car” or “station” '
-    'shows the nearest ones around you. Add a place, such as “station Marling”, and OnPath looks there.</p><p>Places you '
+    'shows the nearest ones around you. Add a place, such as “station Marling”, and OnPath looks there. In the online search a country helps too: “Santo Antão Cape Verde”.</p><p>Places you '
     'picked before and your favorites come up again as you type, also offline.</p><p>Filters below the search help, such as “Food” or '
     '“Sleep” for huts, bivouacs and campsites. Hotels come through the online search.</p>'),
    ('Check details in Google Maps',
