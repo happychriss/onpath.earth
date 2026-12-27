@@ -29,7 +29,7 @@ ARTICLES = {
  ('Current status', 'As of 12 December 2026, checked against app version 0.18.20 and the planner at plan.onpath.earth. The closed test on Google Play is running now; see the Try page for how to join.'),
  ('From first tests to public release', '<p><b>Personal invitations – completed.</b> Individual hikers and cyclists tested OnPath by personal invitation.</p><p><b>Closed test group – now.</b> A larger group tests OnPath through Google Play. <a href="/try/">How to join</a>.</p><p><b>Public release – later.</b> After testing, OnPath is meant to become generally available on Google Play. The test group will then no longer be needed.</p>'),
  ('Image credits', 'Home page photograph: Christian Neuhaus, near Vellau (South Tyrol). Portrait: Christian Neuhaus, private. The screen images are real captures of the app (with a simulated ride) and of the planner. The logo follows the original app artwork.'),
- ('Code and maps', 'How app, planner and maps work together: <a href="/under-the-hood/">Under the hood</a>. App source: happychriss/OnPath, Apache 2.0. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, map schema <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routing uses BRouter. Manrope font © The Manrope Project Authors, SIL Open Font License 1.1.'),
+ ('Code and maps', 'How app, planner and maps work together: <a href="/under-the-hood/">Under the hood</a>. App source: happychriss/OnPath, Apache 2.0. Maps and search: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, data under the ODbL; places in the search also from the Overture Maps Foundation. <a href="https://github.com/happychriss/OnPath/blob/main/DATA-LICENSE.md">How we build the maps and the search index from it</a> is open on GitHub; we provide the files on request. Map schema: <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routing uses BRouter. Manrope font © The Manrope Project Authors, SIL Open Font License 1.1.'),
  ('Elevation data', '<p>Terrain, contour lines and hillshading in the app and the planner come from <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Mapzen/Tilezen, AWS Open Data). The sources with their required attributions, in their original wording:</p><ul class="credit-list"><li>ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736</li><li>Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017</li><li>Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich</li><li>Canada terrain data contains information licensed under the Open Government Licence – Canada</li><li>Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers</li><li>Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration</li><li>Mexico terrain data source: INEGI, Continental relief, 2016</li><li>New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)</li><li>Norway terrain data © Kartverket</li><li>United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved</li><li>United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey</li></ul>'),
  ('Independent', 'OnPath is not affiliated with Komoot or Google. No endorsement or partnership is claimed.')]),
 
@@ -191,7 +191,7 @@ HELP_EN = [('getting-started',
  ('places',
   'Places and Google Maps',
   'Find a café, check details and plan the way there.',
-  'google maps search photon address hut cafe',
+  'google maps search address hut cafe',
   [('Find a place',
     'Search a name or address. OnPath searches its own place and address database on your phone, downloaded '
     'automatically with the maps. It includes streets, house numbers, villages, huts, peaks and stations. In fully '
@@ -208,8 +208,8 @@ HELP_EN = [('getting-started',
     'start, stop or destination. This transfers the place, not a complete Google route. Short links may need a '
     'connection to resolve.'),
    ('Online search and privacy',
-    'When you are online, search sends the query and a position rounded to about 3 km to komoot’s Photon service. If Photon does not answer, a search you submit goes to the OpenStreetMap '
-    'Foundation’s Nominatim service instead, with the same rounded position. For a '
+    'When you are online, your search text and a position rounded to an area of about 3 × 3 km go to our server. '
+    'It stores neither. For a '
     'shared place OnPath may resolve a short Google Maps link at Google and, if its own search finds nothing certain, '
     'ask your phone’s address service (usually Google). When you open Google Maps, Google’s own terms and privacy '
     'policy apply. Opening hours are not guaranteed to be current. <a href="/privacy/">More on privacy</a>.'),

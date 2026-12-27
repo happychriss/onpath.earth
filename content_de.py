@@ -617,7 +617,7 @@ HELP = [('erste-schritte',
  ('orte',
   'Orte suchen & Google Maps nutzen',
   'Ein Café finden, einen Ort teilen oder Öffnungszeiten nachsehen.',
-  'Google Suche Adresse Hütte Gipfel teilen Öffnungszeiten Photon',
+  'Google Suche Adresse Hütte Gipfel teilen Öffnungszeiten',
   [('In OnPath suchen',
     '<p>Gib einen Ortsnamen oder eine Adresse ein. OnPath durchsucht die eigene Orts- und Adressdatenbank auf deinem '
     'Handy. Sie wird automatisch mit den Karten geladen und enthält unter anderem Straßen mit Hausnummern, Dörfer, '
@@ -635,9 +635,8 @@ HELP = [('erste-schritte',
     'Öffnungszeiten, Bilder oder Bewertungen anzusehen. Kehre danach zu OnPath zurück und ergänze den Ort als '
     'Stopp oder Ziel. Den Weg dorthin berechnet OnPath für deine gewählte Aktivität.</p>'),
    ('Welche Daten dabei übertragen werden',
-    '<p>Hast du Internet, gehen dein Suchtext und eine auf etwa 3 km gerundete Position an den Suchdienst Photon von '
-    'komoot. Antwortet Photon nicht, fragt OnPath bei einer abgeschickten Suche den Suchdienst Nominatim der '
-    'OpenStreetMap Foundation, mit derselben gerundeten Position. Bei einem geteilten Ort kann OnPath einen kurzen Google-Maps-Link bei Google auflösen und, wenn die eigene '
+    '<p>Hast du Internet, gehen dein Suchtext und eine auf etwa 3 × 3 km gerundete Position an unseren Server. '
+    'Er speichert beides nicht. Bei einem geteilten Ort kann OnPath einen kurzen Google-Maps-Link bei Google auflösen und, wenn die eigene '
     'Suche nichts Sicheres findet, den Adressdienst deines Handys fragen (meist Google). Bei Google Maps gelten die '
     'Bedingungen und Datenschutzhinweise von Google. <a href="/datenschutz/">Mehr zum Datenschutz</a>.</p>'),
    ('Einen Treffpunkt aus einer Nachricht übernehmen',
@@ -912,7 +911,7 @@ article('/projekt/','Projektinformationen','Offen entwickelt. Klar beschrieben.'
 ('Stand dieser Seite','<p>Stand: 12. Dezember 2026, abgeglichen mit der App-Version 0.18.20 und dem Planer auf plan.onpath.earth.</p><p>Aktuell läuft der geschlossene Test bei Google Play: <a href="/ausprobieren/">So machst du mit</a>.</p>'),
 ('Vom ersten Test zum öffentlichen Start','<p><b>Persönliche Einladungen – abgeschlossen.</b> Einzelne Wanderer und Radfahrer haben OnPath mit persönlicher Einladung getestet.</p><p><b>Geschlossene Testgruppe – jetzt.</b> Eine größere Gruppe testet OnPath über Google Play. <a href="/ausprobieren/">So machst du mit</a>.</p><p><b>Öffentlicher Start – später.</b> Nach den Tests soll OnPath regulär über Google Play verfügbar werden. Die Testgruppe ist dann nicht mehr nötig.</p>'),
 ('Bildnachweis','<p>Foto auf der Startseite: Christian Neuhaus, bei Vellau (Südtirol). Porträt: Christian Neuhaus, privat. Keine KI-generierten Fotos.</p><p>Die Bildschirmbilder sind echte Aufnahmen der App (mit simulierter Fahrt) und des Planers.</p>'),
-('Quellcode und Karten','<p>Wie App, Planer und Karten zusammenspielen, zeigt die Seite <a href="/unter-der-haube/">Under the hood</a> (auf Englisch).</p><p><a href="'+GITHUB+'">OnPath auf GitHub</a> · Apache 2.0. Kartendaten: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, Kartenschema: <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routenberechnung: <a href="https://github.com/abrensch/brouter">BRouter</a>.</p>'),
+('Quellcode und Karten','<p>Wie App, Planer und Karten zusammenspielen, zeigt die Seite <a href="/unter-der-haube/">Under the hood</a> (auf Englisch).</p><p><a href="'+GITHUB+'">OnPath auf GitHub</a> · Apache 2.0. Karten und Suche: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, Daten unter ODbL; Orte der Suche auch von der Overture Maps Foundation. <a href="https://github.com/happychriss/OnPath/blob/main/DATA-LICENSE.md">Wie wir daraus Karten und Suchindex bauen</a>, steht offen auf GitHub; die Dateien geben wir auf Anfrage heraus. Kartenschema: <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routenberechnung: <a href="https://github.com/abrensch/brouter">BRouter</a>.</p>'),
 ('Höhendaten','<p>Gelände, Höhenlinien und Schummerung in App und Planer kommen aus <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Mapzen/Tilezen, AWS Open Data). Die Quellen mit ihren vorgeschriebenen Nachweisen, im Originalwortlaut:</p><ul class="credit-list"><li>ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736</li><li>Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017</li><li>Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich</li><li>Canada terrain data contains information licensed under the Open Government Licence – Canada</li><li>Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers</li><li>Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration</li><li>Mexico terrain data source: INEGI, Continental relief, 2016</li><li>New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)</li><li>Norway terrain data © Kartverket</li><li>United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved</li><li>United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey</li></ul>'),
 ('Unabhängigkeit','<p>OnPath ist nicht mit Komoot oder Google verbunden. Genannte Namen gehören den jeweiligen Rechteinhabern.</p>')])
 page('/404/','Seite nicht gefunden','Hier geht es zurück zur Übersicht.',ph('Seite nicht gefunden','Hier geht der Weg nicht weiter.','Die gesuchte Seite gibt es hier nicht.')+'<section class="section"><div class="wrap actions">'+button('/','Zur Startseite')+button('/hilfe/','Zur Hilfe',True)+'</div></section>')
