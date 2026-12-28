@@ -59,14 +59,6 @@
 540,
 1200
 ],
-"datenschutz-app-de.webp": [
-426,
-1000
-],
-"datenschutz-app-en.webp": [
-426,
-1000
-],
 "ebike-de.webp": [
 540,
 1200
@@ -167,10 +159,6 @@
 540,
 1200
 ],
-"karte-laden-de.webp": [
-426,
-1000
-],
 "leer-de.webp": [
 540,
 1200
@@ -180,20 +168,20 @@
 1200
 ],
 "mehrtage-handy-de.webp": [
-360,
-1000
+540,
+1200
 ],
 "mehrtage-handy-en.webp": [
-360,
-1000
+540,
+1200
 ],
 "mehrtage-karte-de.webp": [
-360,
-345
+540,
+1200
 ],
 "mehrtage-karte-en.webp": [
-360,
-345
+540,
+1200
 ],
 "mehrtage-start-de.webp": [
 1200,
@@ -234,14 +222,6 @@
 "navi-en.webp": [
 540,
 1200
-],
-"navi-offline-de.webp": [
-450,
-1000
-],
-"navi-offline-en.webp": [
-450,
-1000
 ],
 "neue-route-de.webp": [
 540,
@@ -354,14 +334,6 @@
 "sicherung-en.webp": [
 540,
 1200
-],
-"startbox-laden-de.webp": [
-460,
-213
-],
-"startbox-laden-en.webp": [
-460,
-186
 ],
 "suche-de.webp": [
 540,
@@ -546,18 +518,6 @@
 "web-verbunden-en.webp": [
 1200,
 750
-],
-"zeichen-gruen-en.webp": [
-540,
-1200
-],
-"zeichen-orange-de.webp": [
-540,
-1200
-],
-"zeichen-orange-en.webp": [
-540,
-1200
 ],
 "ziel-de.webp": [
 540,

@@ -23,10 +23,12 @@ ARTICLES = {
  ('New: spoken directions', '<span class="tag">In the app</span> Hear turn instructions without looking at the screen: OnPath announces turns briefly and in good time – only where you could go wrong. The voice comes from your phone and needs no connection.'),
  ('New: connect browser and phone', '<span class="tag">Available</span> Scan the code on the computer screen once with the OnPath app: your planned tours are then on both devices – encrypted and without an OnPath account. You can disconnect at any time. <a href="/help/planning/#pair">How to connect →</a>'),
  ('New: share your location', '<span class="tag">In the app</span> On your way you send a link, and whoever opens it sees in the browser where you are – your family at home, for example. Encrypted, one way only and only while you share. <a href="/help/share-location/">How to share your location →</a>'),
+ ('New: our own place search', '<span class="tag">In the app and planner</span> Places, huts, stations and addresses now come from our own search. It understands typos and words like “hut” or “cable car”, and online a country helps too, such as “Santo Antão Cape Verde”. We can look after it ourselves, and we hope it will keep getting better over time. In downloaded areas your phone still searches without a connection too. <a href="/help/places/">How to find places →</a>'),
+ ('New: more places on the map', '<span class="tag">In the app and planner</span> Ferry landings, tram stops, via ferratas and rescue points get signs of their own. There are also more lifts, funiculars, observation towers and drinking-water points, and the search finds more alpine pastures. The new places appear step by step, area by area.'),
  ('The core stays free', 'Planning, navigation, recording, offline route changes with downloaded maps and connecting browser and phone remain free and need no OnPath account. Your tours can be kept as normal files and used in other apps.'),
  ('Costs, development and a donation', 'Future paid extras – for example an account that backs up your tours – should help cover operating costs, compensate some development work and contribute a share to a charitable organization. Connecting browser and phone stays free and needs no account. A transparent breakdown of income, costs, the developer’s share and donations is planned. Prices, amounts, the organization and payment method are undecided. There is nothing to buy on this site.')]),
  '/project/': ('Open code. Clear information.', 'OnPath is an independent project by Christian Neuhaus.', [
- ('Current status', 'As of 12 December 2026, checked against app version 0.18.20 and the planner at plan.onpath.earth. The closed test on Google Play is running now; see the Try page for how to join.'),
+ ('Current status', 'As of 28 December 2026, checked against app version 0.18.25 and the planner at plan.onpath.earth. The closed test on Google Play is running now; see the Try page for how to join.'),
  ('From first tests to public release', '<p><b>Personal invitations – completed.</b> Individual hikers and cyclists tested OnPath by personal invitation.</p><p><b>Closed test group – now.</b> A larger group tests OnPath through Google Play. <a href="/try/">How to join</a>.</p><p><b>Public release – later.</b> After testing, OnPath is meant to become generally available on Google Play. The test group will then no longer be needed.</p>'),
  ('Image credits', 'Home page photograph: Christian Neuhaus, near Vellau (South Tyrol). Portrait: Christian Neuhaus, private. The screen images are real captures of the app (with a simulated ride) and of the planner. The logo follows the original app artwork.'),
  ('Code and maps', 'How app, planner and maps work together: <a href="/under-the-hood/">Under the hood</a>. App source: happychriss/OnPath, Apache 2.0. Maps and search: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, data under the ODbL; places in the search also from the Overture Maps Foundation. <a href="https://github.com/happychriss/OnPath/blob/main/DATA-LICENSE.md">How we build the maps and the search index from it</a> is open on GitHub; we provide the files on request. Map schema: <a href="https://openmaptiles.org/">© OpenMapTiles</a>. Routing uses BRouter. Manrope font © The Manrope Project Authors, SIL Open Font License 1.1.'),
@@ -43,7 +45,7 @@ HELP_EN = [('getting-started',
   'start install location android',
   [('Prepare at home',
     'OnPath needs Android 8 or newer. OnPath is in a closed test on Google Play; <a '
-    'href="/try/">two steps get you in</a>. On first start, OnPath shows straight away what your phone still needs, beginning with location access. Allow it for navigation and recording; the map of your area then downloads by itself. The app tells you that your location and tours stay on your phone unless you share them or plan on a computer. Plan while connected, '
+    'href="/try/">two steps get you in</a>. On first start, OnPath welcomes you and then helps you set up your phone, beginning with location access. Allow it for navigation and recording; the map of your area then downloads by itself. Your exact location and your tours stay on your phone; you decide what you share. Plan while connected, '
     'preferably at home on Wi-Fi. OnPath downloads the required maps and its place and address database automatically. '
     'Wait for the download to finish and check Settings → Offline maps. A new area can take a few minutes. <a '
     'href="/help/offline/#prepare">Offline preparation in detail →</a>'),
@@ -55,8 +57,7 @@ HELP_EN = [('getting-started',
    ('Let’s go',
     'Tap “Let’s go”. OnPath guides you and records your tour. A plan you have not saved yet is saved in “My tours” → '
     '“Planned”; a saved tour stays as you saved it. On the '
-    'way the bar at the bottom is locked against pocket taps: press and hold “Pause” or “Plan” for about a second until the '
-    'button fills; the bar then stays open for 20 seconds. Set how long to hold in Settings → Navigation.')]),
+    'way the bar at the bottom is locked against pocket taps: press and hold “Pause” or “Plan” for half a second until the button fills; the bar then stays open for 20 seconds. Set how long to hold in Settings → Navigation.')]),
  ('offline',
   'Without a connection',
   'Download your maps before you head out.',
@@ -64,27 +65,24 @@ HELP_EN = [('getting-started',
   [('What works offline',
     'OnPath automatically downloads maps for your route and its surroundings while you plan, including its place and '
     'address database. In fully downloaded areas, you can search addresses and places, plan, navigate and recalculate '
-    'routes directly on your phone. When you are connected, online results are added; the search on your phone does not '
-    'need them. Google Maps is a separate service with its own downloaded areas and offline capabilities.'),
+    'routes directly on your phone. When you are connected, results from our own online search are added; the search on your phone does not need them. Google Maps is a separate service with its own downloaded areas and offline capabilities.'),
    ('Before leaving',
-    'Plan while connected, preferably on Wi-Fi. Wait for automatic downloads to finish and include larger detours and '
+    '<p>Plan while connected, preferably on Wi-Fi. Wait for automatic downloads to finish and include larger detours and '
     'the return route. Check Settings → Offline maps. Try search and a small route change with mobile data and Wi-Fi '
     'switched off, leaving location enabled. Downloaded areas stay on your phone. A detour beyond them needs a '
-    'connection to fetch more data; the initial download must also finish before you leave reception. If a map takes '
-    'a while, you can send the download to the background: the window closes and the download carries on. A sign '
-    'at the top right shows its state – orange while loading, briefly green when done; tap the orange sign to see the '
-    'progress. From about 300 MB, OnPath asks once before downloading. Before you set off, OnPath checks that the maps '
-    'for the route and its surroundings are there (10 km on foot, 20 km by bike) and tells you if some are missing. '
-    'While they load, a bar in that box shows how many map areas are done and roughly how long is left; without a '
-    'network it says how many maps are already there. You can still start. In the navigation the offline sign sits '
-    'at the bottom left above the scale, with the same states as in Plan: available offline, loading (orange) or '
-    'incomplete.'),
+    'connection to fetch more data; the initial download must also finish before you leave reception.</p><p>If a map takes a while, tap “OK” and keep planning. The download carries on. The top right says what is loading and '
+    'how much, for example “Loading route · 8 of 23 MB”, then “Loading surroundings”. Tap it to see the window again. '
+    'From about 300 MB, OnPath asks once before downloading.</p><p>Before you set off, OnPath checks that the maps for the route '
+    'and its surroundings are there (10 km on foot, 20 km by bike). If some are missing, it says “Maps not complete yet”, with '
+    'a bar, the size and the time left while they load. You choose:</p><ul><li><b>“Go with map gaps”:</b> you start right away. '
+    'Missing maps keep loading on the way while you are online, and appear by themselves.</li><li><b>“Wait for maps”:</b> you stay '
+    'in the plan. OnPath tells you “Maps complete”, then you start with “Let’s go”.</li></ul><p>For a tour without reception, wait '
+    'until everything has loaded. In the navigation the offline sign sits at the bottom left above the scale, with the same '
+    'states as in Plan: available offline, loading or incomplete.</p>'),
    ('What still needs internet',
     'New areas, additional online search and Google Maps information need a connection. Preparing a new area can take '
-    'a few minutes. Missing data cannot be downloaded in a dead zone. What goes where is shown in the app under '
-    'Settings → Privacy, by activity: what happens automatically, such as loading maps and route data, and what '
-    'happens only when you start it, such as searching online, connecting with your browser or sharing your '
-    'location. Tap a row to see when it happens. <a href="/privacy/">More on privacy</a>.')]),
+    'a few minutes. Missing data cannot be downloaded in a dead zone. Settings → Privacy in the app says which data is needed for what: a short paragraph for everything you do, such as using '
+    'maps, searching for places or sharing your location. <a href="/privacy/">More on privacy</a>.')]),
  ('planning',
   'Plan your own route',
   'Set points and check the way ahead.',
@@ -104,7 +102,8 @@ HELP_EN = [('getting-started',
     '“Save plan?” if the open plan has changes; “Discard” moves it to the recycle bin. Undo starts afresh whenever you open a tour, '
     'a day or a link.'),
    ('Check the route',
-    'Pull the plan panel up to inspect the elevation profile, surfaces and path types. A sign at the top right shows '
+    'Pull the plan panel up to inspect the elevation profile, surfaces and path types. The profile marks your start, stops '
+    'and destination; the stronger the green, the steeper. A sign at the top right shows '
     'when everything for the route is on your phone. If the route cannot reach a point, OnPath says what would, such as '
     '“② only reachable at T2 or above”; tap it to see the place. Depending on activity, route '
     'hints include steep sections, pushing, steps, demanding hiking sections, ferries, construction, fords and certain '
@@ -124,14 +123,17 @@ HELP_EN = [('getting-started',
     'missing or outdated. Check weather, conditions and your own experience; signs and closures on the ground take '
     'priority.'),
    ('Map colors and signed routes',
-    'The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
+    '<p>The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
     'hiking routes are also shown with their names. Long-distance routes, including national and international '
     'networks such as EuroVelo, have a pink-and-green marking. Zoomed out, you mainly see long-distance routes. '
     'Regional and local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
     'Cycling maps also indicate surfaces. Colors help with planning; check the route, difficulty and signs too. How '
     'closely a route follows signed hiking or cycling routes is set in the app’s planning settings (less, standard or '
     'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
-    'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.'),
+    'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.</p>'
+    '<p>Small signs show places along the way, such as drinking water, lifts and funiculars, ferry landings, tram stops, '
+    'observation towers, via ferratas and rescue points. Some of them are new and reach the maps step by step, area by '
+    'area. Path names stand above the path, so it stays clear.</p>'),
    ('Plan on a computer and transfer to your phone',
     '<p><a class="text-link" href="https://plan.onpath.earth/">Open the route planner →</a></p>'
     '<ol><li>Open <a href="https://plan.onpath.earth/">plan.onpath.earth</a> on your computer – no account, nothing '
@@ -140,7 +142,7 @@ HELP_EN = [('getting-started',
     'profile and notes as in the app. “3D” shows the route in the terrain, “▶ Fly along” flies it.</li><li>Click “Share” and scan the QR code with your phone camera. The route '
     'opens in OnPath.</li><li>Let the phone download the maps for the route before you head out without '
     'reception.</li></ol>'
-    '<p>From a GPX file the planner makes a plan that follows the track. At the top right you can show or hide the '
+    '<p>From a GPX file the planner makes a plan that follows the track. With the eye at the top you can show or hide the '
     '“GPX track” and the “Planned route”; where the track leaves the planned route, it turns red. The plan says how '
     'closely the two match, for example “The planned route follows the track for 94%.”, with the deviations listed '
     'below. Click one to see it on the map.</p>[[shots:web-gpx]]'
@@ -150,8 +152,7 @@ HELP_EN = [('getting-started',
    ('Connect browser and phone',
     '<p>Connect once – then your planned tours are in the browser and on your phone, both ways.</p>'
     '<h3>Connect</h3><ol><li>In the browser: click “Connect phone” at the top right, then “Connect phone” again in the window. A QR '
-    'code appears.</li><li>On your phone: open OnPath, tap ☰ → “My tours” and the browser card at the top of the list '
-    '(also in Settings), then open the camera and scan the code.</li><li>OnPath shows six check digits. If they match the browser, tap “Connect”. You are then back in “My tours”.</li></ol><p>Scan the code with OnPath, not with the phone’s camera '
+    'code appears.</li><li>On your phone: open OnPath, tap ☰ → “My tours” and “Connect browser” at the top of the list (also in Settings), then “Open camera” and scan the code.</li><li>OnPath shows six check digits. If they match the browser, tap “Connect”. You are then back in “My tours”.</li></ol><p>Scan the code with OnPath, not with the phone’s camera '
     'app – that opens it in the browser. If the browser still opens: Android settings → Apps → OnPath → “Open by '
     'default” → turn on “Open supported links”.</p>[[shots:web-koppeln,app-koppeln]]'
     '<h3>Your planned tours on both</h3><p>At the top right you now see your phone’s name with a green dot. '
@@ -163,8 +164,7 @@ HELP_EN = [('getting-started',
     '<p>OnPath manages up to 500 planned tours across browser and phone together, imported GPX tracks included. '
     'Recorded tours do not count. If there are more when you connect, OnPath tells you how many to delete first.</p>'
     '<p>If the same tour was changed on both devices, both versions are kept, one of them marked “(copy)”. '
-    'If you delete a planned tour in the browser, it goes to the recycle bin on your phone. If you delete it on your phone, '
-    'it disappears from the browser too.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
+    'If you delete a planned tour on one device, it goes to the recycle bin on the other.</p>[[shots:web-verbunden,app-verbunden,app-routen]]'
     '<h3>Disconnect</h3><p>In the browser: click your phone at the top right, then “Disconnect” at the bottom of the window. '
     'Or in the app: Settings → Browser sync → “Disconnect”. Your planned tours stay on both devices.</p>[[shots:app-trennen]]'
     '<p>End-to-end encrypted, no account. Keep the QR code to yourself – whoever scans it sees your planned tours.</p>')]),
@@ -183,7 +183,7 @@ HELP_EN = [('getting-started',
     'visited are skipped. If you forget and walk on in the plan with the screen off, OnPath reminds you once after '
     'about 150 m, with a vibration and a notification, to go back to the navigation; it never switches by itself. '
     'If you leave the route, OnPath first shows “Off route” while it looks for a way back, then '
-    'asks – also by voice – “New route” or “Keep original”. If you would rather not be asked, turn on “Re-plan '
+    'asks – also by voice – “New route” or “Keep original”. The map shows where the new route differs from the old one. If you would rather not be asked, turn on “Re-plan '
     'automatically when off route” in Settings → Navigation. It is off until you turn it on and works only with the '
     '“Off-route warning”. OnPath then takes the way back without asking and tells you what changed, for example '
     '“New route · 300 m longer”. '
@@ -193,11 +193,13 @@ HELP_EN = [('getting-started',
   'Find a café, check details and plan the way there.',
   'google maps search address hut cafe',
   [('Find a place',
-    'Search a name or address. OnPath searches its own place and address database on your phone, downloaded '
-    'automatically with the maps. It includes streets, house numbers, villages, huts, peaks and stations. In fully '
-    'downloaded areas this works without reception. Online results are added when connected. New areas need a '
-    'connection to download; not every place or house number is recorded. Filters below the search help, such as “Food” or '
-    '“Sleep” for huts, bivouacs and campsites. Hotels come through the online search.'),
+    '<p>Search a name or address. OnPath searches its own place and address database on your phone, downloaded '
+    'automatically with the maps. It includes streets, house numbers, villages, huts, peaks and stations. In fully downloaded areas this works without reception. When connected, results from our own online search are added, '
+    'with the best match on top wherever it comes from. New areas need a '
+    'connection to download; not every place or house number is recorded. </p><p><b>Typos are no problem:</b> “Bozn” finds Bozen.</p><p><b>Say what you are looking for:</b> “hut”, “cable car” or “station” '
+    'shows the nearest ones around you. Add a place, such as “station Marling”, and OnPath looks there. In the online search a country helps too: “Santo Antão Cape Verde”.</p><p>Places you '
+    'picked before and your favorites come up again as you type, also offline.</p><p>Filters below the search help, such as “Food” or '
+    '“Sleep” for huts, bivouacs and campsites. Hotels come through the online search.</p>'),
    ('Check details in Google Maps',
     'Open the place details in OnPath and tap “Google Maps ↗” to check opening hours, photos or reviews. Return '
     'to OnPath and add the place as a stop or destination. OnPath calculates the route for your activity.'),
@@ -277,17 +279,17 @@ HELP_EN = [('getting-started',
   'Junctions, arrival time and ending your tour.',
   'left right vibration recording time lock screen',
   [('Before a turn',
-    'OnPath shows the next turn and gives cues where you could take the wrong way. Spoken directions give the '
+    'OnPath shows the next turn at the top and as an arrow on the route, and gives cues where you could take the wrong way. Spoken directions give the '
     'direction and, where the map knows it, the name of the street or path, for example “In 100 meters, turn right onto '
     'Laurinstraße.” Without a name they give the type of way or just the direction. On a bike, OnPath says “Cross the '
     'junction, then 2 km on.” at crossings you ride straight over; on foot it says “Straight on.” at a lone side path. The voice comes from your phone and works without reception '
     'with an installed offline voice. In Settings → Navigation → “Hints along the route”, set “Turn hints” to Off, Vibration '
     'or Voice; “Test voice” lets you hear it first. One vibration means left, two mean right. How clearly you feel them '
-    'depends on your phone and where you carry it. Test on a familiar route.'),
+    'depends on your phone and where you carry it. Test on a familiar route. If you are still far from the start, OnPath asks “Guide you to the start?”; “Guide me” shows you the way there.'),
    ('Lock screen and time',
     'The notification shows the next junction and estimated arrival. After about 15 minutes and one kilometer, the '
     'estimate starts adapting to your pace, separately uphill, on level ground and downhill. It remains an estimate. '
-    'On the handlebar, the quiet view shows direction, distance and arrival; the map returns before the turn.'),
+    'On the handlebar, the rest view shows direction, distance, time to go, arrival and the meters still to climb in large type; the map returns before the turn.'),
    ('Finish deliberately',
     'Press and hold “Pause” and tap “End tour”. At the destination OnPath asks by itself: “Keep going” or “End tour”. OnPath then asks '
     '“End tour?”: “Save tour” puts it in “My tours” → “Done”. Press and hold “Delete” for a second to move it to the recycle bin for 30 days; “Cancel” keeps the tour going. Keep your tour without questions about uploading photos, '

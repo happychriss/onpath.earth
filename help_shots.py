@@ -74,7 +74,7 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
  'zurueck': ('F05-handy-weiter-gehts-de.png',
              'F05-handy-weiter-gehts-en.png',
              'Mit „Weiter geht’s“ zurück in die Navigation.',
-             'Return to navigation with On we go.'),
+             'Return to navigation with “Continue”.'),
  'g-uebernommen': ('J02-handy-ort-aus-google-de.png',
                    'J02-handy-ort-aus-google-en.png',
                    'Aus Google Maps geteilt: der Ort in OnPath.',
@@ -89,8 +89,8 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
              'Next turn and estimated arrival at a glance.'),
  'ruhe': ('K02-handy-ruheanzeige-de.png',
           'K02-handy-ruheanzeige-en.png',
-          'Ruheanzeige am Rad: Richtung, Entfernung und Ankunft.',
-          'Cycling rest view: direction, distance and arrival.'),
+          'Ruheanzeige am Rad: Richtung, Entfernung, Restzeit, Ankunft und Höhenmeter.',
+          'Cycling rest view: direction, distance, time to go, arrival and climbing.'),
  'beenden': ('H02-handy-tour-beenden-de.png',
              'H02-handy-tour-beenden-en.png',
              'Die Tour bewusst beenden und speichern.',
@@ -113,8 +113,8 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
               'The browser planner: route, distance, time, elevation profile and points. At the top: New, GPX, Multi-day tour, My tours, Save and Connect phone.'),
  'web-teilen': ('B06-web-teilen-qr-de.png',
                 'B06-web-teilen-qr-en.png',
-                '„Teilen“: der QR-Code für die OnPath-App, darunter der Link für deine Begleiter.',
-                'Share: the QR code for the OnPath app, and below it the link for the people coming with you.'),
+                '„Teilen“: der QR-Code für die OnPath-App (hier unkenntlich), darunter der Link für deine Begleiter.',
+                'Share: the QR code for the OnPath app (blurred here), and below it the link for the people coming with you.'),
  'web-koppeln': ('C02-web-koppel-code-de.png',
                  'C02-web-koppel-code-en.png',
                  '„Handy verbinden“: den Code mit OnPath scannen (hier unkenntlich) und die Prüfziffern vergleichen.',
@@ -133,8 +133,8 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
                    'Fly along the route in 3D; the elevation profile shows where you are.'),
  'web-gpx': ('B17-web-gpx-abweichungen-de.png',
              'B17-web-gpx-abweichungen-en.png',
-             'Ein GPX-Track mit dem geplanten Weg: Oben rechts blendest du beide ein und aus, rot ist, wo der Track abweicht. Im Plan steht, wie genau beide zusammenpassen.',
-             'A GPX track with the planned route: show or hide each at the top right; red marks where the track leaves the route. The plan says how closely they match.'),
+             'Ein GPX-Track mit dem geplanten Weg: Über das Auge blendest du beide ein und aus, rot ist, wo der Track abweicht. Im Plan steht, wie genau beide zusammenpassen.',
+             'A GPX track with the planned route: show or hide each with the eye; red marks where the track leaves the route. The plan says how closely they match.'),
  'web-3d-meran': ('B08-web-3d-route-ueber-meran-de.png',
                   'B08-web-3d-route-ueber-meran-en.png',
                   'Eine Wanderung oberhalb von Algund in 3D, dahinter Meran.',
@@ -150,7 +150,7 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
  'app-koppeln': ('C09-handy-meine-touren-browser-verbinden-de.png',
                  'C09-handy-meine-touren-browser-verbinden-en.png',
                  'In „Meine Touren“ ganz oben auf „Browser verbinden“ tippen.',
-                 'In My tours, tap the browser card at the top of the list.'),
+                 'In My tours, tap “Connect browser” at the top of the list.'),
  'app-verbunden': ('C05-handy-verbunden-de.png',
                    None,
                    'Browser und Handy sind verbunden.',
@@ -173,8 +173,8 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
               'Resume, save or delete an interrupted outing.'),
  'ohne-netz': ('D12-handy-ohne-netz-erklaert-de.png',
                'D12-handy-ohne-netz-erklaert-en.png',
-               '„Ohne Netz ✓“ erklärt, was für die Strecke auf dem Handy liegt.',
-               'Offline ✓ explains what is downloaded for this route.'),
+               '„Offline verfügbar“ erklärt, was für die Strecke auf dem Handy liegt.',
+               '“Available offline” explains what is downloaded for this route.'),
  't-band': ('D08-handy-t-band-t3-de.png',
             'D08-handy-t-band-t3-en.png',
             'Ein T3-Weg ist gegenüber der gewählten Stufe T2 hervorgehoben.',
@@ -226,9 +226,6 @@ IMAGES = {'leer': ('D01-handy-leerer-plan-de.png',
 
 IMAGES.update({
     'erster-start': ('A05-handy-erster-start-erster-schritt-de.png', None, 'Der erste Start: gleich der erste fehlende Schritt, hier der Standort.', 'The first start: straight to the first missing step, here location access.'),
-    'karte-laden': ('D14-handy-kartenfenster-im-hintergrund-laden-de.png', None, 'Die Karte deiner Gegend lädt. Mit „Im Hintergrund laden“ planst du weiter.', 'The map of your area is loading. Send it to the background and keep planning.'),
-    'zeichen-orange': ('D15-handy-zeichen-oben-rechts-orange-de.png', 'D15-handy-zeichen-oben-rechts-orange-en.png', 'Oben rechts: Orange, solange die Karten für die Route laden.', 'Top right: orange while the maps for the route are loading.'),
-    'zeichen-gruen': (None, 'D16-handy-zeichen-oben-rechts-gruen-en.png', 'Oben rechts: Grün, wenn alles für die Route auf dem Handy ist.', 'Top right: green when everything for the route is on your phone.'),
     'web-routen-folgen': ('B16-web-aktivitaet-wanderrouten-folgen-de.png', 'B16-web-aktivitaet-wanderrouten-folgen-en.png', 'Im Planer bei der Aktivität: „Wanderrouten folgen“ mit Weniger, Standard oder Mehr.', 'In the planner, next to the activity: how closely to follow signed hiking routes.'),
 })
 
@@ -240,9 +237,9 @@ IMAGES['mehrtage-handy'] = (
 )
 
 IMAGES.update({
-    'rundtour-start': ('N03-handy-rundtour-von-hier-de.png', 'N03-handy-rundtour-von-hier-en.png', 'Auf dem Handy den Startpunkt gedrückt halten und „Rundtour ab hier“ wählen.', 'On your phone, press and hold the start and choose “Round trip from here”.'),
-    'rundtour-wunsch': ('N01-web-rundtour-wunsch-de.png', 'N01-web-rundtour-wunsch-en.png', 'Wünsche im Browserplaner. Hier sind Wandern T2, 3,5 bis 4,5 Stunden und bis zu 800 Höhenmeter eingestellt.', 'Preferences in the browser planner. This example uses hiking T2, 3.5 to 4.5 hours and up to 800 meters of climbing.'),
-    'rundtour-vorschlaege': ('N04-handy-rundtour-kartenreihe-de.png', 'N04-handy-rundtour-kartenreihe-en.png', 'Fünf Rundtourvorschläge bei Alken. Die ausgewählte Karte zeigt Strecke, Dauer und Aufstieg; der Verlauf erscheint auf der Karte.', 'Five round-trip suggestions near Alken. The selected card shows distance, duration and climbing, with the route on the map.'),
+    'rundtour-start': ('N03-handy-rundtour-von-hier-de.png', 'N03-handy-rundtour-von-hier-en.png', 'Auf dem Handy den Startpunkt gedrückt halten und „Rundtouren vorschlagen“ wählen.', 'On your phone, press and hold the start and choose “Suggest round trips”.'),
+    'rundtour-wunsch': ('N01-web-rundtour-wunsch-de.png', 'N01-web-rundtour-wunsch-en.png', 'Wünsche im Browserplaner: Aktivität, Zeit oder Länge, Höhenmeter und Vorlieben.', 'Your wishes in the browser planner: activity, time or length, climbing and preferences.'),
+    'rundtour-vorschlaege': ('N04-handy-rundtour-kartenreihe-de.png', 'N04-handy-rundtour-kartenreihe-en.png', 'Rundtourvorschläge als Karten. Die ausgewählte Karte zeigt Strecke, Dauer und Aufstieg; der Verlauf erscheint auf der Karte.', 'Round-trip suggestions as cards. The selected card shows distance, duration and climbing, with the route on the map.'),
     'mehrtage-start': ('B11-web-mehrtagestour-planen-de.png', 'B11-web-mehrtagestour-planen-en.png', '„Mehrtagestour planen“ im Browser: zuerst einen GPX-Track laden oder eine gespeicherte Route öffnen.', 'Plan a multi-day tour in the browser: first load a GPX track or open a saved route.'),
     'mehrtage-tage': ('B13-web-tage-festlegen-de.png', 'B13-web-tage-festlegen-en.png', 'Tage und tägliche Grenzen festlegen. Dieses Beispiel zeigt fünf Tage mit höchstens acht Stunden pro Tag.', 'Set the days and daily limits. This example shows five days with a limit of eight hours per day.'),
     'mehrtage-uebersicht': ('B14-web-mehrtagestour-uebersicht-de.png', 'B14-web-mehrtagestour-uebersicht-en.png', 'Beispiel mit fünf Tagen am Meraner Höhenweg. Blau sind festgelegte Übernachtungen, grün das Hotel und grau das noch offene Tagesende. Das Höhenprofil zeigt die Tagesgrenzen.', 'A five-day example on the Meraner Höhenweg. Blue marks chosen overnight stops, green the hotel and gray the day end still open. The elevation profile shows the day boundaries.'),
@@ -365,26 +362,8 @@ ARTICLE_SHOTS = {
 def article_pictures(lang, path, index):
     return figures(lang, ARTICLE_SHOTS.get(lang, {}).get((path,index), []))
 
-# 0.18.17 (2026-12-03): map loading in the background, the sign top right, the planner's marked-routes setting
-for _lang, _off, _plan in (('de', 'offline', 'route-planen'), ('en', 'offline', 'planning')):
-    assert (_off, 1) not in SHOTS[_lang] and (_plan, 4) not in SHOTS[_lang]
-    SHOTS[_lang][(_off, 1)] = ['karte-laden', 'zeichen-orange', 'zeichen-gruen']
+# 0.18.17 (2026-12-03): the planner's marked-routes setting
+for _lang, _plan in (('de', 'route-planen'), ('en', 'planning')):
+    assert (_plan, 4) not in SHOTS[_lang]
     SHOTS[_lang][(_plan, 4)] = ['web-routen-folgen']
 
-# 0.18.18 (2026-12-04): the box before „Los geht’s“ with its bar, the offline sign in the navigation, privacy by activity
-# (pictures from the app's screenshot tests on main: StartBoxProgress*, NavOfflineSign*, PrivacyByAction*, routesMapRows)
-IMAGES.update({
-    'startbox-laden': ('P18-startbox-laden-de.png', 'P18-startbox-laden-en.png',
-                       'Die Box vor „Los geht’s“, während die Karten laden: Balken, Kartenbereiche und Restzeit.',
-                       'The box before “Let’s go” while the maps load: a bar, the map areas and the time left.'),
-    'navi-offline': ('P18-navi-offline-laedt-de.png', 'P18-navi-offline-laedt-en.png',
-                     'In der Navigation: das Offline-Zeichen unten links über dem Maßstab, hier orange, solange Karten laden.',
-                     'In the navigation: the offline sign at the bottom left above the scale, orange while maps load.'),
-    'datenschutz-app': ('P18-datenschutz-taetigkeit-de.png', 'P18-datenschutz-taetigkeit-en.png',
-                        'Einstellungen → Datenschutz: was wohin geht, nach Tätigkeit.',
-                        'Settings → Privacy: what goes where, by activity.'),
-})
-for _lang, _off in (('de', 'offline'), ('en', 'offline')):
-    SHOTS[_lang][(_off, 1)] = SHOTS[_lang][(_off, 1)] + ['startbox-laden', 'navi-offline']
-SHOTS['de'][('offline', 3)] = SHOTS['de'].get(('offline', 3), []) + ['datenschutz-app']
-SHOTS['en'][('offline', 2)] = SHOTS['en'].get(('offline', 2), []) + ['datenschutz-app']

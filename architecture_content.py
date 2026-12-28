@@ -16,7 +16,7 @@ PRINCIPLES = [
         ('The phone works on its own', 'Route calculation, navigation, recording and place search work on the phone in fully downloaded areas. Loading a new area needs a connection; an area that needs building first can take several minutes.'),
     ]),
     ('Operation and cost', [
-        ('Managed cloud services', 'Cloudflare and Google Cloud Run operate the underlying infrastructure. OnPath still maintains its own code, access controls and configuration. Providers process technical connection data as described in the privacy notice.'),
+        ('Serverless by design', 'No machine of our own runs around the clock: a request or a timer starts a small program, a missing map starts a build job, and both end when the work is done. Cloudflare and Google Cloud operate the machines; OnPath maintains its code, access controls and configuration. <a href="#serverless">What this brings</a>.'),
         ('Low cost that scales', 'Usage-based cloud services help keep costs low at a small scale. Higher demand can require changes to quotas, capacity and budgets.'),
         ('Maps on demand', 'Available map areas can be downloaded directly. Other areas are built when requested. While a built version is retained, later requests can reuse it; updates or rebuilding may take time again.'),
         ('Test and production apart', 'Separate test versions of the app, planner and map server let changes be tried before a production release. Feature switches keep unfinished work out of the usual flow.'),
@@ -32,8 +32,8 @@ PRINCIPLES = [
 # (name, what it is, what OnPath does with it, why this one)
 BLOCKS = [
     ('Cloudflare Workers', 'Small programs that run in Cloudflare’s data centres, started per request – no server to run or patch.',
-     'The map server (“doorman”) and the planner host: they check limits, hand out files and run the sync mailbox.',
-     'Requests can run near the user, with direct access to D1 and R2. Usage limits and charges still apply.'),
+     'The map server (“doorman”), the planner host and the place search: they check limits, hand out files, run the sync mailbox and answer search requests.',
+     'Requests can run near the user, with direct access to D1 and R2; the place search runs close to its index instead. Usage limits and charges still apply.'),
     ('Cron Triggers', 'A timer for a Worker.',
      'Every minute the map server starts queued builds and checks finished ones; once a day old counters and mailboxes are deleted.',
      'No extra machine and no callback from Google into Cloudflare: the Worker asks, nothing has to call in.'),
@@ -41,8 +41,8 @@ BLOCKS = [
      'The build queue of the map server, the sync mailbox, live sharing and the limit counters.',
      'SQLite fits the queue and mailbox data model and supports the reads and updates these services need.'),
     ('R2', 'Cloudflare’s object storage, like Amazon S3, kept in the EU.',
-     'All built map areas in version folders, plus status files written by the build job.',
-     'A fit for serving the same map files repeatedly; storage and request costs still need to be budgeted.'),
+     'All built map areas and the search index, each in version folders, plus status files written by the build job.',
+     'A fit for serving the same map files repeatedly and for reading small pieces of the search index; storage and request costs still need to be budgeted.'),
     ('Cloud Run Jobs', 'Google runs a container until it is done, then stops; you pay per second.',
      'One run builds one map area (about 25 × 25 km in Central Europe) with 4 CPUs and 16 GB memory; many run in parallel.',
      'Computing resources are used for each build rather than a continuously running build machine. Storage and other service costs remain between builds.'),
@@ -50,7 +50,7 @@ BLOCKS = [
      'The raw data: OpenStreetMap extracts and the water and Natural Earth sources the map build needs.',
      'Keeping source data near the build job reduces transfer distance and keeps the container image small. The build can refresh old extracts.'),
     ('GitHub Actions', 'Automated jobs on GitHub’s machines (“runners”) for every push or by hand.',
-     'Tests, the shared test run, building app versions and deploying the servers.',
+     'Tests, the shared test run, building app versions and the search index, and deploying the services.',
      'Next to the code; “environments” with a required reviewer make the production deploy wait for an approval.'),
     ('Workload Identity Federation', 'A way for GitHub to prove to Google who it is, without a stored password or key.',
      'GitHub may update the build job only from the OnPath repository and only from main.',
@@ -63,7 +63,7 @@ BLOCKS = [
      'Open-source components let route calculation run locally, with shared routing code in app and browser.'),
 ]
 
-DOCS = [('Map server and map build', 'docs/design/map-hosting.md'), ('Route planner in the browser', 'docs/design/web-planner.md'),
+DOCS = [('Map server and map build', 'docs/design/map-hosting.md'), ('Place search', 'tools/search-trial/README.md'), ('Route planner in the browser', 'docs/design/web-planner.md'),
         ('Encrypted sync', 'docs/design/web-sync.md'), ('Two apps, servers, order', 'docs/team/go-live.md'),
         ('Release cycle', 'docs/team/release-cycle.md'), ('How the AI team works', 'docs/team/captains-guide.md')]
 
@@ -150,7 +150,7 @@ def _reference_sections(lang):
         'release': (
             '<h3 class="arch-reference-title">From a change to a new version</h3>'
             + '<p>The release workflow brings changes through review and checks to the main line. Test builds and deployments use checked revisions. The production line has a barrier only Christian opens: first the servers, then the release build, then a smoke test on a device, then the closed test. The <a href="#playbook">release playbook</a> below spells out every step.</p>'
-            + _fig(2, 'Servers first, then the app, because the servers must keep serving older apps. Unfinished work lands on main too, behind a switch. Nightly, weekly and daily checks run on their own: end-to-end tests in the Android emulator, the same routes in app and browser, place search reachable. Highlighted labels name the corresponding GitHub and Play Console steps.')
+            + _fig(2, 'Servers first, then the app, because the servers must keep serving older apps. Unfinished work lands on main too, behind a switch. Nightly, weekly and daily checks run on their own: end-to-end tests in the Android emulator, the same routes in app and browser. Highlighted labels name the corresponding GitHub and Play Console steps.')
             + '<h3 id="github">What GitHub does</h3>'
             + '<p>GitHub hosts the code and runs checks, publishes test versions and coordinates deployments to Cloudflare and Google Cloud. Older test builds also use GitHub for update checks and downloads.</p>'
             + _fig(3, 'Production deploys use the GitHub environment “production” and start only after an approval. Google Play is the one step outside GitHub: the bundle is signed with the upload key on Christian’s computer and uploaded by hand.')
@@ -208,8 +208,8 @@ def _disclosure(key, title, description, body):
 def _technology_choices():
     groups = [
         ('cloudflare', 'Cloudflare', 'Serving and coordination',
-         'Workers handle map requests and host the planner. D1 holds queue and mailbox state; R2 stores versioned map files.',
-         'Request-based services keep the map delivery, queue and storage together. Usage limits and charges still apply.', [0, 1, 2, 3]),
+         'Workers handle map requests, answer place searches and host the planner. D1 holds queue and mailbox state; R2 stores versioned map files and the search index.',
+         'Request-based services keep map delivery, search, queue and storage together. Usage limits and charges still apply.', [0, 1, 2, 3]),
         ('googlecloud', 'Google Cloud', 'Building maps on demand',
          'Cloud Run Jobs build requested areas. Cloud Storage keeps source data near the job; the results are published to R2.',
          'Build capacity is used for individual jobs. Source storage, quotas and other service costs remain between builds.', [4, 5, 7]),
@@ -264,7 +264,7 @@ def architecture_page(lang):
           <p class="hood-deck">How I build OnPath<br>with an AI team.</p>
           <p>On a hike in Tirol, my planned route disappeared in another app. Without reception, I could not plan a new one. OnPath started with that problem. This is how I build it.</p>
           <div class="hood-author"><img src="/assets/christian.webp" alt="" width="400" height="400"><p><b>Christian Neuhaus</b><span>Developer & product owner · <a href="https://44-2.de/">My background</a></span></p></div>
-          <p class="hood-meta">Development notes · Reviewed 13 December 2026</p>
+          <p class="hood-meta">Development notes · Reviewed 28 December 2026</p>
         </div>
         <figure class="hood-product">
           <div class="hood-product-label"><b>What all this work is for</b><span>Plan. Check. Go.</span></div>
@@ -314,10 +314,24 @@ def architecture_page(lang):
       <div class="hood-decisions">
         <div><h3>One shared routing core</h3><p>Kotlin and BRouter calculate routes on Android. TeaVM compiles shared code to WebAssembly for the browser planner. MapLibre draws the maps on both.</p></div>
         <div><h3>Maps built when needed</h3><p>A Cloudflare Worker manages requests and serves files from R2. Google Cloud Run Jobs build requested areas from open map data. A new build can take several minutes; retained versions can be reused.</p></div>
+        <div><h3>Our own place search</h3><p>Online search runs on OnPath’s own service, with an index built from OpenStreetMap and town data from Overture Maps. Search on the phone still works without it in downloaded areas.</p></div>
         <div><h3>Sharing by choice</h3><p>Tours are stored locally. Optional pairing and live sharing encrypt their content on the device. Servers still handle metadata and connection data; links and devices need to be kept secure.</p></div>
       </div>
+      <section class="hood-serverless" aria-labelledby="serverless">
+        <h3 id="serverless">Serverless by design</h3>
+        <p>OnPath has no server that waits around the clock. Map delivery, place search, the planner host and sync run as small programs that a request or a timer starts. A build job starts when a map is needed and stops when it is finished.</p>
+        <ul>
+          <li><b>Less to maintain.</b> There is no machine of our own to patch, restart or replace. The time goes into the app.</li>
+          <li><b>Room for busy days.</b> Requests are handled side by side, and several map areas can be built at once. Fixed limits protect against overload.</li>
+          <li><b>Separate parts.</b> Maps, search and planner are services of their own. A tour with its maps on the phone needs none of them.</li>
+          <li><b>A way back.</b> New maps and search indexes are uploaded beside the current ones and go online only when complete. The search can return to its previous version within seconds.</li>
+        </ul>
+        <h4>Example: the place search</h4>
+        <p>OnPath started out with Photon, the open search service run by komoot. Now it has its own: a small program answers each question from an index prepared in advance. It reads only the pieces a question needs and stores neither the search text nor the position.</p>
+        <p>With our own index we can fix weak spots ourselves: typos, words such as “hut” or “cable car”, or missing villages. Fixed sets of questions show whether a new version finds more. We hope this will make the search better and better over the long term.</p>
+      </section>
       <div class="hood-map-heading"><h3 id="runtime">Complete system map</h3><p>Devices calculate routes locally. The services supply maps, build new areas and handle optional sharing.</p></div>
-      {responsive_diagram('system', 'The main connections between devices and services. App and browser load routing data from the planner host, which copies the files from brouter.de. Place search runs on OnPath’s own search service.')}
+      {responsive_diagram('system', 'The main connections between devices and services. App and browser load routing data from the planner host, which passes the files on from brouter.de. Place search runs on OnPath’s own search service.')}
       {_technology_choices()}
       <div class="hood-reference" aria-label="Architecture details">{disclosures}</div>
     </div>
