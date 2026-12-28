@@ -105,13 +105,13 @@ RUNTIME_EN='''<svg viewBox="0 0 1200 720" role="img" aria-label="Runtime archite
 
 <text x="30" y="646" font-size="14" font-weight="800">Place search</text>
 <g font-size="12" fill="var(--mut)">
-<text x="30" y="666">Photon (komoot), else Nominatim;</text>
-<text x="30" y="683">from the device, position ≈ 3 km</text>
+<text x="30" y="666">OnPath’s own search service;</text>
+<text x="30" y="683">position rounded to ≈ 3 × 3 km</text>
 </g>
 <text x="350" y="646" font-size="14" font-weight="800">brouter.de: routing data</text>
 <g font-size="12" fill="var(--mut)">
-<text x="350" y="666">the app loads directly, the planner via</text>
-<text x="350" y="683">its host (which sends its own IP)</text>
+<text x="350" y="666">copied by the planner host;</text>
+<text x="350" y="683">app and planner load it there</text>
 </g>
 <text x="620" y="646" font-size="14" font-weight="800">Raw data for the map build</text>
 <g font-size="12" fill="var(--mut)">
@@ -388,8 +388,6 @@ GITHUB_EN='''<svg viewBox="0 0 1300 630" role="img" aria-label="GitHub in the de
 <text x="636" y="375" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">e2e.yml</text>
 <text x="636" y="392" font-size="12" fill="var(--mut)">weekly: same route in app and browser</text>
 <text x="636" y="407" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">same-route.yml</text>
-<text x="636" y="424" font-size="12" fill="var(--mut)">daily: place search reachable</text>
-<text x="636" y="439" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="var(--acc)">photon-watch.yml</text>
 <rect x="310" y="460" width="300" height="58" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="1.4" />
 <text x="326" y="482" font-size="13.5" font-weight="700" fill="currentColor">Releases</text>
 <text x="326" y="502" font-size="12" fill="var(--mut)">versions v… and test-&lt;hash&gt; with the APK</text>

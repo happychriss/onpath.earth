@@ -83,7 +83,7 @@ def _ul(items):
 def _reference_sections(lang):
     principles = ''.join((f'<h3 class="arch-group">{g}</h3><div class="arch-grid">' + ''.join((f'<div class="arch-card"><h3>{t}</h3><p>{x}</p></div>' for t, x in items)) + '</div>' for g, items in PRINCIPLES))
     blocks = ''.join((f'<div class="arch-card arch-block"><h3>{n}</h3><p>{w}</p><p><b>In OnPath:</b> {u}</p><p><b>Why:</b> {y}</p></div>' for n, w, u, y in BLOCKS))
-    rows = ''.join((f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in [('Numbers of map areas', 'Map server', 'Daily IP hash for limits; provider sees connection data'), ('Part of a routing file', 'brouter.de', 'Reveals a rough region; provider sees IP address'), ('Search text', 'Photon, Nominatim', 'Position rounded to ≈ 3 km; provider sees IP address'), ('Planned tours', 'Sync mailbox', 'end-to-end encrypted'), ('Live location, only when switched on', 'Live sharing', 'end-to-end encrypted')]))
+    rows = ''.join((f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in [('Numbers of map areas', 'Map server', 'Daily IP hash for limits; provider sees connection data'), ('Part of a routing file', 'Planner host', 'Reveals a rough region; daily IP hash for limits'), ('Search text', 'OnPath search', 'Position rounded to ≈ 3 × 3 km; neither is stored'), ('Planned tours', 'Sync mailbox', 'end-to-end encrypted'), ('Live location, only when switched on', 'Live sharing', 'end-to-end encrypted')]))
     flow = '<ol class="arch-flow">' + ''.join((f'<li>{x}</li>' for x in ['The browser shows a QR code', 'the phone scans it once', 'both hold a 32-byte secret', 'HKDF-SHA256 derives keys', 'AES-256-GCM on the device', 'mailbox: encrypted content plus metadata'])) + '</ol>'
     docs = '<ul class="arch-docs">' + ''.join((f'<li><a href="{G}{p}">{n}</a> <span>{p}</span></li>' for n, p in DOCS)) + '</ul>'
     privacy = '/datenschutz/' if lang == 'de' else '/privacy/'
@@ -97,7 +97,7 @@ def _reference_sections(lang):
         'runtime': (
             '<h3 class="arch-reference-title">What runs where</h3>'
             + '<p>The arrows show the main connections. Routes are calculated on the phone or in the browser. Downloading maps and routing data, online search, optional sync and live sharing use servers.</p>'
-            + _fig(0, 'App and planner exchange the same things but take different paths: the app talks to the map server directly and loads routing data straight from brouter.de. The browser loads map and routing data through the planner host; online place search calls external search providers directly. App, planner and map-server services have separate test and production environments.')
+            + _fig(0, 'App and planner exchange the same things but take different paths: the app talks to the map server and the search service directly and loads routing data from the planner host. The browser reaches maps, routing data and place search through the planner host. App, planner, search and map-server services have separate test and production environments.')
         ),
         'building-blocks': (
             '<h3 class="arch-reference-title">The building blocks, and why these</h3>'
@@ -317,7 +317,7 @@ def architecture_page(lang):
         <div><h3>Sharing by choice</h3><p>Tours are stored locally. Optional pairing and live sharing encrypt their content on the device. Servers still handle metadata and connection data; links and devices need to be kept secure.</p></div>
       </div>
       <div class="hood-map-heading"><h3 id="runtime">Complete system map</h3><p>Devices calculate routes locally. The services supply maps, build new areas and handle optional sharing.</p></div>
-      {responsive_diagram('system', 'The main connections between devices and services. The phone loads routing data directly from brouter.de; the browser uses its host. Online place search also sends requests to external providers.')}
+      {responsive_diagram('system', 'The main connections between devices and services. App and browser load routing data from the planner host, which copies the files from brouter.de. Place search runs on OnPath’s own search service.')}
       {_technology_choices()}
       <div class="hood-reference" aria-label="Architecture details">{disclosures}</div>
     </div>

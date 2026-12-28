@@ -92,9 +92,9 @@ def system():
     s+=card(420,438,360,152,'Planner host',['Page, map tiles and routing data','D1: encrypted sync mailbox','and optional live sharing'],BLUE)
     s+=card(900,90,270,160,'Cloud Run Jobs',['Build a requested map area','Planetiler and other tools.','Publishes result and status.'],VIOLET)
     s+=card(900,300,270,126,'Cloud Storage',['OSM extracts and','map-building source files.'],BLUE)
-    s+=text(26,668,'External providers and source data',19,bold=True)
-    s+=card(24,690,354,142,'brouter.de',['Routing data: app directly;','browser through the planner host.'],BLUE)
-    s+=card(422,690,354,142,'Photon / Nominatim',['Online place search. Providers','receive request and connection data.'],VIOLET)
+    s+=text(26,668,'Place search and source data',19,bold=True)
+    s+=card(24,690,354,142,'brouter.de',['Source of the routing data;','copied by the planner host.'],BLUE)
+    s+=card(422,690,354,142,'OnPath search',['Own Worker with its index in R2.','Text and rough position, not stored.'],VIOLET)
     s+=card(820,690,354,142,'Open map sources',['OSM extracts and elevation data;','water polygons and Natural Earth.'])
     return s+'</svg>'
 
