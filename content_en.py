@@ -25,6 +25,7 @@ ARTICLES = {
  ('New: share your location', '<span class="tag">In the app</span> On your way you send a link, and whoever opens it sees in the browser where you are – your family at home, for example. Encrypted, one way only and only while you share. <a href="/help/share-location/">How to share your location →</a>'),
  ('New: our own place search', '<span class="tag">In the app and planner</span> Places, huts, stations and addresses now come from our own search. It understands typos and words like “hut” or “cable car”, and online a country helps too, such as “Santo Antão Cape Verde”. We can look after it ourselves, and we hope it will keep getting better over time. In downloaded areas your phone still searches without a connection too. <a href="/help/places/">How to find places →</a>'),
  ('New: more places on the map', '<span class="tag">In the app and planner</span> Ferry landings, tram stops, via ferratas and rescue points get signs of their own. There are also more lifts, funiculars, observation towers and drinking-water points, and the search finds more alpine pastures. The new places appear step by step, area by area.'),
+ ('New: names as on site', '<span class="tag">In the app and planner</span> Huts, lifts and places are on the map with the name you read on the sign, such as “Rifugio Boé”, and in small print below in your language. The search finds both. This too comes step by step, area by area.'),
  ('The core stays free', 'Planning, navigation, recording, offline route changes with downloaded maps and connecting browser and phone remain free and need no OnPath account. Your tours can be kept as normal files and used in other apps.'),
  ('Costs, development and a donation', 'Future paid extras – for example an account that backs up your tours – should help cover operating costs, compensate some development work and contribute a share to a charitable organization. Connecting browser and phone stays free and needs no account. A transparent breakdown of income, costs, the developer’s share and donations is planned. Prices, amounts, the organization and payment method are undecided. There is nothing to buy on this site.')]),
  '/project/': ('Open code. Clear information.', 'OnPath is an independent project by Christian Neuhaus.', [
@@ -70,7 +71,9 @@ HELP_EN = [('getting-started',
     '<p>Plan while connected, preferably on Wi-Fi. Wait for automatic downloads to finish and include larger detours and '
     'the return route. Check Settings → Offline maps. Try search and a small route change with mobile data and Wi-Fi '
     'switched off, leaving location enabled. Downloaded areas stay on your phone. A detour beyond them needs a '
-    'connection to fetch more data; the initial download must also finish before you leave reception.</p><p>If a map takes a while, tap “OK” and keep planning. The download carries on. The top right says what is loading and '
+    'connection to fetch more data; the initial download must also finish before you leave reception.</p>'
+    '<p>On Wi-Fi your maps stay up to date by themselves: once a day OnPath fetches newer maps of your areas. You can turn '
+    'this off in Settings → Offline maps.</p><p>If a map takes a while, tap “OK” and keep planning. The download carries on. The top right says what is loading and '
     'how much, for example “Loading route · 8 of 23 MB”, then “Loading surroundings”. Tap it to see the window again. '
     'From about 300 MB, OnPath asks once before downloading.</p><p>Before you set off, OnPath checks that the maps for the route '
     'and its surroundings are there (10 km on foot, 20 km by bike). If some are missing, it says “Maps not complete yet”, with '
@@ -123,17 +126,17 @@ HELP_EN = [('getting-started',
     'missing or outdated. Check weather, conditions and your own experience; signs and closures on the ground take '
     'priority.'),
    ('Map colors and signed routes',
-    '<p>The display adapts to your activity. Green highlights help you recognize suitable paths. Signed cycling and '
-    'hiking routes are also shown with their names. Long-distance routes, including national and international '
-    'networks such as EuroVelo, have a pink-and-green marking. Zoomed out, you mainly see long-distance routes. '
-    'Regional and local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
+    '<p>The display adapts to your activity. Signed cycling and hiking routes lie as a light '
+    'mint band under the paths, larger ones with their name. Long-distance routes, including national and international '
+    'networks such as EuroVelo, also carry pink dashes. Zoomed out, you see long-distance and regional routes. '
+    'Local routes appear as you zoom in. Follow a longer route or combine local paths into an outing. '
     'Cycling maps also indicate surfaces. Colors help with planning; check the route, difficulty and signs too. How '
     'closely a route follows signed hiking or cycling routes is set in the app’s planning settings (less, standard or '
     'more) and in the browser planner next to the activity. The setting belongs to the plan and travels with it '
     'between browser and phone. A different route setting, difficulty or activity makes a different route: a saved plan then counts as not saved.</p>'
     '<p>Small signs show places along the way, such as drinking water, lifts and funiculars, ferry landings, tram stops, '
-    'observation towers, via ferratas and rescue points. Some of them are new and reach the maps step by step, area by '
-    'area. Path names stand above the path, so it stays clear.</p>'),
+    'observation towers, via ferratas and rescue points. Huts, lifts and places carry their name as on site, with your language in small print '
+    'below. New things reach the maps step by step, area by area. Path names stand above the path, so it stays clear.</p>'),
    ('Plan on a computer and transfer to your phone',
     '<p><a class="text-link" href="https://plan.onpath.earth/">Open the route planner →</a></p>'
     '<ol><li>Open <a href="https://plan.onpath.earth/">plan.onpath.earth</a> on your computer – no account, nothing '
