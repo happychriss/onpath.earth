@@ -67,7 +67,7 @@ def team(mobile=False):
 
 def system():
     key='system-wide'
-    desc='The app and browser calculate routes locally. The app downloads maps from the map service and uses the planner host for optional encrypted sync and live sharing. The browser uses its host for maps and routing data. Cloudflare Workers coordinate map requests, R2 stores built maps, and Cloud Run builds new areas from source data. Online search and routing downloads also use external providers.'
+    desc='The app and browser calculate routes locally. The app downloads maps from the map service and uses the planner host for optional encrypted sync and live sharing. The browser uses its host for maps and routing data. Cloudflare Workers coordinate map requests, R2 stores built maps, and Cloud Run builds new areas from source data. Online place search runs on OnPath’s own search service. Routing data originally comes from brouter.de and is passed on by the planner host.'
     s=start(key,1200,860,'Complete system map',desc)
     # Quiet service boundaries; every connection remains visible above the surfaces.
     s+='<rect x="390" y="18" width="420" height="604" rx="18" fill="#E6EFE9"/>'
