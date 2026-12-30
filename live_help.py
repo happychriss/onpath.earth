@@ -3,14 +3,14 @@
 HELP_DE = [
     (
         'standort-teilen', 'Standort teilen',
-        'Andere sehen im Browser, wo du gerade unterwegs bist – nur solange du es willst.',
+        'Andere sehen, wo du gerade unterwegs bist – nur solange du es willst.',
         'Standort teilen Link Familie Live verfolgen Tour teilen Teilen beenden Zuschauer',
         [
             ('Wofür das gut ist',
-             '<p>Du bist allein in den Bergen unterwegs, und zu Hause möchte jemand wissen, wo du gerade bist. Mit „Standort teilen“ schickst du einen Link, zum Beispiel per Signal oder WhatsApp. Wer ihn öffnet, sieht im Browser deinen bisherigen Weg, deinen letzten Standort und wann er zuletzt ankam. Eine App oder ein Konto braucht dafür niemand.</p>'
+             '<p>Du bist allein in den Bergen unterwegs, und zu Hause möchte jemand wissen, wo du gerade bist. Mit „Standort teilen“ schickst du einen Link, zum Beispiel per Signal oder WhatsApp. Wer ihn öffnet, sieht deinen bisherigen Weg, deinen letzten Standort und wann er zuletzt ankam. Eine App oder ein Konto braucht dafür niemand.</p>'
              '<p>Das Teilen geht nur in eine Richtung: Du siehst die anderen nicht, und es gibt keine Gruppen.</p>'),
             ('Den Standort teilen',
-             '<p>Starte deine Tour. Rechts über dem ⚙ steht in der Navigation das Teilen-Zeichen. Tippe darauf. Beim ersten Mal fragt OnPath nach dem Namen für die Seite, zum Beispiel „Anna“. Wer den Link öffnet, sieht dann „Tour von Anna“. Du kannst das Feld auch leer lassen.</p>'
+             '<p>Starte deine Tour. Rechts über dem ⚙ steht in der Navigation das Zeichen für „Standort teilen“, eine Person in einem Pin. Tippe darauf. Beim ersten Mal fragt OnPath nach dem Namen für die Seite, zum Beispiel „Anna“. Wer den Link öffnet, sieht dann „Tour von Anna“. Du kannst das Feld auch leer lassen.</p>'
              '<p>Danach öffnet sich das Teilen-Menü von Android. Wähle deine Nachrichten-App und schicke den Link an die Menschen, die dich verfolgen sollen.</p>'
              '[[shots:teilen-knopf,teilen-link]]'),
             ('Während der Tour',
@@ -34,14 +34,14 @@ HELP_DE = [
 HELP_EN = [
     (
         'share-location', 'Share your location',
-        'Others see in their browser where you are on your way – only as long as you want.',
+        'Others see where you are on your way – only as long as you want.',
         'share location link family follow live tour stop sharing viewer',
         [
             ('What it is for',
-             '<p>You are out alone in the mountains and someone at home wants to know where you are. With “Share location” you send a link, for example by Signal or WhatsApp. Whoever opens it sees in their browser your way so far, your last position and when it arrived. Nobody needs an app or an account for it.</p>'
+             '<p>You are out alone in the mountains and someone at home wants to know where you are. With “Share location” you send a link, for example by Signal or WhatsApp. Whoever opens it sees your way so far, your last position and when it arrived. Nobody needs an app or an account for it.</p>'
              '<p>Sharing works one way only: you do not see the others, and there are no groups.</p>'),
             ('Share your location',
-             '<p>Start your tour. In navigation, the share symbol sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Anna” at the top of the page. You can also leave the field empty.</p>'
+             '<p>Start your tour. In navigation, the symbol for “Share location”, a person in a pin, sits on the right above the ⚙. Tap it. The first time, OnPath asks for the name for the page, for example “Anna”. Whoever opens the link then sees “Anna” at the top of the page. You can also leave the field empty.</p>'
              '<p>Android’s share menu opens next. Choose your messaging app and send the link to the people who should follow you.</p>'
              '[[shots:teilen-knopf,teilen-link]]'),
             ('During the tour',
