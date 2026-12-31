@@ -1,15 +1,23 @@
 /* Homepage components. One type scale, spacing rhythm and help-link treatment. */
-.home-v2{--type-body:1.125rem;--type-label:.875rem;--type-action:1rem;--deep:var(--green);--muted:#627065;font-size:var(--type-body);line-height:1.7}
+.home-v2{--type-body:1.125rem;--type-label:.875rem;--type-action:1rem;--body-leading:1.7;--section-title-max:2.875rem;--deep:var(--green);--muted:#627065;font-size:var(--type-body);line-height:var(--body-leading)}
+/* The comparison page also uses .home-v2. Only the homepage scales with desktop space. */
+main.home-v2{
+ --body-leading:1.5;
+ --section-title-max:2.5rem;
+ /* From 1366 × 768 to 1920 × 1080, let the tighter dimension limit growth. */
+ --extra-space:clamp(0px,min(4vw - 55px,6.5vh - 50px),20px);
+ --section-space:calc(52px + var(--extra-space));
+}
 .home-v2 *{box-sizing:border-box}
 .home-v2 .wrap{width:min(1220px,calc(100% - 96px));margin-inline:auto}
-.home-v2 .section,.home-v2 .app-comparison{padding-block:72px}
+.home-v2 .section,.home-v2 .app-comparison{padding-block:var(--section-space)}
 .home-v2 .anchor-alias{display:block;position:relative;top:-100px;visibility:hidden}
 .home-v2 h1,.home-v2 h2,.home-v2 h3,.home-v2 p,.home-v2 figure{margin:0}
 .home-v2 h1,.home-v2 h2,.home-v2 h3{color:var(--deep);font-weight:700;text-wrap:balance}
-.home-v2 h1{font-size:clamp(3.25rem,4.7vw,4.25rem);line-height:1.08;letter-spacing:-.05em}
-.home-v2 h2,.home-v2 .app-comparison .comparison-intro h2{font-size:clamp(2rem,3.4vw,2.875rem);line-height:1.18;letter-spacing:-.035em}
+.home-v2 h1{font-size:clamp(3.5rem,2.2rem + 1.5vw,4rem);line-height:1.08;letter-spacing:-.05em}
+.home-v2 h2,.home-v2 .app-comparison .comparison-intro h2{font-size:clamp(2rem,3.4vw,var(--section-title-max));line-height:1.18;letter-spacing:-.035em}
 .home-v2 h3{font-size:1.375rem;line-height:1.4;letter-spacing:-.025em}
-.home-v2 p,.home-v2 .lead{font-size:var(--type-body);line-height:1.7;color:var(--text)}
+.home-v2 p,.home-v2 .lead{font-size:var(--type-body);line-height:var(--body-leading);color:var(--text)}
 .home-v2 p+p{margin-top:16px}
 .home-v2 img{display:block;max-width:100%;height:auto}
 .home-v2 button{font:inherit}
@@ -26,7 +34,7 @@
 
 /* The main actions appear in the hero and the final invitation only. */
 /* Preserve the original hero colours alongside its unchanged photo/phone composition. */
-.home-v2 .hero{--deep:#2b4335;padding:48px 0 60px;overflow:hidden;background:linear-gradient(105deg,#fafaf6 45%,#f0f2e9 100%)}
+.home-v2 .hero{--deep:#2b4335;padding:calc(32px + .8 * var(--extra-space)) 0 calc(40px + var(--extra-space));overflow:hidden;background:linear-gradient(105deg,#fafaf6 45%,#f0f2e9 100%)}
 .home-v2 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
 .home-v2 .hero-copy{padding-block:24px;min-width:0}
 .home-v2 .hero-status{display:flex;align-items:center;gap:10px;margin-bottom:24px;color:var(--green);font-size:var(--type-label);font-weight:700;line-height:1.5}
@@ -36,8 +44,12 @@
 .home-v2 .hero-essentials{margin-top:20px;font-size:var(--type-label);color:var(--green)}
 .home-v2 .hero-actions,.home-v2 .cta-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:490px;margin-top:20px}
 .home-v2 .hero-actions .button,.home-v2 .cta-actions .button{width:100%;white-space:normal}
-.home-v2 .hero-visual{--hero-phone-width:220px;position:relative;height:630px;padding:12px 0 40px 8px;min-width:0}
-.home-v2 .landscape{height:540px;margin:25px 45px 0 0;border-radius:160px var(--radius-panel) var(--radius-panel) var(--radius-panel);overflow:hidden}
+.home-v2 .hero-visual{
+ --hero-phone-width:calc(188px + 1.6 * var(--extra-space));
+ --photo-height:calc(420px + 6 * var(--extra-space));
+ position:relative;height:calc(var(--photo-height) + 90px);padding:12px 0 40px 8px;min-width:0;
+}
+.home-v2 .landscape{height:var(--photo-height);margin:25px 45px 0 0;border-radius:160px var(--radius-panel) var(--radius-panel) var(--radius-panel);overflow:hidden}
 .home-v2 .landscape img{width:100%;height:100%;object-fit:cover;object-position:42% center}
 .home-v2 .hero-phone{position:absolute;right:0;bottom:0;width:var(--hero-phone-width);border:5px solid var(--deep);border-radius:var(--radius-phone);box-shadow:var(--shadow-float);transform:rotate(3deg);background:var(--paper)}
 .home-v2 .photo-credit{position:absolute;bottom:12px;left:8px;max-width:calc(100% - var(--hero-phone-width) - 24px);font-size:var(--type-label);color:var(--muted)}
@@ -128,8 +140,7 @@
 @media(max-width:1100px){
  .home-v2 .wrap{width:calc(100% - 64px)}
  .home-v2 .hero-grid{gap:24px}
- .home-v2 .hero-visual{--hero-phone-width:200px;height:580px}
- .home-v2 .landscape{height:490px;margin-right:25px}
+ .home-v2 .landscape{margin-right:25px}
  .home-v2 .photo-credit{bottom:-12px}
  .home-v2 .planning-steps{gap:24px}
  .home-v2 .planning-step-copy{padding-left:0;padding-top:42px}
@@ -140,8 +151,8 @@
  .home-v2 .founder-grid{gap:48px}
 }
 @media(max-width:800px){
+ main.home-v2{--body-leading:1.7;--section-space:48px}
  .home-v2 .wrap{width:calc(100% - 40px)}
- .home-v2 .section,.home-v2 .app-comparison{padding-block:48px}
  .home-v2 h1{font-size:clamp(2.5rem,9.6vw,3.5rem)}
  .home-v2 h2,.home-v2 .app-comparison .comparison-intro h2{font-size:2rem}
  .home-v2 h3{font-size:1.25rem}
