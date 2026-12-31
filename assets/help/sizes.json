@@ -24,32 +24,36 @@
 1200
 ],
 "app-koppeln-de.webp": [
-450,
-1000
+540,
+1200
 ],
 "app-koppeln-en.webp": [
-450,
-1000
+540,
+1200
 ],
 "app-routen-de.webp": [
-426,
-1000
+540,
+1200
 ],
 "app-routen-en.webp": [
-426,
-335
+540,
+1200
 ],
 "app-trennen-de.webp": [
-426,
-1000
+540,
+1200
+],
+"app-trennen-en.webp": [
+540,
+1200
 ],
 "app-verbunden-de.webp": [
-426,
-1000
+540,
+1200
 ],
 "app-verbunden-en.webp": [
-426,
-1000
+540,
+1200
 ],
 "beenden-de.webp": [
 540,
@@ -76,8 +80,12 @@
 1200
 ],
 "erster-start-de.webp": [
-461,
-1000
+540,
+1200
+],
+"erster-start-en.webp": [
+540,
+1200
 ],
 "fahrt-de.webp": [
 540,
@@ -208,12 +216,12 @@
 750
 ],
 "meine-routen-de.webp": [
-426,
-1000
+540,
+1200
 ],
 "meine-routen-en.webp": [
-426,
-1000
+540,
+1200
 ],
 "navi-de.webp": [
 540,
