@@ -470,6 +470,8 @@ HELP = [('erste-schritte',
     'Standort eingeschaltet und teste Suche sowie eine kleine Routenänderung.</li></ol><p>Bereits geladene Gebiete '
     'bleiben auf dem Handy. Führt ein Abstecher darüber hinaus, brauchst du zum Nachladen wieder Internet. Auch der '
     'erste Download muss abgeschlossen sein, bevor du ohne Netz startest.</p>'
+    '<p>Im WLAN bleiben deine Karten von selbst aktuell: Einmal am Tag holt OnPath neuere Karten deiner Gebiete. '
+    'Abschalten kannst du das unter Einstellungen → Offline-Karten.</p>'
     '<p>Dauert das Laden einer Karte länger, tippe auf „OK“ und plane weiter. Der Download läuft dabei. Oben rechts '
     'steht, was gerade lädt und wie viel, etwa „Route lädt · 8 von 23 MB“, danach „Umgebung lädt“. Ein Tipp darauf zeigt '
     'das Fenster wieder. Ist alles da, steht dort „Offline verfügbar“. Ab etwa 300 MB fragt OnPath einmal, bevor es lädt.</p>'
@@ -538,11 +540,10 @@ HELP = [('erste-schritte',
     'beruhen auf OpenStreetMap und können fehlen oder veraltet sein. Wetter, Wegzustand und deine Erfahrung bleiben '
     'entscheidend; Hinweise und Sperrungen vor Ort haben Vorrang.</p>'),
    ('Kartenfarben und ausgeschilderte Routen',
-    '<p>Die Darstellung passt sich deiner Aktivität an. Grün hervorgehobene Wege helfen dir, passende Verbindungen zu '
-    'erkennen. Ausgeschilderte Rad- und Wanderrouten werden zusätzlich als Routen mit Namen dargestellt. Fernwege sind '
-    'mit einer rosa-grünen Markierung hervorgehoben; dazu gehören nationale und internationale Routen wie '
-    'EuroVelo.</p><p>In der Übersicht siehst du vor allem Fernwege. Beim Heranzoomen kommen regionale und lokale '
-    'Routen hinzu. So kannst du entweder einem längeren Routenverlauf folgen oder kleine Wege in deiner Umgebung zu '
+    '<p>Die Darstellung passt sich deiner Aktivität an. Ausgeschilderte Rad- und Wanderrouten liegen als helles '
+    'mintgrünes Band unter den Wegen, größere tragen ihren Namen. Fernwege haben dazu rosa Striche; das sind nationale '
+    'und internationale Routen wie EuroVelo.</p><p>In der Übersicht siehst du Fernwege und regionale Routen. Beim '
+    'Heranzoomen kommen lokale Routen hinzu. So kannst du entweder einem längeren Routenverlauf folgen oder kleine Wege in deiner Umgebung zu '
     'einer Tour verbinden.</p><p>Beim Radfahren weist die Darstellung auch auf den Untergrund hin. Die Farben '
     'unterstützen die Planung, ersetzen aber nicht die Prüfung von Strecke, Schwierigkeit und Beschilderung.</p>'
     '<p>Wie stark die Route ausgeschilderten Wegen folgt, stellst du in der App unter Einstellungen → Planen ein: '
@@ -551,8 +552,8 @@ HELP = [('erste-schritte',
     'zwischen Browser und Handy wechselt. Eine andere Wegewahl, Schwierigkeit oder Aktivität ergibt eine andere Route: '
     'Ein gespeicherter Plan gilt danach als nicht gespeichert.</p>'
     '<p>Kleine Zeichen zeigen Orte am Weg, zum Beispiel Trinkwasser, Lifte und Standseilbahnen, Fähranleger, Straßenbahnhaltestellen, '
-    'Aussichtstürme, Klettersteige und Rettungspunkte. Einige davon sind neu und kommen nach und nach in die Karten, Gebiet '
-    'für Gebiet. Wegnamen stehen über dem Weg, damit er frei bleibt.</p>'),
+    'Aussichtstürme, Klettersteige und Rettungspunkte. Hütten, Lifte und Orte tragen ihren Namen wie vor Ort, deine Sprache steht klein darunter. '
+    'Neues kommt nach und nach in die Karten, Gebiet für Gebiet. Wegnamen stehen über dem Weg, damit er frei bleibt.</p>'),
    ('Am Computer planen und aufs Handy übertragen',
     '<p><a class="text-link" href="https://plan.onpath.earth/">Routenplaner öffnen →</a></p>'
     '<ol><li>Öffne <a href="https://plan.onpath.earth/">plan.onpath.earth</a> am Computer – ohne Konto und ohne '
@@ -820,9 +821,10 @@ article('/ausblick/','Heute & als Nächstes','OnPath wächst mit deinen Touren.'
 ('Neu: am Computer planen','<p><span class="tag">Im Browser verfügbar</span></p><p>Auf <a href="https://plan.onpath.earth/">plan.onpath.earth</a> planst du deine Tour auf einer großen Karte – kostenlos, ohne Konto und ohne Installation. Die Routen sind dieselben wie in der App. Mit „3D“ siehst du die Strecke im Gelände und fliegst sie mit „▶ Abfliegen“ ab. Danach hältst du die Handykamera auf den QR-Code, und der Plan ist auf dem Handy.</p>'),
 ('Neu: Sprachansagen','<p><span class="tag">In der App</span></p><p>Abbiegehinweise hören, ohne aufs Display zu schauen: OnPath sagt kurz und rechtzeitig an, wo es langgeht – nur dort, wo du dich vertun könntest. Die Stimme kommt vom Handy selbst und braucht kein Netz.</p>'),
 ('Neu: Browser und Handy verbinden','<p><span class="tag">Verfügbar</span></p><p>Einmal mit der OnPath-App den Code auf dem Computerbildschirm scannen: Danach sind deine geplanten Touren auf beiden Geräten – verschlüsselt und ohne OnPath-Konto. Die Verbindung lässt sich jederzeit wieder trennen. <a href="/hilfe/route-planen/#koppeln">So verbindest du →</a></p>'),
-('Neu: Standort teilen','<p><span class="tag">In der App</span></p><p>Unterwegs schickst du einen Link, und wer ihn öffnet, sieht im Browser, wo du gerade bist – zum Beispiel die Familie zu Hause. Verschlüsselt, nur in eine Richtung und nur, solange du teilst. <a href="/hilfe/standort-teilen/">So teilst du deinen Standort →</a></p>'),
+('Neu: Standort teilen','<p><span class="tag">In der App</span></p><p>Unterwegs schickst du einen Link, und wer ihn öffnet, sieht, wo du gerade bist – zum Beispiel die Familie zu Hause. Verschlüsselt, nur in eine Richtung und nur, solange du teilst. <a href="/hilfe/standort-teilen/">So teilst du deinen Standort →</a></p>'),
 ('Neu: unsere eigene Ortssuche','<p><span class="tag">In App und Planer</span></p><p>Orte, Hütten, Bahnhöfe und Adressen findest du jetzt über unsere eigene Suche. Sie versteht Tippfehler und Wörter wie „Hütte“ oder „Seilbahn“, und online hilft auch ein Land dahinter, etwa „Santo Antão Kap Verde“. Wir können sie selbst pflegen und hoffen, dass sie so mit der Zeit immer besser wird. In geladenen Gebieten sucht dein Handy weiterhin auch ohne Netz. <a href="/hilfe/orte/">So findest du Orte →</a></p>'),
 ('Neu: mehr Orte auf der Karte','<p><span class="tag">In App und Planer</span></p><p>Fähranleger, Straßenbahnhaltestellen, Klettersteige und Rettungspunkte bekommen eigene Zeichen. Dazu kommen mehr Lifte, Standseilbahnen, Aussichtstürme und Trinkwasserstellen, und die Suche findet mehr Almen. Die neuen Orte erscheinen nach und nach, Gebiet für Gebiet.</p>'),
+('Neu: Namen wie vor Ort','<p><span class="tag">In App und Planer</span></p><p>Hütten, Lifte und Orte stehen auf der Karte mit dem Namen, den du auf dem Schild liest, zum Beispiel „Rifugio Boé“, und klein darunter in deiner Sprache. Die Suche findet beide. Auch das kommt nach und nach, Gebiet für Gebiet.</p>'),
 ('Der Kern bleibt frei','<p>Die wichtigsten Funktionen bleiben kostenlos nutzbar und brauchen kein OnPath-Konto: Routen auf dem Handy planen, navigieren, aufzeichnen, mit geladenen Karten offline umplanen und Browser und Handy verbinden. OnPath ist Open Source. Der App-Code ist öffentlich, und deine Touren kannst du als Dateien sichern und in anderen Apps nutzen.</p>'),
 ('Spätere Beiträge: Kosten, Arbeit und Spende','<p>Karten bereitzustellen und die App weiterzuentwickeln kostet Geld und Zeit. Spätere kostenpflichtige Zusatzangebote sollen das Projekt tragen. Ein solches Extra kann zum Beispiel ein Konto sein, das deine Touren sichert. Das Verbinden von Browser und Handy bleibt kostenlos und ohne Konto.</p><ul><li>Ein Teil soll die laufenden Kosten decken, zum Beispiel für Kartenbereitstellung und Betrieb.</li><li>Ein Teil soll meine Entwicklungsarbeit vergüten.</li><li>Ein Teil soll an eine Hilfsorganisation gespendet werden.</li></ul><p>OnPath ist nicht als gewinnorientiertes Geschäftsmodell gedacht. Es soll sich fair tragen und zugleich etwas weitergeben.</p>'),
 ('Die Aufteilung soll nachvollziehbar sein','<p>Vorgesehen ist eine offene Übersicht: Einnahmen, Gebühren, Betriebskosten, mein Anteil und die tatsächlich geleisteten Spenden. So soll sichtbar werden, wohin das Geld geht.</p><p>Preise, Anteile, Hilfsorganisation, genauer Leistungsumfang und Zahlungsweg stehen noch nicht fest. Es gibt hier noch kein bestellbares Bezahlangebot.</p>')])

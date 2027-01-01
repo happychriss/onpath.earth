@@ -247,11 +247,11 @@ IMAGES.update({
 })
 
 IMAGES.update({
-    'teilen-knopf': ('O01-handy-tour-bubble-teilen-de.png', 'O01-handy-tour-bubble-teilen-en.png', 'Während der Tour: das Teilen-Zeichen rechts über dem ⚙.', 'During the outing: the share symbol on the right above the ⚙.'),
+    'teilen-knopf': ('O01-handy-tour-bubble-teilen-de.png', 'O01-handy-tour-bubble-teilen-en.png', 'Während der Tour: „Standort teilen“ rechts über dem ⚙.', 'During the outing: “Share location” on the right above the ⚙.'),
     'teilen-link': ('O02-handy-standort-teilen-link-de.png', 'O02-handy-standort-teilen-link-en.png', 'Den Link mit einer Nachrichten-App verschicken.', 'Send the link with a messaging app.'),
     'teilen-aktiv': ('O03-handy-teilen-aktiv-de.png', 'O03-handy-teilen-aktiv-en.png', 'Das grüne Zeichen: Dein Standort wird geteilt.', 'The green symbol: your location is being shared.'),
     'teilen-wartet': ('O05-handy-wartet-auf-netz-de.png', 'O05-handy-wartet-auf-netz-en.png', 'Ohne Empfang wartet das Teilen auf Netz und schickt die Punkte später nach.', 'Without reception, sharing waits for the network and sends the points later.'),
-    'teilen-seite': ('O04-web-geteilter-standort-de.png', 'O04-web-geteilter-standort-en.png', 'Die Seite im Browser: Weg, letzter Standort, Strecke, Ankunft und Akkustand.', 'The page in the browser: way, last position, distance, arrival and battery level.'),
+    'teilen-seite': ('O04-web-geteilter-standort-de.png', 'O04-web-geteilter-standort-en.png', 'Was der Link zeigt: Weg, letzter Standort, Strecke, Ankunft und Akkustand.', 'What the link shows: way, last position, distance, arrival and battery level.'),
     'teilen-beendet': ('O06-handy-teilen-beendet-de.png', 'O06-handy-teilen-beendet-en.png', 'In den Tour-Einstellungen (⚙): „Standort teilen“ und der Name auf der Seite.', 'In the tour settings (⚙): “Share location” and the name on the page.'),
 })
 
